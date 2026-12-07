@@ -2,31 +2,102 @@
 
 \section{Phân loại các hướng cải tiến}
 
-Kể từ khi DV-Hop ra đời năm 2003 \cite{niculescu2003dv}, nhiều công trình đã tập trung khắc phục từng nguồn sai số đã phân tích ở Chương~3 nhằm nâng cao độ chính xác và độ ổn định định vị \cite{vishwas2025recent, ahmad2024optimization}. Căn cứ vào khâu xử lý trong thuật toán, các nghiên cứu giai đoạn 2003--2026 có thể được phân thành ba tầng tương ứng với ba giai đoạn của DV-Hop: \textbf{Tầng 1} tinh chỉnh số bước nhảy (bán kính truyền thông đa mức MCR, ngưỡng cắt bước nhảy và ước lượng đa nút) nhằm giảm sai số lượng tử hóa và đường đi vòng; \textbf{Tầng 2} hiệu chỉnh khoảng cách trung bình mỗi bước nhảy và chọn nút neo theo cấu trúc mạng nhằm loại bỏ nút neo bị che khuất hoặc cấu hình GDOP suy biến; và \textbf{Tầng 3} thay thế phép giải tuyến tính OLS bằng các phương pháp đại số có trọng số, tối ưu hóa metaheuristic đơn/đa mục tiêu hoặc lai ghép học máy nhằm chống ngoại lai và nghiệm đối xứng.
+Các hướng cải tiến DV-Hop có thể được phân theo ba giai đoạn của thuật toán đã trình bày ở Chương~3 \cite{niculescu2003dv, vishwas2025recent, ahmad2024optimization}. Hình~\ref{fig:dvhop_taxonomy} tóm tắt các cơ chế xử lý số bước nhảy, ước lượng khoảng cách và giải tọa độ. Một công trình có thể kết hợp cơ chế từ nhiều giai đoạn.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    root/.style={rectangle, rounded corners=3pt, draw=blue!75!black, fill=blue!12, line width=0.9pt, align=center, text width=8.6cm, minimum height=0.85cm, inner sep=4pt, font=\footnotesize\bfseries},
+    tier/.style={rectangle, rounded corners=3pt, draw=blue!70!black, fill=blue!7, line width=0.8pt, align=center, text width=4.35cm, minimum height=1.05cm, inner sep=3.5pt, font=\footnotesize\bfseries},
+    leaf/.style={rectangle, rounded corners=2pt, draw=black!55, fill=gray!4, line width=0.65pt, align=center, text width=4.05cm, minimum height=0.95cm, inner sep=3pt},
+    arr/.style={-{Stealth[length=1.8mm]}, line width=0.75pt, draw=blue!70!black},
+    larr/.style={-{Stealth[length=1.5mm]}, line width=0.65pt, draw=black!60}
+]
+    % Nút gốc
+    \node[root] (R) at (0, 0) {Các hướng cải tiến thuật toán DV-Hop (2003--2026)};
+
+    % 3 tầng chính (cùng chiều cao 2 dòng)
+    \node[tier] (T1) at (-4.9, -1.55) {Tầng 1: Số bước nhảy\\(Giai đoạn 1)};
+    \node[tier] (T2) at (0.0,  -1.55) {Tầng 2: Khoảng cách\\(Giai đoạn 2)};
+    \node[tier] (T3) at (4.9,  -1.55) {Tầng 3: Tọa độ\\(Giai đoạn 3)};
+
+    % Nhánh con Tầng 1 (lệch nhẹ sang phải 0.15cm để chừa đường nhánh bên trái)
+    \node[leaf] (L11) at (-4.75, -3.05) {Bán kính đa mức (MCR)};
+    \node[leaf] (L12) at (-4.75, -4.30) {Ngưỡng cắt bước nhảy (MaxHop)};
+
+    % Nhánh con Tầng 2
+    \node[leaf] (L21) at (0.15, -3.05) {Hiệu chỉnh HopSize\\Khoảng cách đa nút};
+    \node[leaf] (L22) at (0.15, -4.30) {Chọn nút neo};
+    \node[leaf] (L23) at (0.15, -5.55) {Ràng buộc hình học\\Hộp bao Min-Max};
+
+    % Nhánh con Tầng 3
+    \node[leaf] (L31) at (5.05, -3.05) {Đại số có trọng số \& Động lực nơ-ron};
+    \node[leaf] (L32) at (5.05, -4.30) {Metaheuristic đơn / đa mục tiêu};
+    \node[leaf] (L33) at (5.05, -5.55) {Lai ghép học máy \& học sâu};
+
+    % Đường nối từ gốc đến 3 tầng
+    \draw[arr] (R.south) -- ++(0, -0.30) -| (T1.north);
+    \draw[arr] (R.south) -- (T2.north);
+    \draw[arr] (R.south) -- ++(0, -0.30) -| (T3.north);
+
+    % Đường nhánh song song từ từng tầng đến các kỹ thuật con
+    \draw[line width=0.65pt, draw=black!60] ([xshift=-2.18cm]T1.south) -- (-7.08, -4.30);
+    \draw[larr] (-7.08, -3.05) -- (L11.west);
+    \draw[larr] (-7.08, -4.30) -- (L12.west);
+    \foreach \t/\a/\b/\c/\xoff in {T2/L21/L22/L23/-2.18, T3/L31/L32/L33/2.72}{
+        \draw[line width=0.65pt, draw=black!60] ([xshift=-2.18cm]\t.south) -- (\xoff, -5.55);
+        \draw[larr] (\xoff, -3.05) -- (\a.west);
+        \draw[larr] (\xoff, -4.30) -- (\b.west);
+        \draw[larr] (\xoff, -5.55) -- (\c.west);
+    }
+\end{tikzpicture}
+\caption{Phân loại các hướng cải tiến thuật toán DV-Hop theo ba giai đoạn.}
+\label{fig:dvhop_taxonomy}
+\end{figure}
 
 \section{Cải tiến ước lượng khoảng cách và chọn nút neo}
 
 Nhóm nghiên cứu này tác động trực tiếp vào \textbf{Giai đoạn 1 và Giai đoạn 2} nhằm xử lý ba nguồn sai số đầu tiên: lượng tử hóa bước nhảy, đường đi gấp khúc quanh vật cản và độ lệch HopSize cục bộ.
 
-Ở khâu tinh chỉnh số bước nhảy, kỹ thuật \textbf{bán kính truyền thông đa mức} (\textit{Multi-Communication Radius} -- MCR) cho phép nút neo phát quảng bá ở nhiều mức công suất con (như $R/2$ và $R$) để phân mịn bước nhảy 1 bước thành giá trị phân số mà không cần bổ sung phần cứng đo RSSI \cite{song2025improved}. Trên mạng bất đẳng hướng, Song và cộng sự (2025) \cite{song2025improved} kết hợp MCR với ngưỡng cắt bước nhảy tối đa (MaxHop) nhằm loại bỏ các đường truyền vòng quá dài qua vật cản trên các miền vuông, chữ C và chữ S.
+Kỹ thuật \textbf{bán kính truyền thông đa mức} (MCR) cho phép nút neo quảng bá ở nhiều mức, chẳng hạn $R/2$ và $R$, để chia nhỏ bước nhảy. Song và cộng sự (2025) \cite{song2025improved} kết hợp MCR với ngưỡng số bước nhảy tối đa (MaxHop) để hạn chế ảnh hưởng của đường truyền vòng, với các kịch bản miền vuông, chữ~C và chữ~S.
 
-Ở khâu hiệu chỉnh khoảng cách và HopSize, các công trình kinh điển như Chen và cộng sự (2008) \cite{chen2008improved}, Chen và Zhang (2012) \cite{chen2012improved} thay một giá trị HopSize cục bộ bằng trung bình có trọng số toàn mạng để giảm sai lệch do mật độ nút không đều. Tiếp nối hướng này, Kanwar và Kumar (2021) \cite{kanwar2021dv} bổ sung hệ số hiệu chỉnh sai lệch khoảng cách giữa các cặp nút neo dưới nhiễu RIM, còn Wang và cộng sự (2024) \cite{wang2024multinode} đề xuất ước lượng khoảng cách đa nút để làm mịn $\hat{d}_{ui}$.
+Ở khâu hiệu chỉnh khoảng cách và HopSize, các công trình kinh điển như Chen và cộng sự (2008) \cite{chen2008improved}, Chen và Zhang (2012) \cite{chen2012improved} thay một giá trị HopSize cục bộ bằng trung bình có trọng số toàn mạng để giảm sai lệch do mật độ nút không đều. Tiếp nối hướng này, Kanwar và Kumar (2021) \cite{kanwar2021dv} bổ sung hệ số hiệu chỉnh sai lệch khoảng cách giữa các cặp nút neo khi tầm truyền thay đổi, còn Wang và cộng sự (2024) \cite{wang2024multinode} đề xuất ước lượng khoảng cách đa nút nhằm làm mịn $\hat{d}_{ui}$.
 
-Trong giai đoạn 2024--2026, hướng \textbf{chọn nút neo theo cấu trúc mạng} trở thành trọng tâm để loại trừ nút neo ngoại lai bị vật cản che khuất: Song và cộng sự (2025) \cite{song2025improved} tối ưu hóa tập nút neo tin cậy; Niu và cộng sự (2025) \cite{niu2025topology} dùng tối ưu hóa nhị phân để chọn tập con nút neo; Yang và Jia (2026) \cite{yang2026mega} sàng lọc theo chỉ số hình học GDOP nhằm tránh cấu hình nút neo gần thẳng hàng; còn Wu và cộng sự (2024) \cite{wu2024application} áp dụng ràng buộc hình học để hiệu chỉnh khoảng cách trực tiếp trên các miền có vật cản.
+Chọn nút neo theo cấu trúc mạng giúp giảm ảnh hưởng của các ước lượng khoảng cách thiếu tin cậy. Song và cộng sự (2025) \cite{song2025improved} lựa chọn các nút neo phù hợp với ngưỡng số bước nhảy. Niu và cộng sự (2025) \cite{niu2025topology} dùng tối ưu hóa nhị phân để chọn tập con nút neo, còn Yang và Jia (2026) \cite{yang2026mega} sàng lọc cấu hình nút neo theo điều kiện hình học. Wu và cộng sự (2024) \cite{wu2024application} dùng ràng buộc hình học để hiệu chỉnh khoảng cách trên các miền có vật cản.
+
+Phương pháp \textbf{Min-Max} lấy tâm giao các hộp quanh nút neo làm tọa độ ước lượng \cite{langendoen2003distributed}. Từ tọa độ và khoảng cách ước lượng đến các nút neo đã chọn, hộp giao được xác định như sau:
+\[
+    B_u = \bigl[\max_i(x_i-\hat{d}_{ui}),\;\min_i(x_i+\hat{d}_{ui})\bigr]
+    \times \bigl[\max_i(y_i-\hat{d}_{ui}),\;\min_i(y_i+\hat{d}_{ui})\bigr].
+\]
+Với miền triển khai $D$ đã biết, có thể giới hạn tìm kiếm trong $D\cap B_u$. Vị trí thực thuộc hộp nếu mọi $\hat{d}_{ui}$ đều là cận trên của khoảng cách thực. Khi khoảng cách bị ước lượng thấp, hộp có thể loại vị trí thực hoặc cho giao rỗng. Vì vậy, hộp dựa trên $\hat{d}_{ui}$ chỉ là miền tìm kiếm xấp xỉ. Khi giao rỗng, có thể quay về miền $D$ để tiếp tục tối ưu hóa.
 
 \section{Cải tiến ước lượng tọa độ}
 
-Nhóm cải tiến Giai đoạn 3 tập trung thay thế phép bình phương tối thiểu OLS bằng các bộ giải phi tuyến bền vững hơn trước sai số khoảng cách, ngoại lai và nghiệm đối xứng \cite{ahmad2024optimization}:
-\begin{itemize}[leftmargin=1.2cm]
-    \item \textbf{Phương pháp đại số và động lực học:} Sử dụng bình phương tối thiểu có trọng số (WLS) \cite{yang2026mega}, Hyperbolic có trọng số \cite{chen2012improved} (ưu tiên nút neo gần theo nghịch đảo số bước nhảy) hoặc hệ động lực nơ-ron (\textit{Neural Dynamics} -- ND-DV-Hop) \cite{liu2022neural}. Nhóm này thực thi nhanh nhưng vẫn dễ suy giảm khi sai số phi tuyến lớn và nhiều nút neo ngoại lai.
-    \item \textbf{Tối ưu hóa metaheuristic đơn mục tiêu:} Chuyển bước tìm tọa độ thành bài toán cực tiểu hóa hàm sai số khoảng cách có trọng số bằng tìm kiếm toàn cục. Các mốc tiêu biểu gồm tối ưu hóa bầy đàn hạt (PSO-DV-Hop) \cite{singh2018pso}, tiến hóa vi phân (DE-DV-Hop) \cite{han2020enhancing}, thuật toán thân bò -- rễ cây (RRA-DV-Hop) khảo sát nhiễu RIM \cite{kanwar2021dv}, tối ưu hóa học sinh xuất sắc (CTO-DV-Hop) \cite{mohanta2021class}, \textit{Fruit Fly Optimization} \cite{jia2022high}, thuật toán di truyền thích nghi (IAGA-DV-Hop) \cite{sun2023improvement}, thuật toán diều hâu lửa không tham số điều khiển (FHO-DV-Hop) \cite{yildiz2025accurate} và tối ưu hóa chó rừng vàng lượng tử (QGJO-DV-Hop) cho nút yếu \cite{khan2026quantum}.
-    \item \textbf{Tối ưu hóa metaheuristic đa mục tiêu:} Khắc phục điểm yếu của hàm đơn mục tiêu vốn vẫn có nguy cơ rơi vào nghiệm đối xứng khi $\hat{d}_{ui}$ bị sai lệch. Wang và cộng sự (2019) \cite{wang2019multi} mô hình hóa bài toán bằng NSGA-II hai mục tiêu trên các miền ngẫu nhiên, chữ C, chữ O và chữ X; Liu và cộng sự (2023) \cite{liu2023mossa} phát triển thuật toán bầy sứa đa mục tiêu (MOSSA-DV-Hop); còn Wang và cộng sự (2024) \cite{wang2024multinode} đưa vào hàm \textit{Hop Loss} đánh giá độ nhất quán số bước nhảy để giảm thiểu đáng kể hiện tượng nghiệm đối xứng trên mặt Pareto.
-    \item \textbf{Lai ghép học máy và học sâu:} Kết hợp mô hình học máy \cite{liouane2023novel}, mạng bộ nhớ ngắn-dài hạn (LSTM) giảm sai số tích lũy đa bước nhảy \cite{rehman2025energy} hoặc học tăng cường Q-Learning gắn với bố trí nút neo chủ động \cite{afizudeen2025dapa}. Dù giàu tiềm năng, hướng này cần tập dữ liệu huấn luyện đủ lớn và có nguy cơ giảm khả năng tổng quát khi cấu trúc mạng thay đổi đột ngột.
-\end{itemize}
+Các hướng cải tiến Giai đoạn 3 thay đổi cách xây dựng hoặc giải bài toán tọa độ nhằm giảm ảnh hưởng của sai số khoảng cách và cấu hình nút neo bất lợi \cite{ahmad2024optimization}.
+
+\subsection{Nhóm phương pháp đại số và động lực học}
+
+Các công trình theo hướng này cải tiến trực tiếp bộ giải đại số bằng bình phương tối thiểu có trọng số (WLS) \cite{yang2026mega} hoặc phương pháp Hyperbolic có trọng số \cite{chen2012improved}, trong đó nút neo ở gần (số bước nhảy nhỏ) được gán trọng số cao hơn nhằm giảm tác động của các đường truyền vòng ở xa. Ở hướng tiếp cận liên tục, Liu và cộng sự (2022) \cite{liu2022neural} đề xuất thuật toán hệ động lực nơ-ron (\textit{Neural Dynamics} -- ND-DV-Hop) giải bài toán tọa độ có tính đến biên dao động sai số khoảng cách. Nhóm phương pháp này có ưu điểm là thực thi nhanh và độ phức tạp thấp, song vẫn có nguy cơ suy giảm độ chính xác khi sai số phi tuyến lớn hoặc tồn tại nhiều nút neo ngoại lai.
+
+\subsection{Nhóm tối ưu hóa metaheuristic đơn mục tiêu}
+
+Hướng tiếp cận này chuyển bài toán ước lượng tọa độ thành bài toán tìm kiếm toàn cục cực tiểu hóa hàm sai số khoảng cách có trọng số mà không đòi hỏi tính khả vi của hàm mục tiêu \cite{ahmad2024optimization}. Các mốc tiêu biểu giai đoạn 2018--2022 gồm tối ưu hóa bầy đàn hạt (PSO-DV-Hop) \cite{singh2018pso}, tiến hóa vi phân (DE-DV-Hop) \cite{han2020enhancing}, thuật toán thân bò -- rễ cây (RRA-DV-Hop) xét bán kính hiệu dụng biến thiên \cite{kanwar2021dv}, tối ưu hóa học sinh xuất sắc (CTO-DV-Hop) \cite{mohanta2021class} và \textit{Fruit Fly Optimization} cho mạng bất đẳng hướng \cite{jia2022high}. Gần đây hơn (2023--2026), nhiều thuật toán mới tiếp tục được phát triển như thuật toán di truyền thích nghi (IAGA-DV-Hop) \cite{sun2023improvement}, thuật toán diều hâu lửa không tham số điều khiển (FHO-DV-Hop) giúp giảm gánh nặng tinh chỉnh siêu tham số \cite{yildiz2025accurate}, và tối ưu hóa chó rừng vàng lượng tử (QGJO-DV-Hop) nhằm nâng cao độ chính xác cho các nút yếu \cite{khan2026quantum}.
+
+\subsection{Nhóm tối ưu hóa metaheuristic đa mục tiêu}
+
+Khi hai vị trí gần đối xứng cho độ khớp khoảng cách tương đương, cần thêm thông tin có khả năng phân biệt chúng. Chẳng hạn, độ nhất quán của số bước nhảy có thể được đưa vào một hàm mục tiêu dưới dạng số hạng phạt hoặc được xét như một mục tiêu riêng. Cả hai cách đều phụ thuộc vào việc các vị trí ứng viên có dự đoán số bước nhảy khác nhau hay không.
+
+Wang và cộng sự (2019) \cite{wang2019multi} sử dụng NSGA-II hai mục tiêu trên các miền ngẫu nhiên, chữ C, O và X. Liu và cộng sự (2023) \cite{liu2023mossa} đề xuất IMSSA-DV-Hop dựa trên thuật toán bầy salp đa mục tiêu, thử trên miền vuông và chữ C. Wang và cộng sự (2024) \cite{wang2024multinode} bổ sung hàm \textit{Hop Loss} để đối chiếu số bước nhảy dự đoán từ tọa độ ứng viên với số bước nhảy quan sát được. Khi dùng tiêu chí này cho từng ứng viên, cần cân nhắc chi phí tính lại số bước nhảy.
+
+\subsection{Nhóm lai ghép học máy và học sâu}
+
+Các công trình theo hướng học máy dùng mô hình học từ dữ liệu để ước lượng hoặc hiệu chỉnh vị trí \cite{liouane2023novel}. Rehman và cộng sự \cite{rehman2025energy} dùng mạng bộ nhớ ngắn-dài hạn (LSTM) để bù sai số tích lũy. Afizudeen và Pavithra \cite{afizudeen2025dapa} dùng Q-Learning trong thiết lập có bố trí nút neo chủ động. Hiệu quả khi thay đổi cấu trúc mạng cần được đánh giá trên các kịch bản ngoài tập huấn luyện.
 
 \section{Tổng hợp và nhận xét}
 
-Bảng~\ref{tab:sota_summary} tổng hợp 10 công trình tiêu biểu đại diện cho tiến trình phát triển và các tầng cải tiến DV-Hop từ năm 2003 đến 2026.
+Bảng~\ref{tab:sota_summary} đối chiếu 15 công trình theo khâu cải tiến và thiết lập được báo cáo. Kết quả định lượng sẽ được đối chiếu trên cùng kịch bản trong Chuyên đề~3.
 
 \begingroup
 \footnotesize
@@ -35,27 +106,32 @@ Bảng~\ref{tab:sota_summary} tổng hợp 10 công trình tiêu biểu đại d
 \caption{Các hướng cải tiến DV-Hop tiêu biểu (2003--2026).}
 \label{tab:sota_summary} \\
 \toprule
-\textbf{Công trình} & \textbf{Năm} & \textbf{Cải tiến Tầng 1--2} & \textbf{Cải tiến Tầng 3} & \textbf{Kịch bản thử nghiệm} & \textbf{Nguồn sai số xử lý chính} \\
+\textbf{Công trình} & \textbf{Năm} & \textbf{Cải tiến Tầng 1--2} & \textbf{Cải tiến Tầng 3} & \textbf{Miền và truyền sóng} & \textbf{Nguồn sai số xử lý chính} \\
 \midrule
 \endfirsthead
 \caption[]{Các hướng cải tiến DV-Hop tiêu biểu (tiếp theo).} \\
 \toprule
-\textbf{Công trình} & \textbf{Năm} & \textbf{Cải tiến Tầng 1--2} & \textbf{Cải tiến Tầng 3} & \textbf{Kịch bản thử nghiệm} & \textbf{Nguồn sai số xử lý chính} \\
+\textbf{Công trình} & \textbf{Năm} & \textbf{Cải tiến Tầng 1--2} & \textbf{Cải tiến Tầng 3} & \textbf{Miền và truyền sóng} & \textbf{Nguồn sai số xử lý chính} \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-Niculescu \& Nath \cite{niculescu2003dv} & 2003 & DV-Hop gốc (1 mức $R$, 1 HopSize) & Tuyến tính hóa lặp (gốc) & 2D đẳng hướng (UDG) & Mốc cơ sở không đo khoảng cách. \\
+Niculescu \& Nath \cite{niculescu2003dv} & 2003 & DV-Hop gốc (1 mức $R$, 1 HopSize) & Tuyến tính hóa lặp (gốc) & 2D phân bố đều và chữ C & Mốc cơ sở không đo khoảng cách. \\
 Chen \& Zhang \cite{chen2012improved} & 2012 & HopSize trung bình toàn mạng & Weighted Hyperbolic & 2D đẳng hướng (UDG) & Giảm lệch HopSize cục bộ và ngoại lai OLS. \\
 Singh \& Sharma \cite{singh2018pso} & 2018 & Hiệu chỉnh HopSize & PSO đơn mục tiêu & 2D đẳng hướng (UDG) & Giảm sai số giải hệ tuyến tính OLS. \\
 Wang et al. \cite{wang2019multi} & 2019 & HopSize gốc & NSGA-II đa mục tiêu & 2D ngẫu nhiên, chữ C, O, X & Cân bằng mục tiêu trên miền có vật cản. \\
-Kanwar \& Kumar \cite{kanwar2021dv} & 2021 & Hệ số hiệu chỉnh tại nút & RRA đơn mục tiêu & 2D + RIM (DOI) & Tăng bền vững trước méo sóng vô tuyến. \\
+Kanwar \& Kumar \cite{kanwar2021dv} & 2021 & Hệ số hiệu chỉnh tại nút & RRA đơn mục tiêu & 2D, bán kính hiệu dụng biến thiên & Sai lệch khoảng cách khi tầm truyền thay đổi. \\
 Liu et al. \cite{liu2022neural} & 2022 & Phân tích biên sai số khoảng cách & Neural Dynamics & 2D không đều & Giảm khuếch đại nhiễu ở bước giải tọa độ. \\
+Liu et al. \cite{liu2023mossa} & 2023 & Chia nhỏ bước nhảy và hiệu chỉnh HopSize & IMSSA-DV-Hop, đa mục tiêu & 2D vuông và chữ C & Giảm sai số từ bước nhảy và khoảng cách. \\
 Wu et al. \cite{wu2024application} & 2024 & Ràng buộc hình học (GC) & Tối ưu có trọng số & 2D bất đẳng hướng (C/F/L/H) & Hiệu chỉnh khoảng cách vòng qua vật cản. \\
 Wang et al. \cite{wang2024multinode} & 2024 & Ước lượng khoảng cách đa nút & Đa mục tiêu + Hop Loss & 2D vuông, chữ C, O, X & Giảm thiểu đáng kể lỗi \textit{flip ambiguity}. \\
 Song et al. \cite{song2025improved} & 2025 & MCR + MaxHop + chọn neo & Tối ưu tọa độ & 2D vuông, chữ C, S & Lọc đường đi gấp khúc và nút neo bị che khuất. \\
+Niu et al. \cite{niu2025topology} & 2025 & Chọn tập con neo (tối ưu nhị phân) & GWO cải tiến & 2D không đều & Loại bỏ nút neo gây nhiễu theo cấu trúc topo. \\
+Yıldız \cite{yildiz2025accurate} & 2025 & Giữ hai giai đoạn đầu & FHO & Ngẫu nhiên, tròn, lưới vuông và chữ~S & Tối ưu tọa độ từ khoảng cách ước lượng. \\
+Rehman et al. \cite{rehman2025energy} & 2025 & Lọc đặc trưng sai số đa bước nhảy & LSTM (OLSTM-DVHop) & 2D vuông, chữ C, O, S & Học và hiệu chỉnh sai số tích lũy phi tuyến. \\
+Khan et al. \cite{khan2026quantum} & 2026 & Hiệu chỉnh khoảng cách nút yếu & Bầy đàn lượng tử (QGJO) & 2D phân bố không đều & Thoát cực tiểu cục bộ và cải thiện nút yếu. \\
 Yang \& Jia \cite{yang2026mega} & 2026 & Bù sai số topo + sàng lọc GDOP & Adaptive WLS + GWO & 2D bất đẳng hướng & Loại cấu hình neo suy biến và tăng hội tụ. \\
 \end{longtable}
 \endgroup
 
-Từ Bảng~\ref{tab:sota_summary} và khảo sát trên, có thể rút ra hai nhận xét định hướng quan trọng. Thứ nhất, các giải pháp đạt hiệu quả cao trên môi trường 2D bất đẳng hướng đều kết hợp \textbf{cải tiến đồng bộ nhiều tầng} (làm mịn bước nhảy, lọc nút neo bị che khuất hoặc có GDOP xấu và thay thế OLS bằng tối ưu hóa phi tuyến) thay vì chỉ thay đổi riêng bộ tìm kiếm ở Giai đoạn 3. Thứ hai, các hướng hiện có vẫn tồn tại những hạn chế thực tế cần tiếp tục giải quyết: các thuật toán metaheuristic đơn mục tiêu dễ rơi vào nghiệm đối xứng khi khoảng cách ước lượng bị lệch mạnh; các mô hình đa mục tiêu dùng \textit{Hop Loss} toàn mạng hoặc kết hợp nhiều mô-đun lại có chi phí tính toán cao và nhạy với việc tinh chỉnh tham số; đồng thời nhiều công trình mới chỉ đánh giá tách rời giữa bất đẳng hướng hình học (vật cản) và nhiễu sóng RIM (DOI). Đây chính là cơ sở để Chuyên đề 2 đi sâu phân tích các mô hình metaheuristic và xây dựng hàm mục tiêu phù hợp cho bài toán đề xuất.
+Một số phương pháp chỉ thay bộ giải tọa độ, như FHO-DV-Hop, trong khi các phương pháp khác cải tiến nhiều giai đoạn. Chuyên đề~2 sẽ xem xét cách dùng thông tin kết nối để phân biệt các nghiệm gần đối xứng và chi phí tính toán đi kèm.

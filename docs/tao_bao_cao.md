@@ -89,6 +89,8 @@
    - Lề chuẩn (`top=3.5cm`, `bottom=3.0cm`, `left=3.5cm`, `right=2.0cm`), dãn dòng `1,5 lines`, tiêu đề chương IN HOA CÓ DẤU, tên bảng phía trên / tên hình phía dưới, đánh số trang La Mã phần tiền mục và Ả Rập phần nội dung chính.
    - Trích dẫn tự động chuẩn **IEEE** (`\bibliographystyle{IEEEtran}` + `references.bib`) đúng Phụ lục 1 của QĐ 2992/QĐ-ĐHP-ĐT.
    - Biên dịch cục bộ: `xelatex main.tex` → `bibtex main` → `xelatex main.tex` → `xelatex main.tex` (đã cài MiKTeX 25.12). Trên Overleaf: chuyển _Menu → Compiler → XeLaTeX_.
+   - Bản Chuyên đề 1 hiện mô tả biến thể RIM theo bán kính, quy tắc liên kết hai chiều và các chỉ số dùng chung với hướng nghiên cứu. Quy tắc tính đồ thị và kịch bản đối chứng được theo dõi trong `docs/huong_nghien_cuu.md`.
+   - Phần Giới thiệu chung đi thẳng từ bài toán định vị đến phạm vi chuyên đề. Chương 1 dùng Hình 1.1 để tóm tắt cấu trúc nút. Hình 4.1 phân nhóm cơ chế theo giai đoạn và Bảng 4.1 ghi thiết lập gốc của từng công trình.
 
 ---
 

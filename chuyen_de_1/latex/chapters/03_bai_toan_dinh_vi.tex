@@ -90,31 +90,41 @@ Trong điều kiện triển khai thực tế, giả định mạng phẳng đ�
 
 \subsection{Mô hình đĩa đơn vị (UDG) và mô hình bất đẳng hướng vô tuyến (RIM)}
 
-Theo mô hình \textbf{Đồ thị Đĩa Đơn vị} (UDG), hai nút $u$ và $v$ kết nối trực tiếp khi và chỉ khi khoảng cách Euclid giữa chúng không vượt quá bán kính truyền thông danh định $R$:
+Trong miền không có vật cản, mô hình \textbf{đồ thị đĩa đơn vị} (UDG) cho phép hai nút $u$ và $v$ liên lạc trực tiếp khi và chỉ khi khoảng cách Euclid giữa chúng không vượt quá bán kính truyền thông danh định $R$:
 \begin{equation}
     (u, v) \in E \iff d(u, v) = \sqrt{(x_u - x_v)^2 + (y_u - y_v)^2} \le R.
     \label{eq:udg}
 \end{equation}
 
-Để phản ánh sự suy hao tín hiệu không đều theo phương vị $\theta \in [0, 360^\circ)$, \textbf{Mô hình truyền sóng bất đẳng hướng} (RIM) \cite{kanwar2021dv, sun2023improvement} xác định bán kính truyền thông thực tế theo hướng $\theta$ của nút $i$ là:
+Trên thực tế, tính không đẳng hướng của ăng-ten và suy hao kênh truyền theo phương khiến tầm phủ sóng biến thiên theo góc phương vị. Mô hình truyền sóng bất đẳng hướng (RIM) của Zhou và cộng sự \cite{zhou2006radio} mô tả hiện tượng này bằng một hệ số phụ thuộc hướng tác động lên suy hao đường truyền. Trong chuyên đề này, biến thể RIM theo bán kính giữ nguyên nguyên tắc truy hồi theo hướng và áp dụng trực tiếp hệ số $K_i(\theta)$ lên bán kính truyền thông danh định $R$, theo đó bán kính của nút $i$ tại hướng $\theta \in [0, 360^\circ)$ được xác định bởi:
 \begin{equation}
     R_i(\theta) = R \cdot K_i(\theta),
     \label{eq:rim_radius}
 \end{equation}
-trong đó $K_i(\theta)$ phụ thuộc vào \textbf{Độ bất đẳng hướng của sóng vô tuyến} (DOI) --- mức biến thiên cực đại của bán kính truyền thông trên mỗi độ góc --- theo hệ thức truy hồi:
+trong đó tham số độ bất đẳng hướng $\mathrm{DOI}$ giới hạn mức biến thiên cực đại của hệ số $K_i$ giữa hai góc nguyên liền kề. Tại các góc nguyên, dãy hệ số được sinh theo hệ thức truy hồi với $\varepsilon_{i,\theta}$ lấy mẫu độc lập từ phân bố đều trên $[-1, 1]$:
 \begin{equation}
     K_i(\theta) =
     \begin{cases}
         1, & \theta = 0, \\
-        K_i(\theta - 1) + \text{rand} \cdot \text{DOI}, & 0 < \theta < 360,\; \theta \in \mathbb{Z},
+        K_i(\theta - 1) + \varepsilon_{i,\theta}\,\mathrm{DOI}, & 1 \le \theta \le 359,\; \theta \in \mathbb{Z}.
     \end{cases}
     \label{eq:rim_k}
 \end{equation}
-với $\text{rand} \in [-1, 1]$ thỏa mãn điều kiện khép vòng $|K_i(0) - K_i(359)| \le \text{DOI}$ \cite{kanwar2021dv, sun2023improvement}. Khi $\text{DOI} = 0$, RIM trở về UDG lý tưởng; khi $\text{DOI} \in [0{,}05;\; 0{,}3]$, vùng phủ sóng bị méo theo phương và có thể phát sinh liên kết bất đối xứng.
+Mỗi nút trong mạng sở hữu một dãy hệ số riêng và được giữ cố định trong suốt một lần chạy mô phỏng. Một dãy chỉ được chấp nhận khi thỏa mãn đồng thời điều kiện dương $K_i(\theta) > 0$ tại mọi góc nguyên và điều kiện khép vòng $|K_i(359) - K_i(0)| \le \mathrm{DOI}$; đối với các hướng không nguyên, giá trị $K_i(\theta)$ được nội suy tuyến tính giữa hai góc nguyên kề nhau (kể cả giữa $359^\circ$ và $360^\circ \equiv 0^\circ$). Dễ thấy khi $\mathrm{DOI} = 0$, bán kính truyền thông bằng $R$ theo mọi phương và mô hình trở về trường hợp đẳng hướng.
 
 \subsection{Các dạng miền triển khai có vật cản}
 
-Khác với hiện tượng méo sóng tại từng nút ở trên, sự xuất hiện của vật cản địa hình (tòa nhà, hồ nước) hoặc vùng nút cạn pin tạo nên miền quan tâm không lồi, thường gọi là mạng bất đẳng hướng về hình học \cite{song2025improved, wang2024multinode, yang2026mega}. Bốn dạng miền 2D điển hình gồm (Hình~\ref{fig:udg_rim_topo}): miền vuông đều (không vật cản), miền chữ C (vật cản ăn sâu vào giữa), miền chữ O (lỗ hổng trung tâm) và miền chữ H (hai vùng khuyết đối xứng; tương tự các biến thể uốn khúc dạng chữ S hoặc chữ X trong một số nghiên cứu \cite{song2025improved, wang2019multi}). Bảng~\ref{tab:iso_vs_aniso} tóm tắt khác biệt cốt lõi giữa kịch bản lý tưởng và kịch bản có vật cản kết hợp RIM.
+Bên cạnh méo sóng vô tuyến, vật cản địa hình hoặc các vùng khuyết nút làm thay đổi trực tiếp hình học của miền quan tâm \cite{song2025improved, wang2024multinode, yang2026mega}. Hình~\ref{fig:udg_rim_topo} minh họa miền vuông không vật cản cùng ba miền không lồi phổ biến là chữ C, chữ O và chữ H; ngoài ra, một số công trình còn khảo sát thêm miền chữ S hoặc chữ X \cite{song2025improved, wang2019multi}.
+
+Gọi $D$ là miền cho phép bố trí nút (bao gồm cả biên) và $p_u, p_v$ là tọa độ thực của hai nút $u, v$. Trong mô hình thực nghiệm, phần không gian nằm ngoài $D$ được xem là vật cản chặn liên lạc vô tuyến trực tiếp. Đồ thị kết nối dùng để đếm bước nhảy giữ cạnh vô hướng $\{u, v\}$ khi và chỉ khi đoạn nối $[p_u, p_v]$ nằm trọn trong $D$ và cả hai nút đều nằm trong tầm truyền theo hướng về phía nhau. Với $\theta_{uv}$ ký hiệu góc phương vị từ $u$ đến $v$, điều kiện hình thành cạnh được phát biểu như sau:
+\begin{equation}
+    \{u,v\}\in E
+    \iff [p_u,p_v]\subseteq D
+    \quad\text{và}\quad
+    d(u,v)\le \min\{R_u(\theta_{uv}),R_v(\theta_{vu})\}.
+    \label{eq:network_edge}
+\end{equation}
+Như vậy, quy tắc chặn liên kết theo vật cản vẫn có hiệu lực ngay cả khi $\mathrm{DOI} = 0$; riêng trên miền vuông không có vật cản với $\mathrm{DOI} = 0$, biểu thức~\eqref{eq:network_edge} thu gọn đúng về mô hình UDG ở~\eqref{eq:udg}. Bảng~\ref{tab:iso_vs_aniso} đối chiếu hai cấu hình đánh giá tiêu biểu thường được sử dụng trong nghiên cứu định vị.
 
 \begin{figure}[htbp]
 \centering
@@ -171,16 +181,16 @@ Khác với hiện tượng méo sóng tại từng nút ở trên, sự xuất 
 
 \begin{table}[htbp]
 \centering
-\caption{So sánh môi trường đẳng hướng cổ điển và bất đẳng hướng thực tế.}
+\caption{Hai cấu hình đánh giá định vị.}
 \label{tab:iso_vs_aniso}
 \small
-\begin{tabular}{@{}p{3.0cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.7cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.7cm}@{}}
 \toprule
-\textbf{Khía cạnh} & \textbf{Môi trường cổ điển (2D Isotropic + UDG)} & \textbf{Môi trường thực tế (2D Anisotropic + RIM)} \\
+\textbf{Khía cạnh} & \textbf{Miền vuông, tầm truyền đẳng hướng} & \textbf{Miền có vật cản, tầm truyền bất đẳng hướng} \\
 \midrule
 \textbf{Hình học miền} & Hình vuông lồi, phân bố đều, không vật cản. & Miền không lồi có vật cản hoặc lỗ hổng (chữ C, O, H, S) \cite{song2025improved, wang2024multinode, yang2026mega}. \\
-\textbf{Truyền sóng} & Đĩa đơn vị lý tưởng UDG ($\text{DOI} = 0$). & Mô hình sóng RIM ($\text{DOI} \in [0, 0{,}3]$) \cite{kanwar2021dv, sun2023improvement}. \\
-\textbf{Đường đi -- khoảng cách} & Đường ngắn nhất gần thẳng; $\hat{d}_{ui} \approx d_{ui}$. & Đường ngắn nhất vòng qua vật cản; $\hat{d}_{ui}$ thường lớn hơn nhiều so với $d_{ui}$. \\
+\textbf{Truyền sóng} & Đồ thị đĩa đơn vị UDG ($\mathrm{DOI}=0$). & Bán kính thay đổi theo hướng với $\mathrm{DOI}>0$. \\
+\textbf{Sai lệch khoảng cách} & Vẫn có sai số do dùng số bước nhảy nguyên. & Đường đi vòng có thể làm tăng khoảng cách ước lượng. \\
 \textbf{Ý nghĩa đánh giá} & Đã được nghiên cứu rộng rãi; ít phản ánh điều kiện có vật cản. & Kịch bản trọng tâm của các nghiên cứu gần đây \cite{song2025improved, wang2024multinode, yang2026mega}. \\
 \bottomrule
 \end{tabular}
@@ -190,14 +200,14 @@ Khác với hiện tượng méo sóng tại từng nút ở trên, sự xuất 
 
 Ở mức hệ thống, một kỹ thuật định vị trong WSN thường được xem xét tổng hợp trên các tiêu chí: độ chính xác, độ ổn định lặp lại, độ phủ, khả năng chịu lỗi trước nhiễu và vật cản, khả năng mở rộng, hiệu quả năng lượng, tuổi thọ mạng, độ phức tạp tính toán và đáp ứng thời gian thực \cite{vishwas2025recent, ahmad2024optimization}.
 
-Để định lượng hiệu năng trên một cấu hình mạng gồm $N_u$ nút chưa biết, gọi $\mathcal{U}_{\text{loc}} \subseteq \{1, \dots, N_u\}$ là tập các nút chưa biết nhận được tọa độ ước lượng hợp lệ (ví dụ nằm trong thành phần liên thông có ít nhất ba nút neo không đồng thẳng hàng), với số lượng $N_{\text{loc}} = |\mathcal{U}_{\text{loc}}|$. Khi $N_{\text{loc}} < N_u$, các chỉ số sai số dưới đây được tính trên tập $\mathcal{U}_{\text{loc}}$, còn độ phủ được báo cáo đồng thời trên toàn bộ $N_u$ nút chưa biết để tránh đánh giá thiên lệch. Với mỗi nút $u \in \mathcal{U}_{\text{loc}}$, sai số Euclid giữa tọa độ ước lượng $(\hat{x}_u, \hat{y}_u)$ và tọa độ thực $(x_u, y_u)$ là:
+Gọi $\mathcal{U}_{\text{loc}}$ là tập các nút chưa biết có tọa độ ước lượng hợp lệ và $N_{\text{loc}} = |\mathcal{U}_{\text{loc}}|$. Để tránh sai lệch khi tồn tại nút cô lập hoặc không đủ điều kiện giải, các chỉ số sai số được tính trên tập $\mathcal{U}_{\text{loc}}$ và luôn báo cáo song song với độ phủ trên toàn bộ $N_u$ nút chưa biết; trong trường hợp $N_{\text{loc}} = 0$, các chỉ số sai số được ghi nhận là khuyết, còn độ lệch chuẩn mẫu theo nút đòi hỏi $N_{\text{loc}} \ge 2$. Với mỗi nút $u \in \mathcal{U}_{\text{loc}}$, sai số Euclid giữa tọa độ ước lượng và tọa độ thực được xác định bởi:
 \begin{equation}
     e_u = \sqrt{(\hat{x}_u - x_u)^2 + (\hat{y}_u - y_u)^2}.
     \label{eq:euclid_err}
 \end{equation}
 
 Sáu chỉ số định lượng cốt lõi được sử dụng để báo cáo và so sánh thuật toán gồm (Bảng~\ref{tab:eval_metrics}):
-\begin{enumerate}[leftmargin=1.2cm]
+\begin{enumerate}[leftmargin=1.2cm, itemsep=1pt, topsep=3pt]
     \item \textbf{Sai số định vị chuẩn hóa theo bán kính truyền thông (NLE):}
     \begin{equation}
         \text{NLE} = \frac{1}{N_{\text{loc}} \cdot R} \sum_{u \in \mathcal{U}_{\text{loc}}} e_u \times 100\%.
@@ -231,14 +241,13 @@ Sáu chỉ số định lượng cốt lõi được sử dụng để báo cáo
     \item \textbf{Thời gian chạy (\textit{Runtime}) và độ phức tạp $O(\cdot)$:} Đánh giá chi phí tính toán thực tế cùng sự đánh đổi giữa độ chính xác và thời gian xử lý \cite{song2025improved}.
 \end{enumerate}
 
-Các quy trình thiết kế thực nghiệm lặp theo nhiều hạt giống ngẫu nhiên, phân tích cắt bỏ thành phần và kiểm định thống kê phi tham số sẽ được trình bày cụ thể trong phần phương pháp thực nghiệm ở Chuyên đề 3.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Chỉ số đánh giá định vị.}
 \label{tab:eval_metrics}
 \small
-\begin{tabular}{@{}p{3.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
 \toprule
 \textbf{Nhóm} & \textbf{Chỉ số} & \textbf{Ý nghĩa đánh giá} \\
 \midrule
@@ -248,3 +257,5 @@ Các quy trình thiết kế thực nghiệm lặp theo nhiều hạt giống ng
 \bottomrule
 \end{tabular}
 \end{table}
+
+Để so sánh công bằng, các kịch bản thực nghiệm cần tách bạch từng yếu tố: khi khảo sát vật cản thì đối chiếu các miền ở cùng mức $\mathrm{DOI}$; khi khảo sát $\mathrm{DOI}$ thì giữ nguyên miền, vị trí nút và tập nút neo. Trong mỗi lần chạy, các thuật toán dùng chung đồ thị ở bán kính danh định $R$, còn thuật toán đa bán kính áp dụng nhất quán quy tắc~\eqref{eq:network_edge} cùng dãy hệ số RIM ở từng mức. Khi thay đổi tỷ lệ nút neo, tổng số nút hoặc $R$, cần báo cáo đồng thời sai số, độ phủ và thời gian chạy (đánh giá năng lượng đòi hỏi mô hình tiêu thụ riêng). Quy trình chạy lặp Monte Carlo ghép cặp, phân tích loại bỏ thành phần và kiểm định thống kê phi tham số sẽ được trình bày chi tiết ở Chuyên đề~3.

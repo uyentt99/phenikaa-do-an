@@ -51,7 +51,7 @@
   - `2025_Song_MHMCR-Anisotropic-DV-Hop.pdf` (**MHMCR-DV-Hop**, *IEEE TVT* Q1), `2025_Niu_Topology-Aware-Anchor-DV-Hop.pdf` (BGWO chọn neo theo topo).
   - Rà soát đối chiếu thêm xu hướng mới nhất 2025–2026 (`MEGA-DV-Hop` — Yang & Jia 2026 *IEEE IoTJ*; `DAPA-QCOA` — Afizudeen & Pavithra 2025) để đảm bảo tính mới không trùng lặp.
 - **4.3. Nhóm tối ưu hóa Đa mục tiêu cho DV-Hop:**
-  - `2019_WangP_MultiObjective-NSGA2-DV-Hop.pdf` (NSGA-II 2D), `2019_Cai_MultiObjective-3D-NSGA2-DV-Hop.pdf` (3D), `2023_Liu_MultiObjective-SSA-DV-Hop.pdf` (MOSSA), `2023_WangP_3D-ManyObjective-NSGA3-DV-Hop.pdf` (NSGA-III), `2024_WangP_Multinode-HopLoss-DV-Hop.pdf` (**DEMN+HopLoss**, *IEEE IoTJ* Q1).
+  - `2019_WangP_MultiObjective-NSGA2-DV-Hop.pdf` (NSGA-II 2D), `2019_Cai_MultiObjective-3D-NSGA2-DV-Hop.pdf` (3D), `2023_Liu_MultiObjective-SSA-DV-Hop.pdf` (IMSSA-DV-Hop), `2023_WangP_3D-ManyObjective-NSGA3-DV-Hop.pdf` (NSGA-III), `2024_WangP_Multinode-HopLoss-DV-Hop.pdf` (**DEMN+HopLoss**, *IEEE IoTJ* Q1).
 - **4.4. Bảng tổng hợp so sánh đa chiều:** Cơ chế Bước 1–2, hàm mục tiêu & bộ giải Bước 3, môi trường (Isotropic vs Anisotropic, UDG vs RIM), ưu điểm & hạn chế còn tồn tại.
 
 ### 5. Phân tích khoảng trống nghiên cứu, định hướng đề xuất & Kết luận Chuyên đề 2 *(3–4 trang)*

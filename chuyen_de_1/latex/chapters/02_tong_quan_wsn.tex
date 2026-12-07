@@ -2,18 +2,59 @@
 
 \section{Kiến trúc nút cảm biến và mạng cảm biến không dây}
 
-Một \textbf{nút cảm biến} (\textit{sensor node}) được hình thành bằng cách tích hợp bộ phận cảm nhận tín hiệu vật lý (nhiệt độ, độ ẩm, áp suất, rung động, nồng độ khí) với bộ vi điều khiển, bộ thu phát vô tuyến và bộ cấp nguồn \cite{kandris2024advanced, murthy2024applications}. Khi triển khai số lượng lớn các nút cảm biến trên một \textbf{miền quan tâm} cùng với một hoặc nhiều \textbf{trạm thu phát} (\textit{sink}), ta thu được một \textbf{mạng cảm biến không dây} (WSN). Các nút cảm biến thực hiện đo đạc liên tục và chuyển tiếp dữ liệu theo cơ chế đa bước nhảy (\textit{multi-hop}) về trạm thu phát --- nơi có nguồn năng lượng ổn định và năng lực xử lý cao để tổng hợp dữ liệu và kết nối tới hệ thống người dùng cuối \cite{kandris2024advanced, murthy2024applications}.
+Cảm biến chuyển đại lượng vật lý như nhiệt độ hoặc độ ẩm thành tín hiệu có thể xử lý. Khi tích hợp cảm biến với các khối xử lý, truyền thông và cấp nguồn, ta thu được một \textbf{nút cảm biến} (\textit{sensor node}). Nhiều nút cảm biến được bố trí trong một \textbf{miền quan tâm} và kết nối với một hoặc nhiều \textbf{trạm thu phát} (\textit{sink}) tạo thành mạng cảm biến không dây (WSN). Trạm thu phát tập hợp dữ liệu để chuyển tới hệ thống sử dụng \cite{kandris2024advanced, murthy2024applications}.
 
-Về mặt phần cứng, mỗi nút cảm biến gồm bốn khối cơ bản: \textbf{khối cảm biến} (đầu dò và bộ chuyển đổi tương tự -- số), \textbf{khối xử lý} (vi điều khiển và bộ nhớ dung lượng nhỏ), \textbf{khối thu phát vô tuyến} (truyền thông công suất thấp theo các chuẩn như IEEE 802.15.4/ZigBee, BLE, LoRa với các trạng thái phát, thu, chờ và ngủ) và \textbf{khối nguồn} (pin dung lượng hữu hạn, có thể kết hợp mạch thu hoạch năng lượng) \cite{kandris2024advanced, murthy2024applications}. Ngoài ra, một tỷ lệ nhỏ nút có thể gắn thêm bộ thu GPS để làm mốc tọa độ, hoặc bộ phận di chuyển trong mạng cảm biến di động \cite{vishwas2025recent}.
+Hình~\ref{fig:sensor_node} minh họa một nút điển hình. Khối cảm biến và bộ chuyển đổi tương tự -- số (ADC) đưa dữ liệu vào khối xử lý. Bộ thu phát vô tuyến trao đổi dữ liệu với các nút lân cận. Khối nguồn cấp điện cho các bộ phận này. Nút neo có thể dùng bộ thu GPS để xác định tọa độ \cite{kandris2024advanced, murthy2024applications, vishwas2025recent}.
 
-Xét theo tổ chức kết nối, WSN thường vận hành theo kiến trúc hình sao (\textit{star}), cây phân cấp cụm (\textit{tree/cluster}), lưới đa bước nhảy (\textit{mesh}) hoặc lai ghép (\textit{hybrid}), được tổng hợp ở Bảng~\ref{tab:wsn_topology} \cite{kandris2024advanced, murthy2024applications}; đồng thời có thể phân biệt theo tính đồng nhất phần cứng, tính tĩnh hay di động và truyền đơn chặng hay đa chặng \cite{kandris2024advanced, vishwas2025recent}. Trong phạm vi bài toán định vị của chuyên đề này, mạng được mô hình hóa dưới dạng mạng lưới tĩnh đa bước nhảy và các nút cảm biến được chia theo trạng thái biết tọa độ thành hai tập rời nhau: \textbf{nút neo} (\textit{anchor nodes}) đã biết tọa độ thực và \textbf{nút chưa biết} (\textit{unknown nodes}) cần ước lượng vị trí \cite{vishwas2025recent, niculescu2003dv}.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    block/.style={rectangle, rounded corners=3pt, draw=blue!70!black, fill=blue!7, line width=0.8pt, align=center, text width=3.45cm, minimum height=1.45cm, inner sep=4pt},
+    pwrblock/.style={rectangle, rounded corners=3pt, draw=orange!80!black, fill=orange!10, line width=0.8pt, align=center, text width=4.6cm, minimum height=1.15cm, inner sep=4pt},
+    optblock/.style={rectangle, rounded corners=3pt, draw=black!65, dashed, fill=gray!8, line width=0.8pt, align=center, text width=4.8cm, minimum height=1.15cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2mm]}, line width=0.85pt, draw=blue!70!black},
+    darr/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=0.85pt, draw=blue!70!black},
+    parr/.style={-{Stealth[length=2mm]}, dashed, line width=0.75pt, draw=orange!80!black},
+    oarr/.style={-{Stealth[length=2mm]}, dashed, line width=0.75pt, draw=black!65}
+]
+    % Khung bao ngoài
+    \draw[rounded corners=5pt, dashed, draw=black!50, fill=gray!2, line width=0.7pt] (-6.75, -3.10) rectangle (6.75, 1.95);
+    \node[anchor=north west, font=\footnotesize\bfseries, text=black!80] at (-6.55, 1.82) {Nút cảm biến không dây};
+
+    % Hàng trên: 3 khối chính
+    \node[block] (sense) at (-4.55, 0.35) {\textbf{Khối cảm biến}\\(Đầu dò + ADC)};
+    \node[block] (proc)  at (0.0,   0.35) {\textbf{Khối xử lý}\\(Vi điều khiển + Bộ nhớ)};
+    \node[block] (rf)    at (4.55,  0.35) {\textbf{Khối thu phát}\\(Vô tuyến)};
+
+    % Hàng dưới: Khối nguồn & Mô-đun mở rộng
+    \node[pwrblock] (pwr) at (-2.95, -2.15) {\textbf{Khối nguồn}\\(Pin / Thu hoạch năng lượng)};
+    \node[optblock] (opt) at (2.95,  -2.15) {\textbf{Mô-đun mở rộng (tùy chọn)}\\(GPS ở nút neo / Di chuyển)};
+
+    % Liên kết dữ liệu
+    \draw[arr]  (sense.east) -- (proc.west);
+    \draw[darr] (proc.east)  -- (rf.west);
+
+    % Liên kết nguồn (cấp tới cả 3 khối)
+    \draw[parr] (pwr.north) -- ++(0, 0.55) -| (sense.south);
+    \draw[parr] (pwr.north) -- ++(0, 0.55) -| ([xshift=-0.55cm]proc.south);
+    \draw[parr] (pwr.north) -- ++(0, 0.55) -| (rf.south);
+
+    % Liên kết mô-đun mở rộng (đường đi riêng không đè đường nguồn)
+    \draw[oarr] (opt.north) -- ++(0, 0.28) -| ([xshift=0.55cm]proc.south);
+\end{tikzpicture}
+\caption{Cấu trúc phần cứng cơ bản của một nút cảm biến không dây.}
+\label{fig:sensor_node}
+\end{figure}
+
+Bảng~\ref{tab:wsn_topology} trình bày một số kiến trúc theo cách tổ chức kết nối. WSN cũng có thể được phân loại theo tính đồng nhất của phần cứng, sự di chuyển của nút và việc truyền trực tiếp hay qua các nút trung gian \cite{kandris2024advanced, murthy2024applications, vishwas2025recent}.
 
 \begin{table}[htbp]
 \centering
 \caption{Kiến trúc topo phổ biến trong WSN.}
 \label{tab:wsn_topology}
 \small
-\begin{tabular}{@{}p{2.6cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\begin{tabular}{@{}p{2.55cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{3.55cm}@{}}
 \toprule
 \textbf{Cấu trúc topo} & \textbf{Đặc điểm kết nối} & \textbf{Ưu điểm chính} & \textbf{Hạn chế chính} \\
 \midrule
@@ -25,8 +66,10 @@ Xét theo tổ chức kết nối, WSN thường vận hành theo kiến trúc h
 \end{tabular}
 \end{table}
 
+Chuyên đề xét \textbf{mạng tĩnh đa bước nhảy}. Vị trí các nút cố định sau khi triển khai. Bản tin có thể đi qua các nút trung gian, nhờ đó các \textbf{nút chưa biết} (\textit{unknown nodes}) nhận được thông tin từ \textbf{nút neo} (\textit{anchor nodes}) đã biết tọa độ \cite{vishwas2025recent, niculescu2003dv}.
+
 \section{Vai trò của thông tin vị trí và các ràng buộc thực tế}
 
-Khả năng triển khai linh hoạt và hoạt động tự trị giúp WSN được ứng dụng rộng rãi trong giám sát môi trường, nông nghiệp thông minh, y tế, công nghiệp và cứu hộ cứu nạn \cite{kandris2024advanced, murthy2024applications}. Chẳng hạn, trong hệ thống cảnh báo sớm cháy rừng hoặc theo dõi sự cố hầm mỏ, các bản tin nhiệt độ và nồng độ khí từ nút cảm biến chỉ giúp lực lượng ứng cứu hành động kịp thời khi hệ thống xác định chính xác tọa độ khu vực phát sinh cảnh báo \cite{vishwas2025recent}. Ngoài giá trị ở tầng ứng dụng, vị trí nút còn hỗ trợ trực tiếp cho định tuyến địa lý, phân vùng bao phủ và quản lý năng lượng toàn mạng \cite{vishwas2025recent}.
+Thông tin vị trí giúp gắn một cảnh báo, chẳng hạn cảnh báo cháy rừng, với khu vực cần kiểm tra. Tọa độ nút còn hỗ trợ định tuyến địa lý và đánh giá vùng bao phủ \cite{vishwas2025recent}.
 
-Tuy nhiên, việc xây dựng giải pháp định vị cho WSN phải đồng thời đáp ứng ba ràng buộc kỹ thuật khắt khe \cite{kandris2024advanced, murthy2024applications, vishwas2025recent}: (i) \textbf{ràng buộc năng lượng}, do nút chạy pin khó thay thế và truyền thông vô tuyến tiêu tốn năng lượng lớn hơn nhiều so với tính toán cục bộ, buộc giao thức định vị phải tiết giảm số bản tin trao đổi; (ii) \textbf{giới hạn phần cứng và chi phí}, khiến việc trang bị GPS hoặc mạch đo thời gian/góc độ chính xác cao cho toàn bộ mạng trở nên bất khả thi ở quy mô hàng trăm nút; và (iii) \textbf{tác động của môi trường và địa hình}, khi vật cản vật lý, che khuất và suy hao đa đường làm biến dạng vùng phủ sóng và phá vỡ tính đều đặn của đồ thị kết nối. Chính các ràng buộc này tạo động lực trực tiếp cho bài toán định vị không đo khoảng cách sẽ được phân tích trong Chương~2.
+Dung lượng pin, năng lực xử lý và chi phí phần cứng giới hạn các phép đo có thể triển khai trên toàn mạng \cite{kandris2024advanced, murthy2024applications}. Vật cản và tầm truyền thay đổi theo hướng còn ảnh hưởng đến các liên kết được dùng để suy ra vị trí. Các ràng buộc này dẫn đến bài toán định vị dựa trên thông tin kết nối, được mô hình hóa ở Chương~2.

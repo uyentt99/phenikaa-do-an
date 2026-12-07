@@ -29,9 +29,9 @@
 - **2.2. Tầng 1 (Tinh chỉnh số hop):** Bán kính truyền thông đa mức (**MCR** 1-hop) kết hợp ngưỡng cắt **MaxHop** nhằm loại bỏ đường vòng dài qua vật cản.
 - **2.3. Tầng 2 (`HopSize` có trọng số, lọc nút neo ngoại lai & thu hẹp miền tìm kiếm $\Omega_u$):**
   - Cơ chế sàng lọc nút neo có sai lệch hình học lớn và tính `HopSize` có trọng số.
-  - Xây dựng hộp bao **Min-Max Bounding Box $\Omega_u$** cho từng nút chưa biết.
+  - Dùng phần giao của hộp bao Min–Max và miền triển khai làm miền tìm kiếm xấp xỉ. Quay về miền triển khai khi phần giao rỗng hoặc thiếu dữ liệu để dựng hộp.
 - **2.4. Tầng 3 (Tối ưu hóa tọa độ bằng Metaheuristic):**
-  - Thiết kế hàm mục tiêu: độ khớp khoảng cách có trọng số $f_1(x_u, y_u)$ và hàm độ nhất quán topo cục bộ $f_2(x_u, y_u)$ chi phí $O(|\mathcal{A}_u|)$ xử lý *flip ambiguity*.
+  - Thiết kế hàm mục tiêu từ độ khớp khoảng cách và độ nhất quán kết nối. Kiểm tra khả năng phân biệt nghiệm gần đối xứng và chi phí đánh giá theo phương án đã chọn.
   - Bộ giải Metaheuristic (**NSGA-II cải tiến / MO-FHO** + chọn nghiệm Pareto bằng **Knee-point / TOPSIS** cho P1; hoặc **FHO cải tiến** cho P2; hoặc **Binary + Continuous** cho P3).
 - **2.5. Mã giả (Pseudocode) đầy đủ và phân tích độ phức tạp lý thuyết $O(\cdot)$** (so sánh chi phí thời gian/bộ nhớ với DV-Hop gốc và các baseline).
 
@@ -39,7 +39,7 @@
 - Môi trường phần cứng/phần mềm Python (`src/`), cơ chế cố định `random seed` ghép cặp cho **50 lần chạy Monte Carlo** (đồng bộ với `docs/code.md`).
 - **Không gian & mô hình mạng:** Vùng $100\text{ m}\times 100\text{ m}$ + mở rộng $200\text{ m}\times 200\text{ m}$ (kiểm tra Scalability); 4 topo (**Random Uniform, C-shaped, O-shaped, H/S-shaped**); mô hình sóng **UDG** và **RIM** ($\text{DOI} \in \{0.0, 0.05, 0.1, 0.2, 0.3\}$).
 - **Bộ thuật toán đối chứng (gói đã chốt B2 hoặc B3 — ~70% SOTA 2023–2026):**
-  - Gói khuyến nghị **B2**: `DV-Hop (2003)`, `PSO-DV-Hop (2018)`, `NSGA-II-DV-Hop (2019)`, `MOSSA-DV-Hop (2023)`, `DEMN+HopLoss (2024)`, `MHMCR-DV-Hop (2025)`, `FHO-DV-Hop (2025)` *(hoặc gói **B3** bổ sung `GC-DV-Hop 2024`, `BGWO 2025`, `QGJO 2026`)*.
+  - Gói khuyến nghị **B2**: `DV-Hop (2003)`, `PSO-DV-Hop (2018)`, `NSGA-II-DV-Hop (2019)`, `IMSSA-DV-Hop (2023)`, `DEMN+HopLoss (2024)`, `MHMCR-DV-Hop (2025)`, `FHO-DV-Hop (2025)` *(hoặc gói **B3** bổ sung `GC-DV-Hop 2024`, `BGWO 2025`, `QGJO 2026`)*.
 - **Bộ chỉ số & kiểm định thống kê:** `ALE/NLE (%)`, `RMSE (m)`, `Std`, `IQR` (**Boxplot**), **Node-error CDF**, `Coverage`, `Runtime`, đường cong hội tụ, **Wilcoxon signed-rank test** và **Friedman test kèm Holm-adjusted $p$-value** ($p < 0.05$).
 
 ### 4. Kết quả thực nghiệm, Ablation Study và phân tích *(12–15 trang)*
