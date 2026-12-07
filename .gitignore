@@ -1,0 +1,38 @@
+# Kho tài liệu PDF/ZIP & biểu mẫu gốc dung lượng lớn (không đẩy lên Git)
+dv-hop/
+Template/
+decuongts_tranthiuyen.pdf
+*.zip
+*.rar
+*.7z
+
+# Dữ liệu đầu ra mô phỏng nặng (giữ file nhỏ/bảng tổng hợp nếu cần bằng git add -f)
+results/
+outputs/
+
+# Tệp tạm Office / PDF / OS
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Môi trường & cache Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Tệp tạm MATLAB / LaTeX (nếu dùng sau này)
+*.asv
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz

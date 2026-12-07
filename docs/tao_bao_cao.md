@@ -1,0 +1,83 @@
+# Quy cách & Hướng dẫn Tạo Báo cáo (Chuyên đề & Luận văn Thạc sĩ)
+
+> **Cập nhật lần cuối:** 2026-12-07  
+> **Nguồn quy định gốc:**
+> - `Template/Cau truc, hinh thuc luan van ThS KT-KHUD (1).pdf` (Đại học Phenikaa — khối Kỹ thuật & KHUD)
+> - `Template/2992. (300726) QĐ ban hành Quy định về trích dẫn và kiểm tra trùng lặp dữ liệu trong đào tạo ThS, TS (1).pdf` (QĐ số 2992/QĐ-ĐHP-ĐT ngày 30/07/2026)
+> - `Template/Mẫu Bìa Chuyên đề.docx`
+
+---
+
+## 1. Cấu trúc chuẩn Luận văn Thạc sĩ (khối Kỹ thuật – KHUD)
+
+### A. Phần tiền mục (đánh số trang chữ La Mã thường: `i, ii, iii...`)
+1. **Trang bìa chính:** Bìa cứng, in chữ nhũ vàng (theo Phụ lục 1).
+2. **Trang phụ bìa:** (theo Phụ lục 2).
+3. **Lời cảm ơn.**
+4. **Lời cam đoan:** Theo mẫu chuẩn trang 8 của hướng dẫn (cam đoan công trình nghiên cứu của riêng tác giả, trung thực, chưa công bố trong công trình khác, ghi rõ trích dẫn).
+5. **Danh mục các chữ viết tắt:** Xếp theo thứ tự bảng chữ cái (A → Z).
+6. **Danh mục các bảng, hình vẽ, biểu đồ:** Xếp theo thứ tự xuất hiện.
+7. **Mục lục:** (theo Phụ lục 3).
+
+### B. Phần nội dung chính (đánh số trang số Ả Rập: `1, 2, 3...` ở giữa phía dưới; độ dài **50–70 trang**, không tính TLTK và Phụ lục)
+- **Mở đầu (~2 trang):** Lý do chọn đề tài, mục tiêu chung & mục tiêu cụ thể, đối tượng & phạm vi nghiên cứu, phương pháp nghiên cứu, ý nghĩa khoa học & thực tiễn, cấu trúc luận văn.
+- **Chương 1. Tổng quan (~30%):** Tổng quan lĩnh vực WSNs, bài toán định vị, thuật toán DV-Hop và các công trình liên quan; chỉ ra khoảng trống nghiên cứu.
+- **Chương 2. Phương pháp, kỹ thuật nghiên cứu (~20%):** Trình bày chi tiết thuật toán DV-Hop, cơ sở lý thuyết metaheuristic và phương pháp/mô hình cải tiến đề xuất, kịch bản và chỉ số đánh giá.
+- **Chương 3. Kết quả và thảo luận (~50%):** Thiết lập mô phỏng, kết quả thực nghiệm trên các kịch bản mạng, so sánh định lượng với baseline & SOTA, phân tích ưu/nhược điểm và thảo luận.
+- **Kết luận và khuyến nghị (~2 trang):** Tóm tắt kết quả đạt được, đóng góp chính, hạn chế và hướng phát triển tiếp theo.
+
+### C. Phần hậu mục
+- **Tài liệu tham khảo:** Trình bày nhất quán theo chuẩn **IEEE**.
+- **Phụ lục (nếu có):** Bảng số liệu chi tiết, mã nguồn trích đoạn, minh họa bổ sung.
+
+---
+
+## 2. Quy chuẩn định dạng văn bản
+
+| Hạng mục | Quy định bắt buộc (Đại học Phenikaa) |
+| :--- | :--- |
+| **Khổ giấy & in ấn** | A4 (210 × 297 mm), in 1 mặt |
+| **Phông chữ & cỡ chữ** | Times New Roman, cỡ **13**, bảng mã Unicode |
+| **Dãn dòng** | **1,5 lines** |
+| **Lề trang** | Trên: **3,5 cm** · Dưới: **3,0 cm** · Trái: **3,5 cm** · Phải: **2,0 cm** |
+| **Tiêu đề chương** | CHỮ IN HOA CÓ DẤU, bắt đầu trên trang mới |
+| **Đánh số tiểu mục** | Số Ả Rập, tối đa **4 cấp** (ví dụ: `2.1.3.1`), không dùng quá sâu |
+| **Bảng (Table)** | Tên bảng đặt **phía trên**, đánh số theo chương (vd: `Bảng 3.1. ...`) |
+| **Hình / Sơ đồ / Biểu đồ** | Tên hình đặt **phía dưới**, đánh số theo chương (vd: `Hình 3.4. ...`) |
+| **Ngôn ngữ trong hình** | Dùng **tiếng Việt** thống nhất (trừ thuật ngữ chuyên ngành không dịch được như `DV-Hop`, `PSO`, `RMSE`, `WSN`) |
+
+---
+
+## 3. Quy chuẩn cho Chuyên đề 1, 2, 3
+
+- Sử dụng bìa chuẩn theo `Template/Mẫu Bìa Chuyên đề.docx`:
+  - Tiêu ngữ: `BỘ GIÁO DỤC VÀ ĐÀO TẠO` / `ĐẠI HỌC PHENIKAA` / `KHOA/VIỆN...`
+  - Tiêu đề: `CHUYÊN ĐỀ NGHIÊN CỨU` + Tên chuyên đề.
+  - Thông tin: Ngành/chuyên ngành (`Khoa học máy tính`), Mã số ngành (`8480101`), Họ tên học viên (`Trần Thị Uyên`), Mã số học viên *(cần điền)*, Giảng viên hướng dẫn (`TS. Nguyễn Thị Hạnh`), `Hà Nội - 202...`.
+- Tuân thủ cùng quy chuẩn trình bày (Times New Roman 13, A4, lề chuẩn, trích dẫn IEEE) và quy định chống đạo văn QĐ 2992/QĐ-ĐHP-ĐT để có thể **tái sử dụng có chọn lọc** và tổng hợp mượt sang Luận văn cuối cùng.
+
+---
+
+## 4. Checklist Trích dẫn & Kiểm tra Trùng lặp (QĐ 2992/QĐ-ĐHP-ĐT)
+
+- [ ] **Tỷ lệ trùng lặp tổng thể ≤ 20%** (nếu > 20% bắt buộc chỉnh sửa và quét lại).
+- [ ] **Các phần không thuộc diện kiểm tra trùng lặp:** Danh mục TLTK, Lời cảm ơn, Lời cam đoan, Danh mục chữ viết tắt, Danh mục bảng/hình.
+- [ ] **Không vi phạm gian lận học thuật:**
+  - Không dùng thủ thuật ẩn chữ, chèn ký tự trắng, đổi bảng mã để đánh lừa phần mềm.
+  - Không sao chép nội dung do AI tạo sinh không hợp lệ.
+  - Không tự đạo văn hoặc dịch nguyên văn từ bài báo tiếng Anh mà không diễn giải lại & trích dẫn nguồn.
+- [ ] **Chuẩn trích dẫn IEEE nhất quán:** Số trong ngoặc vuông `[1]`, `[2, 10]`, `[2-5]`, xếp theo thứ tự xuất hiện, không còn chú thích nháp kiểu `[Recent Trends, 2025]`.
+- [ ] **Hoàn tất quy trình kiểm tra 5 bước trước khi nộp luận văn:**
+  1. Học viên tự quét trùng lặp bằng tài khoản trường cấp.
+  2. GVHD xem xét báo cáo trùng lặp và ký xác nhận (Phụ lục 2, Phụ lục 4).
+  3. Trung tâm Thông tin – Thư viện kiểm tra và xác nhận chính thức.
+  4. Nộp Đơn vị chuyên môn (kèm Phụ lục 3 nếu có đề nghị loại trừ nguồn hợp lệ).
+  5. Nộp Ban Đào tạo theo lịch bảo vệ.
+
+---
+
+## 5. Quy trình soạn thảo từ Markdown → Word/PDF
+
+1. Soạn nội dung nháp và cấu trúc ý tưởng trực tiếp trong các file `reports/*.md` để dễ rà soát, kiểm soát trích dẫn và đồng bộ với `docs/`.
+2. Chèn hình vẽ từ `results/figures/` (độ phân giải ≥ 300 DPI, nhãn tiếng Việt).
+3. Khi hoàn thiện từng Chuyên đề / Luận văn, chuyển đổi sang `.docx` (bằng Pandoc hoặc nhập vào file mẫu Word của trường) và kiểm tra lại toàn bộ font, lề, đánh số hình/bảng, mục lục tự động trước khi quét trùng lặp.
