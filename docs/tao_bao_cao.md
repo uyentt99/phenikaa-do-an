@@ -1,6 +1,6 @@
 # Quy cách & Hướng dẫn Tạo Báo cáo (Chuyên đề & Luận văn Thạc sĩ)
 
-> **Cập nhật lần cuối:** 2026-12-07  
+> **Cập nhật lần cuối:** 2026-12-08  
 > **Nguồn quy định gốc:**
 > - `Template/Cau truc, hinh thuc luan van ThS KT-KHUD (1).pdf` (Đại học Phenikaa — khối Kỹ thuật & KHUD)
 > - `Template/2992. (300726) QĐ ban hành Quy định về trích dẫn và kiểm tra trùng lặp dữ liệu trong đào tạo ThS, TS (1).pdf` (QĐ số 2992/QĐ-ĐHP-ĐT ngày 30/07/2026)
@@ -80,4 +80,20 @@
 
 1. Soạn nội dung nháp và cấu trúc ý tưởng trực tiếp trong các file `reports/*.md` để dễ rà soát, kiểm soát trích dẫn và đồng bộ với `docs/`.
 2. Chèn hình vẽ từ `results/figures/` (độ phân giải ≥ 300 DPI, nhãn tiếng Việt).
-3. Khi hoàn thiện từng Chuyên đề / Luận văn, chuyển đổi sang `.docx` (bằng Pandoc hoặc nhập vào file mẫu Word của trường) và kiểm tra lại toàn bộ font, lề, đánh số hình/bảng, mục lục tự động trước khi quét trùng lặp.
+3. Khi hoàn thiện từng Chuyên đề / Luận văn, chuyển đổi sang `.docx` (bằng Pandoc hoặc nhập vào file mẫu Word của trường) hoặc biên dịch trực tiếp bằng **LaTeX** (kèm tệp `references.bib`) và kiểm tra lại toàn bộ font, lề, đánh số hình/bảng, mục lục tự động trước khi quét trùng lặp.
+
+---
+
+## 6. Phong cách hành văn & Quy tắc đặt tiêu đề (Chuẩn cá nhân của học viên)
+
+*(Tổng hợp từ ĐATN Đại học Bách khoa `DATN-BK-20202-TranThiUyen.zip` và Đề cương dự tuyển `decuongts_tranthiuyen.pdf` — áp dụng thống nhất cho Chuyên đề 1, 2, 3 và Luận văn Thạc sĩ)*
+
+1. **Cách đặt tiêu đề:**
+   - **Ngắn gọn, trực diện, thuần Việt học thuật**, tránh ghép nhiều vế dài hoặc chêm ngoặc đơn giải thích dài ở tiêu đề (ví dụ: dùng *Giới thiệu chung*, *Tổng quan về mạng cảm biến không dây*, *Bài toán định vị trong mạng cảm biến không dây*, *Các kỹ thuật định vị*, *Phương pháp đánh giá*, *Các nghiên cứu liên quan*, *Kết luận*).
+   - Các phần *Giới thiệu chung* (hoặc *Mở đầu*), *Kết luận*, *Tài liệu tham khảo* **không đánh số mục**; chỉ đánh số các chương/phần nội dung chính (`1`, `2`, `3`, `4`...).
+2. **Cách triển khai đoạn văn:**
+   - **Diễn giải từ gốc đến chi tiết:** Giới thiệu rõ khái niệm nền tảng trước khi đi sâu vào công thức hoặc biến thể (ví dụ: *cảm biến* → *nút cảm biến* → *mạng cảm biến* → *trạm thu phát* → *phân loại mạng*).
+   - **Ưu tiên văn xuôi mạch lạc có câu dẫn chuyển ý** giữa các mục (ví dụ: *"Có thể thấy..."*, *"Chính sự kết hợp giữa... đã thúc đẩy..."*); chỉ dùng gạch đầu dòng khi liệt kê các thành phần, tiêu chí hoặc phân loại rõ ràng, tránh lạm dụng gạch đầu dòng vụn.
+3. **Thuật ngữ tiếng Việt thống nhất:**
+   - Dùng thống nhất: *nút cảm biến*, *nút neo (anchor nodes)*, *nút chưa biết (unknown nodes)*, *trạm thu phát (sink)*, *miền quan tâm*, *bước nhảy (hop)*, *tỷ lệ nút neo*, *bán kính truyền thông*, *mạng bất đẳng hướng*.
+   - Giữ nguyên thuật ngữ chuyên ngành tiếng Anh phổ biến ở dạng chuẩn (`WSNs`, `DV-Hop`, `Range-based`, `Range-free`, `UDG`, `RIM`, `DOI`, `Metaheuristic`, `RMSE`, `NLE`, `CDF`) và giải thích ngắn gọn ở lần xuất hiện đầu tiên.

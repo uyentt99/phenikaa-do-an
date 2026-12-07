@@ -35,10 +35,10 @@
 | Sản phẩm                  | File bản thảo / Hồ sơ                                    | Trạng thái      | Ghi chú                                                                                 |
 | :------------------------ | :------------------------------------------------------- | :-------------- | :-------------------------------------------------------------------------------------- |
 | **Đề cương nghiên cứu**   | `reports/de_cuong.md` (gốc: `decuongts_tranthiuyen.pdf`) | ✅ Hoàn thành   | Đã có bản PDF 23 trang (09/2025); cần lưu ý 2 lỗi nhỏ về trích dẫn khi đưa vào luận văn |
-| **Chuyên đề 1**           | `reports/chuyen_de_1.md`                                 | ⏳ Chưa bắt đầu | Đã tạo khung sườn: Tổng quan WSNs và định vị dựa trên DV-Hop                            |
-| **Chuyên đề 2**           | `reports/chuyen_de_2.md`                                 | ⏳ Chưa bắt đầu | Đã tạo khung sườn: Tối ưu hóa metaheuristic và ứng dụng cải tiến DV-Hop                 |
-| **Chuyên đề 3**           | `reports/chuyen_de_3.md`                                 | ⏳ Chưa bắt đầu | Đã tạo khung sườn: Đề xuất mô hình cải tiến, mô phỏng & đánh giá thực nghiệm            |
-| **Luận văn Thạc sĩ cuối** | `reports/luan_van_thac_si.md`                            | ⏳ Chưa bắt đầu | Đã tạo khung sườn chuẩn khối KT-KHUD ĐH Phenikaa (50–70 trang)                          |
+| **Chuyên đề 1**           | `reports/chuyen_de_1.md` & `chuyen_de_1/`                | 🔄 Đang thực hiện | Đã hoàn thiện & tinh gọn bản thảo 4 phần chính (`00`–`07` + `references.bib`, ~22–26 tr., 27 TLTK IEEE) — sẵn sàng chuyển LaTeX |
+| **Chuyên đề 2**           | `reports/chuyen_de_2.md`                                 | ⏳ Chưa bắt đầu | Đã cập nhật khung sườn (~25–30 tr.): Metaheuristic đơn/đa mục tiêu & mổ xẻ SOTA 2018–2026 trên 2D Anisotropic + RIM |
+| **Chuyên đề 3**           | `reports/chuyen_de_3.md`                                 | ⏳ Chưa bắt đầu | Đã cập nhật khung sườn (~25–35 tr.): Kiến trúc 3 tầng (P1/P2/P3), baseline B2/B3 & thực nghiệm chuẩn Option E2       |
+| **Luận văn Thạc sĩ cuối** | `reports/luan_van_thac_si.md`                            | ⏳ Chưa bắt đầu | Đã đồng bộ khung sườn 50–70 trang chuẩn KT-KHUD ĐH Phenikaa với 3 Chuyên đề & Option E2 (gồm Ablation + thống kê)   |
 | **Mã nguồn mô phỏng**     | `src/` (chưa khởi tạo)                                   | ⏳ Chưa bắt đầu | Chưa có file code nào trong workspace; xem chi tiết tại `docs/code.md`                  |
 
 ---
@@ -89,3 +89,4 @@
 | 2026-12-08 | Ghi nhận thêm 4 bài mới tải (`2023_Wu`, `2024_WangP`, `2025_Rehman`, `2026_Khan`), chuẩn hóa lại cấu trúc `dv-hop/` thành 4 thư mục (`01_surveys`, `02_classic_baselines`, `03_recent_2023_2026`, `99_archive_offtopic_duplicate`) và cập nhật toàn bộ `docs/tai_lieu_tham_khao.md`. | Antigravity           |
 | 2026-12-08 | Bổ sung 10 bài báo mới (nâng kho lên 31 bài lõi phủ đủ 3 hướng B1/B2/B3), lưu Abstract gốc của `Yang 2026 (MEGA-DV-Hop)` & `Afizudeen 2025 (DAPA-QCOA)`, mở theo dõi `dv-hop/01..03` trong Git và thêm quy tắc chỉ commit khi yêu cầu + compact Changelog trong `AGENTS.md`.         | Antigravity           |
 | 2026-12-08 | Trích xuất & phân tích toàn văn 26 bài báo kỹ thuật lõi; chốt phạm vi bài toán chuẩn **2D Anisotropic + RIM** và quy mô thực nghiệm **Option E2**; gộp toàn bộ phương án thuật toán (`P1–P3`) & gói baseline 2023–2026 (`B1–B3`) vào `docs/huong_nghien_cuu.md` và đồng bộ `docs/code.md`, `docs/quan_ly_chung.md`. | Antigravity           |
+| 2026-12-08 | Cập nhật đồng bộ khung sườn `reports/` theo 2D Anisotropic + RIM & Option E2; lưu quy chuẩn giọng văn/tiêu đề cá nhân vào `docs/tao_bao_cao.md` (Mục 6) & `AGENTS.md`; hoàn thiện bản thảo chi tiết Chuyên đề 1 tại `chuyen_de_1/` (`00`–`07` + `references.bib`, 4 phần chính, 27 TLTK IEEE, kiểm chứng 3 vòng). | Antigravity           |

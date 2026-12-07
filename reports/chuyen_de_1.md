@@ -1,48 +1,42 @@
 # CHUYÊN ĐỀ NGHIÊN CỨU 1
 
-> **Trạng thái:** ⏳ Chưa bắt đầu (đã dựng khung sườn)  
-> **Cập nhật lần cuối:** 2026-12-07  
+> **Trạng thái:** 🔄 Đang thực hiện (đã chuẩn hóa tiêu đề & văn phong theo ĐATN/Đề cương của học viên tại `chuyen_de_1/`, tích hợp đủ 4 phần nội dung có sẵn từ Đề cương + kiểm chứng 3 vòng — sẵn sàng chuyển sang LaTeX)  
+> **Cập nhật lần cuối:** 2026-12-08  
+> **Thư mục bản thảo chi tiết:** `chuyen_de_1/` (`00_bia_va_muc_luc.md` → `07_tai_lieu_tham_khao.md` + `references.bib`)  
+> **Độ dài thực tế:** ~**26–30 trang** phần nội dung chính _(10.578 âm tiết tiếng Việt + 6 sơ đồ + 7 bảng + 14 công thức)_  
 > **Mẫu bìa gốc:** `Template/Mẫu Bìa Chuyên đề.docx`  
-> **Quy cách & chống đạo văn:** Xem `docs/tao_bao_cao.md` (≤ 20% trùng lặp, trích dẫn IEEE)
+> **Quy cách, văn phong & chống đạo văn:** Xem `docs/tao_bao_cao.md` (Mục 6 chuẩn giọng văn cá nhân; ≤ 20% trùng lặp, trích dẫn IEEE `[1]`–`[27]`)
 
 ---
 
 ## Thông tin bìa (dự kiến)
 
-- **Cơ sở đào tạo:** Đại học Phenikaa — Khoa/Viện: *(điền tên Khoa/Trường CNTT)*
-- **Tên chuyên đề (dự kiến):** *Tổng quan về mạng cảm biến không dây và bài toán định vị nút dựa trên thuật toán DV-Hop* *(cần chốt chính thức với GVHD)*
+- **Cơ sở đào tạo:** Đại học Phenikaa — Khoa/Trường: *(điền tên Khoa/Trường CNTT)*
+- **Tên chuyên đề (dự kiến):** *Tổng quan về mạng cảm biến không dây, bài toán định vị nút trên môi trường bất đẳng hướng và thuật toán DV-Hop* *(cần chốt chính thức với GVHD)*
 - **Chuyên ngành:** Khoa học máy tính — Mã số: `8480101`
 - **Học viên:** Trần Thị Uyên — Mã số HV: *(cần điền)*
 - **Giảng viên hướng dẫn:** TS. Nguyễn Thị Hạnh
 
 ---
 
-## Khung nội dung dự kiến
+## Cấu trúc Chuyên đề 1 (đồng bộ 1-1 với `chuyen_de_1/`)
 
-### 1. Mở đầu
-- Đặt vấn đề và mục tiêu của Chuyên đề 1.
-- Phạm vi và cấu trúc trình bày.
-
-### 2. Tổng quan về Mạng cảm biến không dây (WSNs)
-- Kiến trúc nút cảm biến và cấu trúc mạng WSNs.
-- Các lĩnh vực ứng dụng tiêu biểu (WSN kết hợp IoT, giám sát môi trường, nông nghiệp, y tế, trong nhà/ngoài trời).
-- Các thách thức chính: năng lượng, chi phí, nhiễu, mở rộng quy mô, bảo mật và định vị.
-- *Tài liệu tham khảo ưu tiên:* `electronics-13-02268-v2.pdf`, `murthy-koteswararao-2024...pdf`, `Recent_Trends_in_Localization_Routing_and_Security...pdf`.
-
-### 3. Bài toán định vị trong WSNs
-- Phân loại kỹ thuật định vị:
-  - Định vị đo khoảng cách (Range-based): RSSI, ToA, TDoA, AoA.
-  - Định vị không đo khoảng cách (Range-free): Centroid, APIT, Amorphous, **DV-Hop**.
-- Bảng so sánh ưu/nhược điểm giữa các nhóm phương pháp.
-- *Tài liệu tham khảo ưu tiên:* `Recent_Advances_in_WSN-Based_Indoor_Localization...pdf`, `A-Comprehensive-Review-of-Indoor-Outdoor-Localization-Solution_2022_Computer.pdf`.
-
-### 4. Thuật toán DV-Hop truyền thống và phân tích nguồn sai số
-- Trình bày chi tiết 3 giai đoạn của DV-Hop (trao đổi hop tối thiểu → tính `HopSize` và ước lượng khoảng cách → ước lượng tọa độ bằng bình phương tối thiểu / trilateration).
-- Phân tích toán học các nguồn gây sai số chính: đường gấp khúc, phân bố nút không đều (mạng bất đẳng hướng), sai số tích lũy theo số hop, nhạy cảm của Least Squares.
-- Tổng hợp nhanh các hướng cải tiến DV-Hop (cải tiến bước 1–2 và cải tiến bước 3).
-
-### 5. Kết luận Chuyên đề 1
-- Tóm tắt các phát hiện chính làm cơ sở chuyển tiếp sang Chuyên đề 2 (ứng dụng tối ưu hóa metaheuristic).
-
-### Tài liệu tham khảo (chuẩn IEEE)
-- *(Cập nhật khi soạn thảo, đồng bộ với `docs/tai_lieu_tham_khao.md`)*
+- **Giới thiệu chung** (`chuyen_de_1/01_mo_dau.md`)
+- **1. Tổng quan về mạng cảm biến không dây** (`chuyen_de_1/02_tong_quan_wsn.md`)
+  - 1.1. Mạng cảm biến không dây và kiến trúc mạng *(gồm 3 nhóm nút, 4 dạng topo & 3 cặp tiêu chí phân loại mạng; Hình 1.1, Bảng 1.1)*
+  - 1.2. Ứng dụng và thách thức của WSNs
+- **2. Bài toán định vị trong mạng cảm biến không dây** (`chuyen_de_1/03_bai_toan_dinh_vi.md`)
+  - 2.1. Giới thiệu bài toán định vị
+  - 2.2. Các kỹ thuật định vị *(Range-based gồm RSSI/ToA/TDoA/AoA & Trilateration/Multilateration/Triangulation; Range-free gồm Centroid/APIT/Amorphous/DV-Hop; Hình 2.1, Bảng 2.1)*
+  - 2.3. Mô hình mạng bất đẳng hướng và truyền thông vô tuyến *(UDG, RIM/DOI, 4 topo chuẩn; Công thức 2.1–2.3, Hình 2.2, Bảng 2.2)*
+  - 2.4. Phương pháp đánh giá *(đủ 9 tiêu chí tổng quát từ Đề cương + 6 chỉ số công thức 2.4–2.9 & kiểm định thống kê; Bảng 2.3)*
+- **3. Thuật toán DV-Hop và phân tích sai số** (`chuyen_de_1/04_thuat_toan_dv_hop.md`)
+  - 3.1. Thuật toán DV-Hop truyền thống *(3 giai đoạn, Công thức 3.1–3.5 + Ví dụ minh họa 5 nút; Hình 3.1, Bảng 3.1)*
+  - 3.2. Các nguồn sai số của DV-Hop *(5 nguồn sai số chính; Hình 3.2, Bảng 3.2)*
+- **4. Các nghiên cứu liên quan về cải tiến DV-Hop** (`chuyen_de_1/05_huong_cai_tien_dv_hop.md`)
+  - 4.1. Phân loại các hướng cải tiến *(Hình 4.1)*
+  - 4.2. Cải tiến ước lượng khoảng cách và chọn nút neo
+  - 4.3. Cải tiến ước lượng tọa độ
+  - 4.4. Tổng hợp và nhận xét *(16 mốc tiêu biểu 2003–2026; Bảng 4.1)*
+- **Kết luận** (`chuyen_de_1/06_ket_luan.md`)
+- **Tài liệu tham khảo** (`chuyen_de_1/07_tai_lieu_tham_khao.md` & `chuyen_de_1/references.bib` — *27 TLTK chuẩn IEEE `[1]`–`[27]`*)

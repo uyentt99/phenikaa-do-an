@@ -61,6 +61,7 @@ Mọi thay đổi trong dự án **bắt buộc phải được đồng bộ nga
 - **Kiểm tra trùng lặp (QĐ 2992/QĐ-ĐHP-ĐT):** Tỷ lệ trùng lặp tổng thể bắt buộc **≤ 20%**. Tuyệt đối không sao chép nguyên văn không trích dẫn, không dịch nguyên xi không ghi nguồn, không dùng thủ thuật đánh lừa phần mềm kiểm tra trùng lặp, không chép nội dung AI tạo sinh không hợp lệ.
 - **Chuẩn trích dẫn:** Thống nhất dùng chuẩn **IEEE** (`[1]`, `[2, 5]`, `[2-4]`), đánh số theo thứ tự xuất hiện trong văn bản, khớp 1-1 với danh mục Tài liệu tham khảo.
 - **Quy cách luận văn khối Kỹ thuật – KHUD:** Khổ A4, font Times New Roman cỡ 13 (Unicode), dãn dòng 1,5 lines; lề trên 3,5 cm, dưới 3,0 cm, trái 3,5 cm, phải 2,0 cm; độ dài phần nội dung chính 50–70 trang; đánh số bảng/hình theo chương (tên Bảng phía trên, tên Hình phía dưới); tiếng Việt thống nhất trong hình vẽ (trừ thuật ngữ chuyên ngành).
+- **Phong cách hành văn & đặt tiêu đề cá nhân:** Khi soạn thảo Chuyên đề 1–3 và Luận văn, bắt buộc tuân thủ hướng dẫn tại **Mục 6 của `docs/tao_bao_cao.md`** (rút ra từ `DATN-BK-20202-TranThiUyen.zip` và `decuongts_tranthiuyen.pdf`: tiêu đề ngắn gọn trực diện, văn xuôi mạch lạc từ gốc đến chi tiết có câu chuyển ý, thống nhất thuật ngữ *miền quan tâm*, *trạm thu phát*, *nút neo*, *nút chưa biết*).
 
 ---
 

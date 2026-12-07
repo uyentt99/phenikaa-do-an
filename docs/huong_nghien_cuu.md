@@ -146,7 +146,7 @@ Giữ duy nhất `DV-Hop (2003)` + **6 thuật toán toàn bộ từ 2024–2026
 ### Ánh xạ sang 3 Chuyên đề & Luận văn Thạc sĩ
 | Sản phẩm | Nội dung tương ứng | Đóng góp vào Luận văn cuối |
 | :--- | :--- | :--- |
-| **Chuyên đề 1** | Tổng quan WSNs, định vị không đo khoảng cách, phân tích toán học DV-Hop và nguồn sai số trên mạng 2D Anisotropic + RIM | **Chương 1 (1.1 – 1.2)** |
-| **Chuyên đề 2** | Khảo sát, phân loại & so sánh sâu các mô hình Metaheuristic (đơn mục tiêu, đa mục tiêu 2018–2026) cho DV-Hop; khoảng trống nghiên cứu | **Chương 1 (1.3 – 1.4)** & **Chương 2 (2.1 – 2.2)** |
+| **Chuyên đề 1** *(~25–30 tr., không mô phỏng)* | Tổng quan WSNs, định vị Range-based/Range-free, mô hình **2D Anisotropic + RIM**, toán học DV-Hop & nguồn sai số (kèm ví dụ tính tay + sơ đồ hình học), **Taxonomy các hướng cải tiến DV-Hop (2003–2026)**, và **chuẩn chỉ số/kịch bản đánh giá** | **Chương 1 (1.1 – 1.3)** & **Chương 2 (chuẩn đánh giá)** |
+| **Chuyên đề 2** | Cơ sở toán học Metaheuristic, mô hình hóa hàm mục tiêu đơn/đa mục tiêu cho DV-Hop, mổ xẻ & so sánh sâu các SOTA 2018–2026; chốt khoảng trống nghiên cứu | **Chương 1 (1.3 – 1.4)** & **Chương 2 (2.1 – 2.2)** |
 | **Chuyên đề 3** | Thiết kế chi tiết mô hình đề xuất (P1/P2/P3), cài đặt mô phỏng Python (`src/`), thực nghiệm chuẩn E2 (Full Ablation + Friedman/Wilcoxon) | **Chương 2 (2.3 – 2.4)** & **Chương 3** |
-| **Luận văn Thạc sĩ** | Tổng hợp hoàn chỉnh 50–70 trang chuẩn khối KT-KHUD ĐH Phenikaa, kiểm tra trùng lặp ≤ 20% | Sản phẩm tốt nghiệp |
+| **Luận văn Thạc sĩ** | Tổng hợp hoàn chỉnh 50–70 trang chuẩn khối KT-KHUD ĐH Phenikaa, biên tập chống trùng lặp ≤ 20% | Sản phẩm tốt nghiệp |
