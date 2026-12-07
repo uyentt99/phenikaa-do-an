@@ -7,48 +7,51 @@
 
 ## 1. Thông tin chung đề tài
 
-| Hạng mục | Thông tin |
-| :--- | :--- |
-| **Cơ sở đào tạo** | Đại học Phenikaa (Phenikaa University) |
-| **Trình độ** | Thạc sĩ (dự tuyển 09/2025) |
-| **Chuyên ngành** | Khoa học máy tính — Mã số: `8480101` |
-| **Học viên** | Trần Thị Uyên |
-| **GVHD (dự kiến)** | TS. Nguyễn Thị Hạnh |
-| **Tên đề tài** | Nâng cao độ chính xác định vị trong mạng cảm biến không dây dựa trên cải tiến thuật toán DV-Hop kết hợp với các mô hình tối ưu hóa metaheuristic |
-| **Nguồn đề cương gốc** | `decuongts_tranthiuyen.pdf` (23 trang) |
+| Hạng mục               | Thông tin                                                                                                                                        |
+| :--------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Cơ sở đào tạo**      | Đại học Phenikaa (Phenikaa University)                                                                                                           |
+| **Trình độ**           | Thạc sĩ (dự tuyển 09/2025)                                                                                                                       |
+| **Chuyên ngành**       | Khoa học máy tính — Mã số: `8480101`                                                                                                             |
+| **Học viên**           | Trần Thị Uyên                                                                                                                                    |
+| **GVHD (dự kiến)**     | TS. Nguyễn Thị Hạnh                                                                                                                              |
+| **Tên đề tài**         | Nâng cao độ chính xác định vị trong mạng cảm biến không dây dựa trên cải tiến thuật toán DV-Hop kết hợp với các mô hình tối ưu hóa metaheuristic |
+| **Bài toán & Thực nghiệm đã chốt** | Bài toán chuẩn **2D Anisotropic + RIM** (so sánh trực diện 1-1 với SOTA 2024–2026) • Quy mô thực nghiệm **Option E2** (chuẩn Q1/Q2: 50 Monte Carlo, $100\times 100$ & $200\times 200$, Full Ablation 8 tổ hợp, CDF/Friedman) |
+| **Nguồn đề cương gốc** | `decuongts_tranthiuyen.pdf` (23 trang)                                                                                                           |
 
 ---
 
 ## 2. Bản đồ tài liệu dự án
 
 ### Hệ thống tài liệu quản lý (`docs/`)
+
 - **Quản lý chung:** `docs/quan_ly_chung.md` (file này)
 - **Mã nguồn & mô phỏng:** `docs/code.md`
 - **Tài liệu tham khảo:** `docs/tai_lieu_tham_khao.md`
 - **Quy cách & tạo báo cáo:** `docs/tao_bao_cao.md`
-- **Hướng nghiên cứu:** `docs/huong_nghien_cuu.md`
+- **Hướng nghiên cứu, đề xuất bài toán & baseline:** `docs/huong_nghien_cuu.md`
 
 ### Hệ thống sản phẩm học thuật (`reports/`)
-| Sản phẩm | File bản thảo / Hồ sơ | Trạng thái | Ghi chú |
-| :--- | :--- | :--- | :--- |
-| **Đề cương nghiên cứu** | `reports/de_cuong.md` (gốc: `decuongts_tranthiuyen.pdf`) | ✅ Hoàn thành | Đã có bản PDF 23 trang (09/2025); cần lưu ý 2 lỗi nhỏ về trích dẫn khi đưa vào luận văn |
-| **Chuyên đề 1** | `reports/chuyen_de_1.md` | ⏳ Chưa bắt đầu | Đã tạo khung sườn: Tổng quan WSNs và định vị dựa trên DV-Hop |
-| **Chuyên đề 2** | `reports/chuyen_de_2.md` | ⏳ Chưa bắt đầu | Đã tạo khung sườn: Tối ưu hóa metaheuristic và ứng dụng cải tiến DV-Hop |
-| **Chuyên đề 3** | `reports/chuyen_de_3.md` | ⏳ Chưa bắt đầu | Đã tạo khung sườn: Đề xuất mô hình cải tiến, mô phỏng & đánh giá thực nghiệm |
-| **Luận văn Thạc sĩ cuối** | `reports/luan_van_thac_si.md` | ⏳ Chưa bắt đầu | Đã tạo khung sườn chuẩn khối KT-KHUD ĐH Phenikaa (50–70 trang) |
-| **Mã nguồn mô phỏng** | `src/` (chưa khởi tạo) | ⏳ Chưa bắt đầu | Chưa có file code nào trong workspace; xem chi tiết tại `docs/code.md` |
+
+| Sản phẩm                  | File bản thảo / Hồ sơ                                    | Trạng thái      | Ghi chú                                                                                 |
+| :------------------------ | :------------------------------------------------------- | :-------------- | :-------------------------------------------------------------------------------------- |
+| **Đề cương nghiên cứu**   | `reports/de_cuong.md` (gốc: `decuongts_tranthiuyen.pdf`) | ✅ Hoàn thành   | Đã có bản PDF 23 trang (09/2025); cần lưu ý 2 lỗi nhỏ về trích dẫn khi đưa vào luận văn |
+| **Chuyên đề 1**           | `reports/chuyen_de_1.md`                                 | ⏳ Chưa bắt đầu | Đã tạo khung sườn: Tổng quan WSNs và định vị dựa trên DV-Hop                            |
+| **Chuyên đề 2**           | `reports/chuyen_de_2.md`                                 | ⏳ Chưa bắt đầu | Đã tạo khung sườn: Tối ưu hóa metaheuristic và ứng dụng cải tiến DV-Hop                 |
+| **Chuyên đề 3**           | `reports/chuyen_de_3.md`                                 | ⏳ Chưa bắt đầu | Đã tạo khung sườn: Đề xuất mô hình cải tiến, mô phỏng & đánh giá thực nghiệm            |
+| **Luận văn Thạc sĩ cuối** | `reports/luan_van_thac_si.md`                            | ⏳ Chưa bắt đầu | Đã tạo khung sườn chuẩn khối KT-KHUD ĐH Phenikaa (50–70 trang)                          |
+| **Mã nguồn mô phỏng**     | `src/` (chưa khởi tạo)                                   | ⏳ Chưa bắt đầu | Chưa có file code nào trong workspace; xem chi tiết tại `docs/code.md`                  |
 
 ---
 
 ## 3. Lộ trình tổng thể (theo Đề cương dự tuyển)
 
-| Giai đoạn | Thời gian dự kiến | Mục tiêu chính | Trạng thái hiện tại |
-| :--- | :--- | :--- | :--- |
-| **Giai đoạn 1** | 10/2025 – 12/2025 | Khảo sát tài liệu và xác định bài toán nghiên cứu | 🔄 Đang thực hiện (đã có đề cương + 17 PDF cục bộ + 1 file zip) |
-| **Giai đoạn 2** | 01/2026 – 04/2026 | Nghiên cứu mô hình và thiết kế thuật toán (hàm mục tiêu, cải tiến DV-Hop + metaheuristic) | ⏳ Chưa bắt đầu |
-| **Giai đoạn 3** | 05/2026 – 08/2026 | Cài đặt, mô phỏng và thu thập dữ liệu thực nghiệm | ⏳ Chưa bắt đầu |
-| **Giai đoạn 4** | 09/2026 – 12/2026 | Phân tích, so sánh và đánh giá hiệu quả | ⏳ Chưa bắt đầu |
-| **Giai đoạn 5** | 01/2027 – 06/2027 | Hoàn thiện luận văn, kiểm tra trùng lặp (≤ 20%) và bảo vệ | ⏳ Chưa bắt đầu |
+| Giai đoạn       | Thời gian dự kiến | Mục tiêu chính                                                                            | Trạng thái hiện tại                                             |
+| :-------------- | :---------------- | :---------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| **Giai đoạn 1** | 10/2025 – 12/2025 | Khảo sát tài liệu và xác định bài toán nghiên cứu                                         | 🔄 Đang thực hiện (đã có đề cương + 17 PDF cục bộ + 1 file zip) |
+| **Giai đoạn 2** | 01/2026 – 04/2026 | Nghiên cứu mô hình và thiết kế thuật toán (hàm mục tiêu, cải tiến DV-Hop + metaheuristic) | ⏳ Chưa bắt đầu                                                 |
+| **Giai đoạn 3** | 05/2026 – 08/2026 | Cài đặt, mô phỏng và thu thập dữ liệu thực nghiệm                                         | ⏳ Chưa bắt đầu                                                 |
+| **Giai đoạn 4** | 09/2026 – 12/2026 | Phân tích, so sánh và đánh giá hiệu quả                                                   | ⏳ Chưa bắt đầu                                                 |
+| **Giai đoạn 5** | 01/2027 – 06/2027 | Hoàn thiện luận văn, kiểm tra trùng lặp (≤ 20%) và bảo vệ                                 | ⏳ Chưa bắt đầu                                                 |
 
 ---
 
@@ -77,11 +80,12 @@
 
 ## 6. Nhật ký cập nhật (Changelog)
 
-| Ngày | Nội dung thay đổi | Người/Agent thực hiện |
-| :--- | :--- | :--- |
-| 2026-12-07 | Khởi tạo bộ quy tắc dự án (`AGENTS.md`), 5 tài liệu quản lý trong `docs/`, 5 file sản phẩm học thuật trong `reports/`; quét toàn bộ đề cương, biểu mẫu `Template/` và kho bài báo `dv-hop/` để cập nhật tình hình hiện tại. | Antigravity |
-| 2026-12-07 | Khởi tạo kho lưu trữ Git cục bộ, tạo `.gitignore` (loại trừ PDF/ZIP/Template nặng và cache) và tạo commit đầu tiên cho toàn bộ tài liệu dự án. | Antigravity |
-| 2026-12-08 | Rà soát sâu kho PDF `dv-hop/` & 45 TLTK đề cương, khảo sát xu hướng 2024–2026, chuẩn hóa tên 16/17 file PDF trong `dv-hop/`, cập nhật phân tích khả thi & 3 mũi nhọn đề xuất (B1/B2/B3) vào `docs/huong_nghien_cuu.md` và `docs/tai_lieu_tham_khao.md`. | Antigravity |
-| 2026-12-08 | Quét OpenAlex lọc 13 bài baseline 2023–2026 + bài gốc 2003; tải tự động thành công 3 bài Open Access vào `dv-hop/recent/` và cập nhật danh sách DOI cần tải bổ sung trong `docs/tai_lieu_tham_khao.md`. | Antigravity |
-| 2026-12-08 | Ghi nhận thêm 4 bài mới tải (`2023_Wu`, `2024_WangP`, `2025_Rehman`, `2026_Khan`), chuẩn hóa lại cấu trúc `dv-hop/` thành 4 thư mục (`01_surveys`, `02_classic_baselines`, `03_recent_2023_2026`, `99_archive_offtopic_duplicate`) và cập nhật toàn bộ `docs/tai_lieu_tham_khao.md`. | Antigravity |
-| 2026-12-08 | Bổ sung 10 bài báo mới (nâng kho lên 31 bài lõi phủ đủ 3 hướng B1/B2/B3), lưu Abstract gốc của `Yang 2026 (MEGA-DV-Hop)` & `Afizudeen 2025 (DAPA-QCOA)`, mở theo dõi `dv-hop/01..03` trong Git và thêm quy tắc chỉ commit khi yêu cầu + compact Changelog trong `AGENTS.md`. | Antigravity |
+| Ngày       | Nội dung thay đổi                                                                                                                                                                                                                                                                    | Người/Agent thực hiện |
+| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------- |
+| 2026-12-07 | Khởi tạo bộ quy tắc dự án (`AGENTS.md`), 5 tài liệu quản lý trong `docs/`, 5 file sản phẩm học thuật trong `reports/`; quét toàn bộ đề cương, biểu mẫu `Template/` và kho bài báo `dv-hop/` để cập nhật tình hình hiện tại.                                                          | Antigravity           |
+| 2026-12-07 | Khởi tạo kho lưu trữ Git cục bộ, tạo `.gitignore` (loại trừ PDF/ZIP/Template nặng và cache) và tạo commit đầu tiên cho toàn bộ tài liệu dự án.                                                                                                                                       | Antigravity           |
+| 2026-12-08 | Rà soát sâu kho PDF `dv-hop/` & 45 TLTK đề cương, khảo sát xu hướng 2024–2026, chuẩn hóa tên 16/17 file PDF trong `dv-hop/`, cập nhật phân tích khả thi & 3 mũi nhọn đề xuất (B1/B2/B3) vào `docs/huong_nghien_cuu.md` và `docs/tai_lieu_tham_khao.md`.                              | Antigravity           |
+| 2026-12-08 | Quét OpenAlex lọc 13 bài baseline 2023–2026 + bài gốc 2003; tải tự động thành công 3 bài Open Access vào `dv-hop/recent/` và cập nhật danh sách DOI cần tải bổ sung trong `docs/tai_lieu_tham_khao.md`.                                                                              | Antigravity           |
+| 2026-12-08 | Ghi nhận thêm 4 bài mới tải (`2023_Wu`, `2024_WangP`, `2025_Rehman`, `2026_Khan`), chuẩn hóa lại cấu trúc `dv-hop/` thành 4 thư mục (`01_surveys`, `02_classic_baselines`, `03_recent_2023_2026`, `99_archive_offtopic_duplicate`) và cập nhật toàn bộ `docs/tai_lieu_tham_khao.md`. | Antigravity           |
+| 2026-12-08 | Bổ sung 10 bài báo mới (nâng kho lên 31 bài lõi phủ đủ 3 hướng B1/B2/B3), lưu Abstract gốc của `Yang 2026 (MEGA-DV-Hop)` & `Afizudeen 2025 (DAPA-QCOA)`, mở theo dõi `dv-hop/01..03` trong Git và thêm quy tắc chỉ commit khi yêu cầu + compact Changelog trong `AGENTS.md`.         | Antigravity           |
+| 2026-12-08 | Trích xuất & phân tích toàn văn 26 bài báo kỹ thuật lõi; chốt phạm vi bài toán chuẩn **2D Anisotropic + RIM** và quy mô thực nghiệm **Option E2**; gộp toàn bộ phương án thuật toán (`P1–P3`) & gói baseline 2023–2026 (`B1–B3`) vào `docs/huong_nghien_cuu.md` và đồng bộ `docs/code.md`, `docs/quan_ly_chung.md`. | Antigravity           |

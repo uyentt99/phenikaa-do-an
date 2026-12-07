@@ -1,7 +1,7 @@
 # Tài liệu Mã nguồn & Mô phỏng Thực nghiệm
 
-> **Cập nhật lần cuối:** 2026-12-07  
-> **Trạng thái hiện tại:** ⏳ Chưa có mã nguồn trong workspace (chưa khởi tạo thư mục `src/`).
+> **Cập nhật lần cuối:** 2026-12-08  
+> **Trạng thái hiện tại:** ⏳ Chưa có mã nguồn trong workspace (chưa khởi tạo thư mục `src/`). Xem phương án bài toán (2D Anisotropic + RIM), gói baseline 2023–2026 và quy mô thực nghiệm E2 tại `docs/huong_nghien_cuu.md`.
 
 ---
 

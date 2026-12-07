@@ -1,89 +1,152 @@
-# Định hướng Nghiên cứu, Phân tích Tính khả thi & Đề xuất Thuật toán
+# Định hướng Nghiên cứu, Đề xuất Bài toán, Thuật toán & Bộ Baseline
 
 > **Cập nhật lần cuối:** 2026-12-08  
-> **Bối cảnh rà soát:** Đề cương nộp dự tuyển (`decuongts_tranthiuyen.pdf`, 09/2025) mới dừng ở mức tổng quan rộng, tài liệu thuật toán lõi phần lớn từ 2012–2021 và **chưa chốt thuật toán đề xuất cụ thể**. Tài liệu này phân tích các phương án chiến lược và đề xuất hướng đi cập nhật theo xu hướng 2025–2026.
+> **Cơ sở phân tích:** Rà soát trực tiếp toàn văn **31 bài báo lõi** trong kho `dv-hop/` (5 survey 2024–2025, 12 baseline kinh điển 2003–2022, 14 bài SOTA 2023–2026) cùng Abstract 2 bài Q1 mới nhất (`Yang 2026 — MEGA-DV-Hop`, `Afizudeen 2025 — DAPA-QCOA`).
+
+### Trạng thái quyết định hiện tại
+- ✅ **Tên đề tài gốc:** Giữ nguyên 100% (*"Nâng cao độ chính xác định vị trong mạng cảm biến không dây dựa trên cải tiến thuật toán DV-Hop kết hợp với các mô hình tối ưu hóa metaheuristic"* — không cần thủ tục xin đổi đề tài).
+- ✅ **Bài toán đã chốt:** **Bài toán chuẩn 2D Anisotropic + RIM** (bài toán mở đã chuẩn hóa trong cộng đồng — có vật cản C/O/H/S-shape + nhiễu sóng vô tuyến DOI — để so sánh trực diện 1-1 với các công trình SOTA 2024–2026; đóng góp mới tập trung vào **mô hình hóa & thuật toán giải**).
+- ✅ **Quy mô thực nghiệm đã chốt:** **Option E2** (chuẩn bài báo Q1/Q2: 50 lần Monte Carlo ghép cặp, vùng $100\times 100\text{ m}$ + mở rộng $200\times 200\text{ m}$, 5 mức DOI, Full Ablation 8 tổ hợp 3-bit, CDF, Boxplot, Friedman + Holm-adjusted $p$-value, phân tích độ phức tạp $O(\cdot)$).
+- ⏳ **Còn chờ chốt nốt với GVHD (TS. Nguyễn Thị Hạnh):** Phương án thuật toán (**P1 / P2 / P3**, khuyến nghị **P1**) và gói baseline 2023–2026 (**B2** hay **B3**).
 
 ---
 
-## 1. Phân tích tính khả thi: Giữ nguyên, Tinh chỉnh hay Đổi hoàn toàn đề tài?
+## 1. Phân tích "Bài toán Cũ hay Mới" & Khảo sát 4 Hướng từ Kho 31 Bài Lõi
 
-| Tiêu chí đánh giá | Phương án A: Giữ nguyên 100% như đề cương cũ *(2D đồng đều + 1 metaheuristic đơn thuần)* | Phương án B: Giữ tên đề tài gốc nhưng NÂNG CẤP bài toán & thuật toán theo hướng 2025–2026 *(Khuyến nghị)* | Phương án C: Đổi hoàn toàn sang đề tài mới *(bỏ hẳn DV-Hop)* |
-| :--- | :--- | :--- | :--- |
-| **Thủ tục hành chính** | Không cần đổi tên đề tài | Không cần đổi (hoặc chỉ cụ thể hóa phạm vi trong đề cương chi tiết) | Phải làm thủ tục xin đổi đề tài, rủi ro chậm tiến độ |
-| **Tận dụng tài liệu đã có** | Tận dụng 100% | Tận dụng ~85–90% (đề cương + kho `dv-hop/` + survey 2024–2025) | Gần như làm lại từ 0 (tốn 3–6 tháng) |
-| **Tính mới khoa học (2026–2027)** | ⚠️ **Thấp / Bão hòa.** Chỉ thay PSO bằng 1 thuật toán metaheuristic khác trên mạng 2D đồng đều dễ bị hội đồng hỏi *"có gì mới ngoài việc lắp ghép thuật toán?"* | ✅ **Cao & thuyết phục.** Giải quyết điểm nghẽn thực tế (mạng bất đẳng hướng/vật cản/nhiễu RIM, 3D hoặc đa mục tiêu/lai nhẹ ML) | Tùy đề tài mới, nhưng rủi ro kỹ thuật cao nếu thiếu nền tảng |
-| **Khả năng cài đặt & thực nghiệm** | Rất dễ, nhanh có số liệu | **Khả thi cao** bằng Python/MATLAB (chạy mô phỏng chuẩn trên máy cá nhân hoàn toàn đủ) | Không chắc chắn (nếu sang AI/LLM/Hardware sẽ cần GPU hoặc thiết bị thật) |
-| **Kết luận khuyến nghị** | ❌ Không nên làm quá đơn giản | ⭐ **CHỌN PHƯƠNG ÁN B** | ❌ Không khuyến nghị |
+### 1.1. Ranh giới giữa bài toán Cũ (bão hòa) và bài toán Chuẩn SOTA 2024–2026
 
-> **Nhận định cốt lõi:** **Nên giữ nguyên trục DV-Hop + Metaheuristic** (đúng thế mạnh bạn đã chuẩn bị và phù hợp tên đề tài đã nộp), **nhưng phải nâng cấp chiều sâu bài toán** thay vì chỉ dừng ở "DV-Hop 2D đồng đều + 1 metaheuristic đơn mục tiêu".
-
----
-
-## 2. Tại sao DV-Hop vẫn còn đất nghiên cứu trong giai đoạn 2025–2027?
-
-Phân tích từ kho `dv-hop/` và các công trình 2024–2026 (*IEEE TVT 2025*, *IEEE IoTJ 2026*, *IEEE Access 2024–2025*, *MDPI Sensors 2025*) chỉ ra 4 điểm nghẽn lớn mà DV-Hop truyền thống và các bản PSO/GA/CTO cũ chưa giải quyết triệt để:
-
-1. **Suy giảm nghiêm trọng trong mạng bất đẳng hướng (Anisotropic / có lỗ hổng / vật cản — C-shape, O-shape, H-shape) & nhiễu truyền thông (RIM):** Đường đi ngắn nhất bị vòng qua vật cản làm khoảng cách hop lớn hơn nhiều so với khoảng cách Euclid thẳng.
-2. **Chất lượng đầu vào của Bước 2 quyết định trần độ chính xác của Bước 3:** Nếu khoảng cách ước lượng $\hat{d}_i$ ở Bước 2 bị méo nặng, metaheuristic ở Bước 3 dù mạnh đến đâu cũng chỉ tối ưu hóa trên **hàm mục tiêu bị sai lệch**.
-3. **Đánh đổi giữa độ chính xác, độ ổn định và chi phí tính toán:** Nhiều thuật toán metaheuristic mới có quá nhiều siêu tham số cần tinh chỉnh tay, dễ hội tụ sớm (premature convergence) hoặc chạy quá chậm khi mạng mở rộng lên 300–500 nút.
-4. **Thiếu bài toán đa mục tiêu & mở rộng 3D:** Hầu hết bài cũ chỉ tối ưu đơn mục tiêu (tổng sai số bình phương), bỏ qua yếu tố hình học nút neo (đồng thẳng hàng / đồng phẳng) hoặc chi phí truyền thông/năng lượng.
-
----
-
-## 3. Đề xuất 3 mũi nhọn cụ thể trong Phương án B (để chọn 1 hướng chốt với GVHD)
-
-### ⭐ Mũi nhọn B1 (Khuyến nghị ưu tiên #1 — Cân bằng nhất giữa Tính mới & Khả thi)
-**Tên hướng kỹ thuật:** *Cải tiến DV-Hop thích nghi ràng buộc hình học kết hợp Metaheuristic lai ghép / không tham số cho mạng cảm biến bất đẳng hướng (Anisotropic WSNs).*
-- **Đóng góp 1 (Cải tiến Bước 1–2 — Giảm sai số đầu vào):**
-  - Kết hợp **Multi-communication radius** (hoặc phân đoạn mức hop) + **Weighted HopSize có ràng buộc hình học** (tham khảo `2024_Wu_Geometric-Constraint-DV-Hop.pdf` và `2020_Kanwar_RRA-DV-Hop.pdf`) để lọc bỏ ảnh hưởng của các đường đi vòng qua vật cản/vùng trống.
-- **Đóng góp 2 (Cải tiến Bước 3 — Tối ưu hóa tọa độ thông minh):**
-  - Thu hẹp miền tìm kiếm bằng **Min-Max Bounding Box** để tăng tốc hội tụ.
-  - Thay Least Squares bằng **Metaheuristic cải tiến/lai ghép ít tham số** (ứng viên mạnh: **Parameter-Free Fire Hawk Optimizer (FHO) cải tiến**, hoặc **GWO-DE / PSO-DE lai ghép có Lévy Flight & trọng số thích nghi**) tối ưu hóa hàm mục tiêu **có trọng số theo nghịch đảo bình phương số hop** ($w_i = 1 / h_i^2$).
-- **Kịch bản chứng minh tính mới:** Không chỉ test trên mạng vuông đồng đều, mà chứng minh vượt trội rõ rệt trên **mạng C-shape, O-shape, H-shape và mô hình nhiễu RIM (DOI = 0.0 → 0.3)**.
-- **Đánh giá:** Dễ giải thích toán học, dễ cài đặt sạch bằng Python, kết quả biểu đồ trực quan rất đẹp, cực kỳ khớp với tên đề tài gốc.
-
-### Mũi nhọn B2 (Tính mới cao — Phù hợp nếu muốn hướng tới bài báo quốc tế Q1/Q2)
-**Tên hướng kỹ thuật:** *Định vị DV-Hop đa mục tiêu (Multi-Objective DV-Hop) bằng NSGA-II / MOPSO cải tiến (trên mạng bất đẳng hướng hoặc 3D).*
-- **Ý tưởng cốt lõi:** Thay vì 1 hàm mục tiêu duy nhất, thiết kế **2–3 hàm mục tiêu đồng thời** (ví dụ: $f_1$ = sai số khoảng cách có trọng số, $f_2$ = độ nhất quán kết nối / phạt vi phạm bán kính truyền thông $R$ với láng giềng 1-hop, $f_3$ = chỉ số hình học GDOP/đồng phẳng) rồi dùng **NSGA-II hoặc MOPSO cải tiến** chọn nghiệm tối ưu từ tập Pareto.
-- **Ưu điểm:** Tính học thuật rất cao, tách biệt hẳn khỏi hàng trăm bài metaheuristic đơn mục tiêu.
-- **Thách thức:** Cần giải thích rõ cơ chế chọn 1 tọa độ cuối cùng từ tập Pareto và chi phí chạy mô phỏng lâu hơn B1.
-
-### Mũi nhọn B3 (Xu hướng AI hiện đại — Nếu muốn có yếu tố Machine Learning)
-**Tên hướng kỹ thuật:** *Mô hình lai Học máy nhẹ (ELM / GNN nhỏ) hiệu chỉnh khoảng cách đa hop kết hợp Metaheuristic tinh chỉnh tọa độ trong DV-Hop.*
-- **Ý tưởng cốt lõi:** Dùng dữ liệu cặp nút neo (biết tọa độ thật & số hop) để huấn luyện nhanh một mô hình **Extreme Learning Machine (ELM)** hoặc **Ridge/MLP nhẹ** dự đoán sai số khoảng cách phi tuyến của mạng (thay cho công thức `HopSize` tuyến tính ở Bước 2), sau đó dùng **Metaheuristic (Bước 3)** tìm tọa độ tối ưu.
-- **Ưu điểm:** Bắt kịp xu hướng AI/ML 2024–2026, rất hợp ngành Khoa học máy tính (`8480101`).
-- **Thách thức:** Cần kiểm soát hiện tượng quá khớp (overfitting) khi tỷ lệ nút neo thấp (10–15%) và cần đổi nhẹ cách diễn đạt phạm vi để làm rõ vai trò của cả ML lẫn Metaheuristic.
-
----
-
-## 4. Bộ thuật toán đối chứng & Chỉ số đánh giá chuẩn
-
-Dù chọn B1, B2 hay B3, hệ thống thực nghiệm sẽ so sánh công bằng trên cùng bộ `random seed` với **5–6 đối chứng**:
-1. **DV-Hop gốc** (Niculescu & Nath, 2003) — Baseline cơ bản.
-2. **Weighted / Geometric DV-Hop** (`2012_Chen` hoặc `2024_Wu`) — Để chứng minh riêng đóng góp của Bước 3.
-3. **PSO-DV-Hop** (`2018_Singh` / `2019_Singh`) — Đối chứng bầy đàn kinh điển.
-4. **GA-DV-Hop** (`[39]` Kanwar 2020) — Đối chứng tiến hóa kinh điển.
-5. **1–2 thuật toán hiện đại (2020–2025):** `2020_Kanwar_RRA-DV-Hop`, `2021_Mohanta_CTO-DV-Hop`, `2022_Liu_ND-DV-Hop`, hoặc `FHO-DV-Hop (2025)`.
-
-**Bộ chỉ số bắt buộc:**
-- **ALE** (Average Localization Error chuẩn hóa theo `R`) & **RMSE** (mét).
-- **Độ ổn định:** Độ lệch chuẩn (`Std`), Khoảng tứ phân vị (`IQR`) qua 30–50 lần chạy Monte Carlo + kiểm định thống kê (Wilcoxon rank-sum test / Friedman test).
-- **Độ phủ (Coverage)** & **Chi phí tính toán (Runtime, đường cong hội tụ)**.
-- **Độ bền vững (Robustness):** Biến thiên sai số theo mức nhiễu `DOI` và các topo bất đẳng hướng (C-shape, O-shape, H-shape).
-
----
-
-## 5. Lộ trình chốt hướng & Ánh xạ sang 3 Chuyên đề
-
-### Bước tiếp theo để chốt hướng (1–2 tuần tới)
-1. **Chọn 1 trong 3 mũi nhọn (B1, B2, hoặc B3)** — khuyến nghị chọn **B1** (hoặc **B1 kết hợp nhẹ ý tưởng B3** ở Bước 2 nếu muốn thêm yếu tố KHMT) và trao đổi nhanh với **TS. Nguyễn Thị Hạnh**.
-2. Tải bổ sung 4–5 bài báo mới nhất (2024–2026) tương ứng với mũi nhọn đã chọn từ danh sách truy vấn trong `docs/tai_lieu_tham_khao.md`.
-3. Cài đặt thử nghiệm nhanh (prototype) trên Python với mạng vuông + mạng C-shape để kiểm chứng mức giảm ALE trước khi viết Chuyên đề 2 & 3.
-
-### Ánh xạ 3 Chuyên đề sang Luận văn cuối cùng
-| Sản phẩm | Nội dung dự kiến (sau khi cập nhật) | Đóng góp vào Luận văn cuối |
+| Khía cạnh | Thiết lập CŨ (2012–2021 — đã bão hòa) | Thiết lập Chuẩn SOTA 2024–2026 (Đã chốt áp dụng) |
 | :--- | :--- | :--- |
-| **Chuyên đề 1** | Tổng quan WSNs, định vị không đo khoảng cách, phân tích toán học DV-Hop và thách thức trên mạng bất đẳng hướng / có nhiễu | Nền tảng **Chương 1 (1.1 – 1.2)** |
-| **Chuyên đề 2** | Khảo sát & so sánh sâu các thuật toán tối ưu hóa Metaheuristic (2018–2026) cho DV-Hop; phân tích khoảng trống & đề xuất bài toán | Nền tảng **Chương 1 (1.3 – 1.4)** & **Chương 2 (2.1 – 2.2)** |
-| **Chuyên đề 3** | Thiết kế chi tiết mô hình đề xuất (B1/B2/B3), cài đặt mô phỏng, kiểm định thống kê & đánh giá thực nghiệm trên đa kịch bản | Nền tảng **Chương 2 (2.3 – 2.4)** & **Chương 3** |
-| **Luận văn Thạc sĩ** | Tổng hợp, hoàn thiện 50–70 trang theo chuẩn ĐH Phenikaa, kiểm tra trùng lặp ≤ 20% và bảo vệ | Sản phẩm tốt nghiệp cuối cùng |
+| **Môi trường mạng** | 2D hình vuông đồng đều (Isotropic), không vật cản | **2D Bất đẳng hướng (Anisotropic):** có vật cản/lỗ hổng (**C-shape, O-shape, H/S-shape**) |
+| **Mô hình sóng vô tuyến** | Đĩa đơn vị lý tưởng (UDG — sóng tròn đều bán kính $R$) | **Mô hình bất đẳng hướng vô tuyến (RIM)** với độ méo sóng $\text{DOI} \in [0, 0.3]$ |
+| **Xử lý Bước 1–2** | Dùng nguyên số hop ngắn nhất & toàn bộ nút neo | Tinh chỉnh hop (**MCR + ngưỡng MaxHop**) + **lọc nút neo ngoại lai** bị vòng qua vật cản |
+| **Hàm mục tiêu Bước 3** | 1 hàm MSE đơn mục tiêu $\Rightarrow$ dễ bị **nghiệm đối xứng (*flip ambiguity*)** | **Đa mục tiêu cục bộ** (Khoảng cách trọng số + Độ nhất quán kết nối) hoặc **Đơn mục tiêu có phạt** |
+| **Thuật toán tối ưu** | PSO/GA cổ điển nhiều tham số cần chỉnh tay | **Metaheuristic không tham số (FHO)** hoặc **Đa mục tiêu (NSGA-II / MO-FHO)** có thu hẹp miền tìm kiếm |
+
+> **Nhận định khoa học:** Bản thân bài toán **2D Anisotropic + RIM** là **bài toán mở đã có sẵn trong cộng đồng** (`Wang 2024 IEEE IoTJ`, `Song 2025 IEEE TVT`, `Yang 2026 IEEE IoTJ`) nhưng chưa được giải triệt để. Giữ bài toán chuẩn này giúp **so sánh trực diện 1-1** với toàn bộ baseline 2023–2026, đồng thời tập trung **tính mới** vào thiết kế mô hình 3 tầng và thuật toán tối ưu.
+
+### 1.2. Đánh giá định lượng các hướng lớn (thang 10, dựa trên toàn văn `dv-hop/`)
+
+| Tiêu chí đánh giá | **B1 (2D Anisotropic + Đơn mục tiêu)** | **B2 (2D Đa mục tiêu)** | **B2 (3D Many-Obj)** | **B3 (ML/LSTM + DV-Hop)** | ⭐ **B1+B2 Tích hợp (2D Anisotropic Multi-Obj)** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. Mức độ đánh giá cao (Hội đồng / Q1–Q2)** | 8.5 | 9.0 | 9.0 | 8.0 | **9.5** |
+| **2. Độ đầy đủ Baseline trong kho PDF** | 10.0 | 9.5 | 7.5 | 5.0 *(chỉ có 2 bài ML)* | **10.0** |
+| **3. Độ chặt chẽ mô hình bài toán** | 9.5 | 8.5 | 8.0 | 6.5 *(dễ overfit khi $N_a$ nhỏ)* | **9.5** |
+| **4. Độ đầy đủ mô hình thực nghiệm** | 10.0 | 9.5 | 7.5 | 7.0 *(cần cross-topology)* | **10.0** |
+| **5. Tính khả thi & Khớp tên đề tài gốc** | 9.5 | 8.5 | 6.5 | 7.0 *(lệch trục metaheuristic)* | **9.0** |
+| **Điểm trung bình** | **9.5** *(An toàn)* | **9.0** | **7.7** | **6.7** *(Không làm trục chính)* | ⭐ **9.6** *(Khuyến nghị #1)* |
+
+---
+
+## 2. Đề xuất 3 Phương án (Options) Mô hình & Thuật toán trên Bài toán 2D Anisotropic + RIM
+
+### 2.1. Mô hình mạng chung (dùng thống nhất cho mọi Option)
+- **Không gian triển khai:** Vùng 2D $L \times L$ ($100\text{ m} \times 100\text{ m}$ và mở rộng $200\text{ m} \times 200\text{ m}$), gồm $N_a$ nút neo và $N_u = N - N_a$ nút chưa biết.
+- **Mô hình truyền thông (2 chế độ):** UDG ($d(u,v) \le R$) và **RIM** ($R(\theta) = R \cdot K_i(\theta)$ với $K_i(\theta) = 1 \pm \text{rand}\cdot\text{DOI}$, theo `2020_Kanwar`, `2023_Sun`, `2026_Khan`).
+- **4 topo chuẩn:** Random Uniform, C-shaped, O-shaped, H-shaped/S-shaped.
+
+### 2.2. Ba phương án kiến trúc thuật toán để chọn lựa
+
+#### ⭐ Option P1 (Khuyến nghị #1 — Tích hợp B1+B2): *2D Anisotropic Multi-Objective DV-Hop*
+- **Tầng 1 (Bước 1 — Tinh chỉnh số hop):** Áp dụng bán kính truyền thông đa mức (**MCR** 1-hop) kết hợp ngưỡng cắt **MaxHop** (tham khảo `2025_Song`) để hạn chế đường đi vòng dài qua vật cản.
+- **Tầng 2 (Bước 2 — `HopSize` có trọng số + Lọc neo + Thu hẹp miền $\Omega_u$):**
+  - Lọc bỏ nút neo ngoại lai có sai lệch hình học lớn do vòng qua vật cản; tính `HopSize` có trọng số ưu tiên nút neo gần.
+  - Xây dựng **Min-Max Bounding Box $\Omega_u$** từ tập nút neo tin cậy để thu gọn miền tìm kiếm.
+- **Tầng 3 (Bước 3 — Tối ưu hóa 2 mục tiêu cục bộ + Chọn nghiệm Pareto):**
+  - *Mục tiêu 1 (Độ khớp khoảng cách có trọng số):*
+    $$\min f_1(x_u, y_u) = \sum_{i \in \mathcal{A}_u} \frac{1}{h_{ui}^2} \left( \sqrt{(x_u - x_i)^2 + (y_u - y_i)^2} - \hat{d}_{ui} \right)^2$$
+  - *Mục tiêu 2 (Độ nhất quán topo cục bộ — Local Hop/Connectivity Consistency Loss):*
+    $$\min f_2(x_u, y_u) = \sum_{i \in \mathcal{A}_u^{(1)}} \max\left(0,\, d(u, i) - R\right)^2 + \sum_{i \in \mathcal{A}_u^{(\ge 2)}} \max\left(0,\, R - d(u, i)\right)^2 + \alpha \sum_{i \in \mathcal{A}_u} \left| \left\lceil \frac{d(u, i)}{\overline{HS}_u} \right\rceil - h_{ui} \right|$$
+    *(Điểm sáng tạo so với `2024_WangP`: thay vì chạy lại BFS toàn mạng $O(|V|+|E|)$ cho từng cá thể — rất chậm — $f_2$ tính cục bộ $O(|\mathcal{A}_u|)$ nhưng vẫn xử lý hiệu quả lỗi nghiệm đối xứng.)*
+  - *Bộ giải Metaheuristic:* **NSGA-II cải tiến** (khởi tạo trong $\Omega_u$) hoặc **Multi-Objective Fire Hawk Optimizer (MO-FHO)** (không tham số).
+  - *Ra quyết định Pareto:* Chọn 1 tọa độ cuối cùng trên mặt Pareto bằng **Knee-point / TOPSIS chuẩn hóa min-max**.
+- **Chống trùng lặp với SOTA 2025–2026:** Khác hoàn toàn `Yang 2026 (MEGA-DV-Hop)` (GDOP + WLS warm-start GWO đơn mục tiêu) và `Afizudeen 2025 (DAPA-QCOA)` (bố trí neo chủ động + Q-learning Crayfish).
+
+#### Option P2 (Khuyến nghị #2 — An toàn, gọn nhẹ): *2D Anisotropic Single-Objective Penalized DV-Hop + FHO cải tiến*
+- Giữ nguyên Tầng 1 và Tầng 2 như Option P1.
+- Tầng 3 gộp thành **1 hàm mục tiêu có phạt**: $\min_{(x_u,y_u)\in\Omega_u} F(x_u, y_u) = f_1(x_u, y_u) + \lambda \cdot f_2(x_u, y_u)$, giải bằng **Parameter-Free FHO cải tiến** (thêm Opposition-Based Learning + Lévy Flight, hoặc lai ghép FHO-DE).
+
+#### Option P3 (Nâng cao 2 tầng): *2D Anisotropic Two-Stage (Binary + Continuous) Metaheuristic DV-Hop*
+- **Tầng rời rạc (Bước 2):** Dùng **Binary Metaheuristic** (Binary FHO / Binary GWO cải tiến, tham khảo `2025_Niu`) chọn tập con nút neo tối ưu $s \in \{0,1\}^{N_a}$ tránh vật cản & đồng thẳng hàng.
+- **Tầng liên tục (Bước 3):** Dùng **Continuous FHO / DE** tối ưu tọa độ $(x_u, y_u)$ trên tập con nút neo đã chọn.
+
+### 2.3. Bảng so sánh nhanh 3 Option thuật toán
+
+| Tiêu chí | ⭐ **Option P1 (Multi-Obj)** | **Option P2 (Single-Obj FHO)** | **Option P3 (2-Stage Binary+Cont)** |
+| :--- | :---: | :---: | :---: |
+| **Tính mới khoa học** | Rất cao (Môi trường + $f_2$ cục bộ + Pareto) | Cao (Môi trường + FHO cải tiến) | Rất cao (Môi trường + Chọn neo rời rạc) |
+| **Độ khó toán học & code Python** | Trung bình (~250 dòng lõi) | Dễ (~180 dòng lõi) | Trung bình – Khá (~300 dòng lõi) |
+| **Tốc độ chạy trên E2 (50 runs)** | Vừa phải | Rất nhanh | Khá lâu |
+| **Tiềm năng nộp báo Q1/Q2** | ⭐⭐⭐ Rất cao | ⭐⭐ Khá | ⭐⭐⭐ Cao |
+
+---
+
+## 3. Đề xuất 3 Gói Baseline So sánh (Ưu tiên SOTA 2023–2026 — 100% có PDF cục bộ)
+
+Nguyên tắc chuẩn Q1: chỉ giữ **1–2 mốc kinh điển bắt buộc** (`DV-Hop 2003` + `PSO 2018` / `NSGA-II 2019`), còn lại **~70% là thuật toán mới 2023–2026** để không bị chê cũ.
+
+### Option B1 — Gói Chuẩn hiện đại (6 thuật toán — hợp với P2 hoặc P3)
+| STT | Thuật toán | Năm & Nguồn | File PDF cục bộ (`dv-hop/`) | Vai trò đối chứng | Độ khó tái lập |
+| :-: | :--- | :--- | :--- | :--- | :---: |
+| 1 | **DV-Hop gốc** | 2003 (*Telecommun. Syst.*) | `02_classic_baselines/2003_Niculescu_DV-Hop-Original.pdf` | Mốc nền cơ sở (0%) | Rất dễ |
+| 2 | **PSO-DV-Hop** | 2018 (*Springer*) | `02_classic_baselines/2018_Singh_PSO-Improved-DV-Hop.pdf` | Mốc bầy đàn kinh điển | Rất dễ |
+| 3 | **IAGA-DV-Hop** | 2023 (*WPC*) | `03_recent_2023_2026/2023_Sun_Adaptive-GA-DV-Hop.pdf` | Tiến hóa thích nghi 2023 (có RIM) | Dễ |
+| 4 | **GC-DV-Hop** | 2024 (*IEEE Access*) | `03_recent_2023_2026/2024_Wu_Geometric-Constraint-DV-Hop.pdf` | Ràng buộc hình học 2024 (C/F/L/H) | Dễ – TB |
+| 5 | **MHMCR-DV-Hop** | 2025 (*IEEE TVT* Q1) | `03_recent_2023_2026/2025_Song_MHMCR-Anisotropic-DV-Hop.pdf` | SOTA mạng bất đẳng hướng 2025 | Trung bình |
+| 6 | **FHO-DV-Hop** | 2025 (*MDPI Math*) | `03_recent_2023_2026/2025_Yildiz_Fire-Hawk-ParameterFree-DV-Hop.pdf` | Metaheuristic không tham số 2025 | Dễ |
+
+### ⭐ Option B2 — Gói Chuyên sâu Đa mục tiêu + Bất đẳng hướng (7 thuật toán — khớp nhất với P1)
+| STT | Thuật toán | Năm & Nguồn | File PDF cục bộ (`dv-hop/`) | Vai trò đối chứng | Độ khó tái lập |
+| :-: | :--- | :--- | :--- | :--- | :---: |
+| 1 | **DV-Hop gốc** | 2003 (*Telecommun. Syst.*) | `02_classic_baselines/2003_Niculescu_DV-Hop-Original.pdf` | Mốc nền cơ sở | Rất dễ |
+| 2 | **PSO-DV-Hop** | 2018 (*Springer*) | `02_classic_baselines/2018_Singh_PSO-Improved-DV-Hop.pdf` | Đơn mục tiêu kinh điển | Rất dễ |
+| 3 | **NSGA-II-DV-Hop** | 2019 (*MDPI Math*, 131 cit.) | `02_classic_baselines/2019_WangP_MultiObjective-NSGA2-DV-Hop.pdf` | Mốc đa mục tiêu 2D kinh điển | Trung bình |
+| 4 | **MOSSA-DV-Hop** | 2023 (*MDPI Sensors*) | `03_recent_2023_2026/2023_Liu_MultiObjective-SSA-DV-Hop.pdf` | Đa mục tiêu 2023 mạng không đều | Trung bình |
+| 5 | **DEMN+HopLoss** | 2024 (*IEEE IoTJ* Q1, 43 cit.) | `03_recent_2023_2026/2024_WangP_Multinode-HopLoss-DV-Hop.pdf` | SOTA đa mục tiêu Hop Loss 2024 | TB – Khá |
+| 6 | **MHMCR-DV-Hop** | 2025 (*IEEE TVT* Q1) | `03_recent_2023_2026/2025_Song_MHMCR-Anisotropic-DV-Hop.pdf` | SOTA mạng bất đẳng hướng 2025 | Trung bình |
+| 7 | **FHO-DV-Hop** | 2025 (*MDPI Math*) | `03_recent_2023_2026/2025_Yildiz_Fire-Hawk-ParameterFree-DV-Hop.pdf` | Metaheuristic không tham số 2025 | Dễ |
+
+### Option B3 — Gói Tối tân 2024–2026 (7 thuật toán — dành cho mục tiêu nộp báo Q1/Q2)
+Giữ duy nhất `DV-Hop (2003)` + **6 thuật toán toàn bộ từ 2024–2026**:
+1. `DV-Hop` (`Niculescu 2003`) — Mốc nền 0%.
+2. `GC-DV-Hop` (`Wu 2024`, *IEEE Access*) — Ràng buộc hình học 2024.
+3. `DEMN+HopLoss` (`Wang 2024`, *IEEE IoTJ* Q1) — Đa mục tiêu Hop Loss 2024.
+4. `MHMCR-DV-Hop` (`Song 2025`, *IEEE TVT* Q1) — Bất đẳng hướng 2025.
+5. `FHO-DV-Hop` (`Yıldız 2025`, *MDPI Math*) — Metaheuristic không tham số 2025.
+6. `BGWO-DV-Hop` (`Niu 2025`, *MDPI Future Internet*) — Chọn nút neo theo topo 2025.
+7. `QGJO-DV-Hop` (`Khan 2026`, *Nature Scientific Reports*) — Quantum Swarm 2026 (có RIM/DOI).
+
+---
+
+## 4. Quy mô Thực nghiệm Chuẩn (Đã chốt ✅ Option E2)
+
+- **Vùng triển khai:** $100\text{ m} \times 100\text{ m}$ (chuẩn) **+ mở rộng $200\text{ m} \times 200\text{ m}$** (kiểm tra Scalability với $N$ lên đến 300 nút).
+- **4 topo mạng:** Random Uniform, C-shaped, O-shaped, H-shaped (hoặc S-shaped).
+- **Ma trận 6 kịch bản khảo sát (cố định cùng `random seed` qua 50 lần Monte Carlo ghép cặp):**
+  1. Thay đổi tỷ lệ nút neo $Ar \in \{10\%, 15\%, 20\%, 25\%, 30\%\}$.
+  2. Thay đổi mật độ/số nút $N \in \{100, 150, 200, 250, 300\}$.
+  3. Thay đổi bán kính truyền thông $R \in \{20, 25, 30, 35, 40\}\text{ m}$.
+  4. So sánh trên cả 4 topo bất đẳng hướng (Random, C, O, H/S).
+  5. Khảo sát độ bền vững dưới nhiễu RIM với **5 mức $\text{DOI} \in \{0.0, 0.05, 0.1, 0.2, 0.3\}$**.
+  6. **Full Ablation Study (8 tổ hợp 3-bit):** bật/tắt độc lập từng tầng (Tầng 1 MCR/MaxHop, Tầng 2 Lọc neo/Min-Max, Tầng 3 Đa mục tiêu/FHO) để định lượng đóng góp từng thành phần (theo chuẩn `Yang 2026`).
+- **Bộ chỉ số & Kiểm định thống kê đầy đủ:**
+  - `ALE/NLE` (`%` theo $R$), `RMSE` (m), `Std`, `IQR` (**Boxplot**), **Node-error CDF**, `Coverage`, `Runtime`, đường cong hội tụ, phân tích độ phức tạp lý thuyết $O(\cdot)$.
+  - **Kiểm định thống kê:** **Wilcoxon signed-rank test** ghép cặp + **Friedman test kèm Holm-adjusted $p$-value** ($p < 0.05$).
+
+---
+
+## 5. Gợi ý Combo chốt nhanh với Option E2 & Ánh xạ sang 3 Chuyên đề
+
+| Combo đi kèm **E2** | Cấu hình | Phù hợp với mục tiêu |
+| :--- | :--- | :--- |
+| ⭐ **Combo A (Cân bằng nhất)** | **P1 + B2 + E2** | Luận văn ThS xuất sắc + rất mạnh về dòng Đa mục tiêu & Bất đẳng hướng |
+| ⭐ **Combo B (Mới nhất 2024–2026)** | **P1 + B3 + E2** | Tối ưu nhất nếu đặt mục tiêu gửi bài tạp chí quốc tế Q1/Q2 song song |
+| **Combo C (Gọn, chạy nhanh nhất)** | **P2 + B1 + E2** | Đơn mục tiêu FHO cải tiến, chạy 50 Monte Carlo rất nhanh |
+
+### Ánh xạ sang 3 Chuyên đề & Luận văn Thạc sĩ
+| Sản phẩm | Nội dung tương ứng | Đóng góp vào Luận văn cuối |
+| :--- | :--- | :--- |
+| **Chuyên đề 1** | Tổng quan WSNs, định vị không đo khoảng cách, phân tích toán học DV-Hop và nguồn sai số trên mạng 2D Anisotropic + RIM | **Chương 1 (1.1 – 1.2)** |
+| **Chuyên đề 2** | Khảo sát, phân loại & so sánh sâu các mô hình Metaheuristic (đơn mục tiêu, đa mục tiêu 2018–2026) cho DV-Hop; khoảng trống nghiên cứu | **Chương 1 (1.3 – 1.4)** & **Chương 2 (2.1 – 2.2)** |
+| **Chuyên đề 3** | Thiết kế chi tiết mô hình đề xuất (P1/P2/P3), cài đặt mô phỏng Python (`src/`), thực nghiệm chuẩn E2 (Full Ablation + Friedman/Wilcoxon) | **Chương 2 (2.3 – 2.4)** & **Chương 3** |
+| **Luận văn Thạc sĩ** | Tổng hợp hoàn chỉnh 50–70 trang chuẩn khối KT-KHUD ĐH Phenikaa, kiểm tra trùng lặp ≤ 20% | Sản phẩm tốt nghiệp |
