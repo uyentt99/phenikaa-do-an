@@ -72,7 +72,17 @@ Mọi thay đổi trong dự án **bắt buộc phải được đồng bộ nga
 
 ---
 
-## 5. Quy tắc bảo vệ tệp gốc
+## 5. Quy tắc Git & Compact Changelog
+
+- **Chỉ commit khi người dùng yêu cầu:** KHÔNG tự động chạy `git commit` sau mỗi lần sửa đổi nhỏ. Chỉ thực hiện `git commit` khi người dùng chủ động yêu cầu (ví dụ: *"commit đi"*, *"lưu git nhé"*).
+- **Theo dõi tài liệu tham khảo trong Git:** Thư mục `dv-hop/01_surveys/`, `dv-hop/02_classic_baselines/`, `dv-hop/03_recent_2023_2026/` được Git theo dõi để dễ dàng truy vết tài liệu mới thêm vào (`git status` / `git log`). Thư mục `dv-hop/99_archive_offtopic_duplicate/` và các file nén `*.zip` vẫn nằm trong `.gitignore`.
+- **Compact Changelog khi commit:**
+  - Trong quá trình làm việc trước khi commit, ghi nhận các cập nhật chi tiết vào mục Nhật ký (Changelog) của `docs/quan_ly_chung.md`.
+  - Khi người dùng yêu cầu `git commit`, **bắt buộc gộp (compact) các dòng Changelog nhỏ cùng đợt/chưa commit thành 1 dòng tóm tắt ngắn gọn, súc tích** đại diện cho đúng commit đó trước khi `git add` & `git commit`.
+
+---
+
+## 6. Quy tắc bảo vệ tệp gốc
 
 - Không xóa, đổi tên hoặc ghi đè các tệp gốc trong `Template/`, `dv-hop/` và `decuongts_tranthiuyen.pdf` nếu người dùng chưa yêu cầu rõ ràng.
 - Khi phát hiện file trùng lặp (ví dụ `kanwar2020.pdf` có mặt ở cả `dv-hop/` và `dv-hop/trend/`) hoặc file ngoài phạm vi đề tài, chỉ **ghi chú rõ trong `docs/tai_lieu_tham_khao.md`**, không tự ý xóa.

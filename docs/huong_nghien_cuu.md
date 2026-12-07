@@ -1,77 +1,89 @@
-# Định hướng Nghiên cứu & Phương pháp luận
+# Định hướng Nghiên cứu, Phân tích Tính khả thi & Đề xuất Thuật toán
 
-> **Cập nhật lần cuối:** 2026-12-07  
-> **Nguồn cơ sở:** `decuongts_tranthiuyen.pdf` và kho tài liệu `dv-hop/`.
-
----
-
-## 1. Bài toán nghiên cứu
-
-### Bối cảnh
-- Trong **Mạng cảm biến không dây (WSNs)**, thông tin vị trí của nút cảm biến là điều kiện thiết yếu để dữ liệu thu thập có ý nghĩa (giám sát môi trường, nông nghiệp thông minh, y tế, IoT công nghiệp, cứu hộ...).
-- Trang bị GPS cho toàn bộ nút không khả thi do chi phí cao, tiêu thụ năng lượng lớn và kém hiệu quả trong môi trường trong nhà/che khuất.
-- **Định vị không đo khoảng cách (Range-free)** — tiêu biểu là **DV-Hop (Distance Vector-Hop)** — được ưa chuộng nhờ không cần phần cứng đo khoảng cách chuyên dụng, chi phí thấp và dễ triển khai trên diện rộng.
-
-### Hạn chế cốt lõi của DV-Hop truyền thống
-1. **Sai số ước lượng khoảng cách trung bình mỗi bước nhảy (HopSize):** Ở bước 2, DV-Hop giả định các bước nhảy thẳng hàng và đồng đều, dẫn đến sai số lớn khi đường đi bị gấp khúc hoặc phân bố nút không đều (mạng C-shape, O-shape, có vật cản).
-2. **Sai số tích lũy theo số bước nhảy (Hop Count):** Nút chưa biết càng cách xa nút neo, sai số khoảng cách ước lượng càng phình to.
-3. **Phương pháp ước lượng tọa độ ở bước 3 (Least Squares / Trilateration):** Nhạy cảm mạnh với nhiễu và các nút neo đặt gần thẳng hàng (collinear), dễ cho nghiệm lệch lớn.
-4. **Hiệu năng suy giảm theo quy mô và nhiễu:** Khi mật độ nút neo thấp hoặc bán kính truyền thông bất đẳng hướng (DOI), độ chính xác giảm mạnh.
+> **Cập nhật lần cuối:** 2026-12-08  
+> **Bối cảnh rà soát:** Đề cương nộp dự tuyển (`decuongts_tranthiuyen.pdf`, 09/2025) mới dừng ở mức tổng quan rộng, tài liệu thuật toán lõi phần lớn từ 2012–2021 và **chưa chốt thuật toán đề xuất cụ thể**. Tài liệu này phân tích các phương án chiến lược và đề xuất hướng đi cập nhật theo xu hướng 2025–2026.
 
 ---
 
-## 2. Mục tiêu & Câu hỏi nghiên cứu
+## 1. Phân tích tính khả thi: Giữ nguyên, Tinh chỉnh hay Đổi hoàn toàn đề tài?
 
-- **Mục tiêu tổng quát:** Nâng cao độ chính xác và độ ổn định định vị trong WSN bằng cách cải tiến thuật toán **DV-Hop** kết hợp với các mô hình **tối ưu hóa metaheuristic**.
-- **Các câu hỏi nghiên cứu định hướng:**
-  1. Làm thế nào giảm sai số ước lượng `HopSize` và khoảng cách ở bước 2 của DV-Hop trong cả mạng đồng đều và mạng bất đẳng hướng/có vùng trống?
-  2. Thuật toán metaheuristic nào (hoặc cơ chế lai ghép/cải tiến nào) thay thế bước 3 (Least Squares) đạt cân bằng tốt nhất giữa độ chính xác định vị, khả năng tránh cực trị địa phương và chi phí tính toán?
-  3. Mô hình đề xuất duy trì tính ổn định và khả năng mở rộng ra sao khi thay đổi tỷ lệ nút neo, mật độ nút, bán kính truyền thông và nhiễu?
+| Tiêu chí đánh giá | Phương án A: Giữ nguyên 100% như đề cương cũ *(2D đồng đều + 1 metaheuristic đơn thuần)* | Phương án B: Giữ tên đề tài gốc nhưng NÂNG CẤP bài toán & thuật toán theo hướng 2025–2026 *(Khuyến nghị)* | Phương án C: Đổi hoàn toàn sang đề tài mới *(bỏ hẳn DV-Hop)* |
+| :--- | :--- | :--- | :--- |
+| **Thủ tục hành chính** | Không cần đổi tên đề tài | Không cần đổi (hoặc chỉ cụ thể hóa phạm vi trong đề cương chi tiết) | Phải làm thủ tục xin đổi đề tài, rủi ro chậm tiến độ |
+| **Tận dụng tài liệu đã có** | Tận dụng 100% | Tận dụng ~85–90% (đề cương + kho `dv-hop/` + survey 2024–2025) | Gần như làm lại từ 0 (tốn 3–6 tháng) |
+| **Tính mới khoa học (2026–2027)** | ⚠️ **Thấp / Bão hòa.** Chỉ thay PSO bằng 1 thuật toán metaheuristic khác trên mạng 2D đồng đều dễ bị hội đồng hỏi *"có gì mới ngoài việc lắp ghép thuật toán?"* | ✅ **Cao & thuyết phục.** Giải quyết điểm nghẽn thực tế (mạng bất đẳng hướng/vật cản/nhiễu RIM, 3D hoặc đa mục tiêu/lai nhẹ ML) | Tùy đề tài mới, nhưng rủi ro kỹ thuật cao nếu thiếu nền tảng |
+| **Khả năng cài đặt & thực nghiệm** | Rất dễ, nhanh có số liệu | **Khả thi cao** bằng Python/MATLAB (chạy mô phỏng chuẩn trên máy cá nhân hoàn toàn đủ) | Không chắc chắn (nếu sang AI/LLM/Hardware sẽ cần GPU hoặc thiết bị thật) |
+| **Kết luận khuyến nghị** | ❌ Không nên làm quá đơn giản | ⭐ **CHỌN PHƯƠNG ÁN B** | ❌ Không khuyến nghị |
 
----
-
-## 3. Các hướng cải tiến tiềm năng (cần chốt trong Giai đoạn 2)
-
-### Hướng cải tiến Bước 1–2 (Ước lượng Hop Count & HopSize)
-- **Hiệu chỉnh HopSize có trọng số (Weighted HopSize):** Thay vì chỉ lấy `HopSize` từ nút neo gần nhất, tính trung bình có trọng số dựa trên sai số khoảng cách của tất cả (hoặc top-K) nút neo.
-- **Cải tiến bước nhảy (Multi-communication radius / Fractional Hop):** Chia nhỏ mức công suất phát hoặc dùng thông tin nút láng giềng chung để giảm lỗi lượng tử hóa của số bước nhảy nguyên.
-- **Ràng buộc hình học (Geometric Constraint):** Tham khảo `Application_Research-2024.pdf` để loại bỏ các cặp nút neo gây méo khoảng cách.
-
-### Hướng cải tiến Bước 3 (Tối ưu hóa tọa độ bằng Metaheuristic)
-- Thay thế giải hệ tuyến tính Least Squares bằng bài toán tối ưu phi tuyến tối thiểu hóa hàm mục tiêu (sai số bình phương có trọng số giữa khoảng cách ước lượng $\hat{d}_i$ và khoảng cách Euclid tới các nút neo):
-  $$f(x, y) = \sum_{i=1}^{m} w_i \left( \sqrt{(x - x_i)^2 + (y - y_i)^2} - \hat{d}_i \right)^2$$
-- **Các mô hình đối chứng đã có tài liệu trong `dv-hop/`:**
-  - **DV-Hop gốc** (baseline).
-  - **PSO-DV-Hop** (`PSO_2018.pdf`, `PSO_2019pdf.pdf`).
-  - **RRA-DV-Hop** — Runner-Root Algorithm (`kanwar2020.pdf`).
-  - **CTO-DV-Hop** — Class Topper Optimization (`mohanta2021.pdf`).
-  - **Neural Dynamics DV-Hop** (`liu2022.pdf`).
-  - **IDV-VVSHCO** — Variable Velocity Strategy Human Conception Optimization (`DV-HOP.pdf`).
-  - **Variable Scenarios DV-Hop** (`zhong_2024.pdf`).
-- **Ý tưởng đề xuất (dự kiến lựa chọn sau khi hoàn tất Chuyên đề 2):**
-  - Kết hợp **Weighted HopSize + Ràng buộc khoảng tin cậy** (Bước 2) với một thuật toán **metaheuristic cải tiến/lai ghép** (Bước 3) có cơ chế thích nghi trọng số, khởi tạo thông minh (dựa trên hộp bao giới hạn / Min-Max bounding box) và cơ chế thoát cực trị địa phương (Lévy flight / đột biến thích nghi / tìm kiếm cục bộ).
+> **Nhận định cốt lõi:** **Nên giữ nguyên trục DV-Hop + Metaheuristic** (đúng thế mạnh bạn đã chuẩn bị và phù hợp tên đề tài đã nộp), **nhưng phải nâng cấp chiều sâu bài toán** thay vì chỉ dừng ở "DV-Hop 2D đồng đều + 1 metaheuristic đơn mục tiêu".
 
 ---
 
-## 4. Bộ tiêu chí đánh giá (theo Đề cương)
+## 2. Tại sao DV-Hop vẫn còn đất nghiên cứu trong giai đoạn 2025–2027?
 
-| Nhóm tiêu chí | Chỉ số cụ thể | Mức độ ưu tiên trong mô phỏng |
+Phân tích từ kho `dv-hop/` và các công trình 2024–2026 (*IEEE TVT 2025*, *IEEE IoTJ 2026*, *IEEE Access 2024–2025*, *MDPI Sensors 2025*) chỉ ra 4 điểm nghẽn lớn mà DV-Hop truyền thống và các bản PSO/GA/CTO cũ chưa giải quyết triệt để:
+
+1. **Suy giảm nghiêm trọng trong mạng bất đẳng hướng (Anisotropic / có lỗ hổng / vật cản — C-shape, O-shape, H-shape) & nhiễu truyền thông (RIM):** Đường đi ngắn nhất bị vòng qua vật cản làm khoảng cách hop lớn hơn nhiều so với khoảng cách Euclid thẳng.
+2. **Chất lượng đầu vào của Bước 2 quyết định trần độ chính xác của Bước 3:** Nếu khoảng cách ước lượng $\hat{d}_i$ ở Bước 2 bị méo nặng, metaheuristic ở Bước 3 dù mạnh đến đâu cũng chỉ tối ưu hóa trên **hàm mục tiêu bị sai lệch**.
+3. **Đánh đổi giữa độ chính xác, độ ổn định và chi phí tính toán:** Nhiều thuật toán metaheuristic mới có quá nhiều siêu tham số cần tinh chỉnh tay, dễ hội tụ sớm (premature convergence) hoặc chạy quá chậm khi mạng mở rộng lên 300–500 nút.
+4. **Thiếu bài toán đa mục tiêu & mở rộng 3D:** Hầu hết bài cũ chỉ tối ưu đơn mục tiêu (tổng sai số bình phương), bỏ qua yếu tố hình học nút neo (đồng thẳng hàng / đồng phẳng) hoặc chi phí truyền thông/năng lượng.
+
+---
+
+## 3. Đề xuất 3 mũi nhọn cụ thể trong Phương án B (để chọn 1 hướng chốt với GVHD)
+
+### ⭐ Mũi nhọn B1 (Khuyến nghị ưu tiên #1 — Cân bằng nhất giữa Tính mới & Khả thi)
+**Tên hướng kỹ thuật:** *Cải tiến DV-Hop thích nghi ràng buộc hình học kết hợp Metaheuristic lai ghép / không tham số cho mạng cảm biến bất đẳng hướng (Anisotropic WSNs).*
+- **Đóng góp 1 (Cải tiến Bước 1–2 — Giảm sai số đầu vào):**
+  - Kết hợp **Multi-communication radius** (hoặc phân đoạn mức hop) + **Weighted HopSize có ràng buộc hình học** (tham khảo `2024_Wu_Geometric-Constraint-DV-Hop.pdf` và `2020_Kanwar_RRA-DV-Hop.pdf`) để lọc bỏ ảnh hưởng của các đường đi vòng qua vật cản/vùng trống.
+- **Đóng góp 2 (Cải tiến Bước 3 — Tối ưu hóa tọa độ thông minh):**
+  - Thu hẹp miền tìm kiếm bằng **Min-Max Bounding Box** để tăng tốc hội tụ.
+  - Thay Least Squares bằng **Metaheuristic cải tiến/lai ghép ít tham số** (ứng viên mạnh: **Parameter-Free Fire Hawk Optimizer (FHO) cải tiến**, hoặc **GWO-DE / PSO-DE lai ghép có Lévy Flight & trọng số thích nghi**) tối ưu hóa hàm mục tiêu **có trọng số theo nghịch đảo bình phương số hop** ($w_i = 1 / h_i^2$).
+- **Kịch bản chứng minh tính mới:** Không chỉ test trên mạng vuông đồng đều, mà chứng minh vượt trội rõ rệt trên **mạng C-shape, O-shape, H-shape và mô hình nhiễu RIM (DOI = 0.0 → 0.3)**.
+- **Đánh giá:** Dễ giải thích toán học, dễ cài đặt sạch bằng Python, kết quả biểu đồ trực quan rất đẹp, cực kỳ khớp với tên đề tài gốc.
+
+### Mũi nhọn B2 (Tính mới cao — Phù hợp nếu muốn hướng tới bài báo quốc tế Q1/Q2)
+**Tên hướng kỹ thuật:** *Định vị DV-Hop đa mục tiêu (Multi-Objective DV-Hop) bằng NSGA-II / MOPSO cải tiến (trên mạng bất đẳng hướng hoặc 3D).*
+- **Ý tưởng cốt lõi:** Thay vì 1 hàm mục tiêu duy nhất, thiết kế **2–3 hàm mục tiêu đồng thời** (ví dụ: $f_1$ = sai số khoảng cách có trọng số, $f_2$ = độ nhất quán kết nối / phạt vi phạm bán kính truyền thông $R$ với láng giềng 1-hop, $f_3$ = chỉ số hình học GDOP/đồng phẳng) rồi dùng **NSGA-II hoặc MOPSO cải tiến** chọn nghiệm tối ưu từ tập Pareto.
+- **Ưu điểm:** Tính học thuật rất cao, tách biệt hẳn khỏi hàng trăm bài metaheuristic đơn mục tiêu.
+- **Thách thức:** Cần giải thích rõ cơ chế chọn 1 tọa độ cuối cùng từ tập Pareto và chi phí chạy mô phỏng lâu hơn B1.
+
+### Mũi nhọn B3 (Xu hướng AI hiện đại — Nếu muốn có yếu tố Machine Learning)
+**Tên hướng kỹ thuật:** *Mô hình lai Học máy nhẹ (ELM / GNN nhỏ) hiệu chỉnh khoảng cách đa hop kết hợp Metaheuristic tinh chỉnh tọa độ trong DV-Hop.*
+- **Ý tưởng cốt lõi:** Dùng dữ liệu cặp nút neo (biết tọa độ thật & số hop) để huấn luyện nhanh một mô hình **Extreme Learning Machine (ELM)** hoặc **Ridge/MLP nhẹ** dự đoán sai số khoảng cách phi tuyến của mạng (thay cho công thức `HopSize` tuyến tính ở Bước 2), sau đó dùng **Metaheuristic (Bước 3)** tìm tọa độ tối ưu.
+- **Ưu điểm:** Bắt kịp xu hướng AI/ML 2024–2026, rất hợp ngành Khoa học máy tính (`8480101`).
+- **Thách thức:** Cần kiểm soát hiện tượng quá khớp (overfitting) khi tỷ lệ nút neo thấp (10–15%) và cần đổi nhẹ cách diễn đạt phạm vi để làm rõ vai trò của cả ML lẫn Metaheuristic.
+
+---
+
+## 4. Bộ thuật toán đối chứng & Chỉ số đánh giá chuẩn
+
+Dù chọn B1, B2 hay B3, hệ thống thực nghiệm sẽ so sánh công bằng trên cùng bộ `random seed` với **5–6 đối chứng**:
+1. **DV-Hop gốc** (Niculescu & Nath, 2003) — Baseline cơ bản.
+2. **Weighted / Geometric DV-Hop** (`2012_Chen` hoặc `2024_Wu`) — Để chứng minh riêng đóng góp của Bước 3.
+3. **PSO-DV-Hop** (`2018_Singh` / `2019_Singh`) — Đối chứng bầy đàn kinh điển.
+4. **GA-DV-Hop** (`[39]` Kanwar 2020) — Đối chứng tiến hóa kinh điển.
+5. **1–2 thuật toán hiện đại (2020–2025):** `2020_Kanwar_RRA-DV-Hop`, `2021_Mohanta_CTO-DV-Hop`, `2022_Liu_ND-DV-Hop`, hoặc `FHO-DV-Hop (2025)`.
+
+**Bộ chỉ số bắt buộc:**
+- **ALE** (Average Localization Error chuẩn hóa theo `R`) & **RMSE** (mét).
+- **Độ ổn định:** Độ lệch chuẩn (`Std`), Khoảng tứ phân vị (`IQR`) qua 30–50 lần chạy Monte Carlo + kiểm định thống kê (Wilcoxon rank-sum test / Friedman test).
+- **Độ phủ (Coverage)** & **Chi phí tính toán (Runtime, đường cong hội tụ)**.
+- **Độ bền vững (Robustness):** Biến thiên sai số theo mức nhiễu `DOI` và các topo bất đẳng hướng (C-shape, O-shape, H-shape).
+
+---
+
+## 5. Lộ trình chốt hướng & Ánh xạ sang 3 Chuyên đề
+
+### Bước tiếp theo để chốt hướng (1–2 tuần tới)
+1. **Chọn 1 trong 3 mũi nhọn (B1, B2, hoặc B3)** — khuyến nghị chọn **B1** (hoặc **B1 kết hợp nhẹ ý tưởng B3** ở Bước 2 nếu muốn thêm yếu tố KHMT) và trao đổi nhanh với **TS. Nguyễn Thị Hạnh**.
+2. Tải bổ sung 4–5 bài báo mới nhất (2024–2026) tương ứng với mũi nhọn đã chọn từ danh sách truy vấn trong `docs/tai_lieu_tham_khao.md`.
+3. Cài đặt thử nghiệm nhanh (prototype) trên Python với mạng vuông + mạng C-shape để kiểm chứng mức giảm ALE trước khi viết Chuyên đề 2 & 3.
+
+### Ánh xạ 3 Chuyên đề sang Luận văn cuối cùng
+| Sản phẩm | Nội dung dự kiến (sau khi cập nhật) | Đóng góp vào Luận văn cuối |
 | :--- | :--- | :--- |
-| **Độ chính xác (Accuracy)** | RMSE, ALE (Normalized Localization Error) | Bắt buộc (trọng tâm) |
-| **Độ ổn định (Precision)** | Độ lệch chuẩn (`Std`), Khoảng tứ phân vị (`IQR`) | Bắt buộc (trọng tâm) |
-| **Độ phủ (Coverage)** | Tỷ lệ nút chưa biết định vị được (%) | Bắt buộc |
-| **Độ bền vững (Robustness)** | Sai số dưới topo không đều (C/O-shape) và nhiễu truyền thông (DOI) | Bắt buộc |
-| **Khả năng mở rộng (Scalability)** | Xu hướng sai số & thời gian khi tăng số nút (100 → 500) | Bắt buộc |
-| **Hiệu năng tính toán** | Thời gian chạy trung bình (`Runtime`), số vòng lặp hội tụ | Bắt buộc |
-| **Năng lượng & Thời gian thực** | Đánh giá phân tích (hoặc mô phỏng bổ sung nếu mở rộng) | Bổ sung / Thảo luận |
-
----
-
-## 5. Ánh xạ 3 Chuyên đề sang cấu trúc Luận văn cuối cùng
-
-| Sản phẩm | Nội dung dự kiến | Đóng góp vào Luận văn cuối |
-| :--- | :--- | :--- |
-| **Chuyên đề 1** | Tổng quan WSNs, bài toán định vị không đo khoảng cách và phân tích chi tiết thuật toán DV-Hop cùng các hạn chế | Nền tảng **Chương 1 (Phần 1.1 – 1.2)** |
-| **Chuyên đề 2** | Nghiên cứu các thuật toán tối ưu hóa metaheuristic (PSO, GA, RRA, CTO, IDV-VVSHCO...) và tổng quan ứng dụng cải tiến DV-Hop | Nền tảng **Chương 1 (Phần 1.3)** & **Chương 2 (Phần 2.1 – 2.2)** |
-| **Chuyên đề 3** | Thiết kế mô hình cải tiến DV-Hop kết hợp metaheuristic, xây dựng kịch bản mô phỏng và đánh giá thực nghiệm so sánh | Nền tảng **Chương 2 (Phần 2.3)** & **Chương 3 (Kết quả & thảo luận)** |
-| **Luận văn Thạc sĩ** | Tổng hợp, chuẩn hóa toàn văn 50–70 trang, bổ sung phân tích sâu, kiểm tra trùng lặp ≤ 20% và hoàn thiện bảo vệ | Sản phẩm tốt nghiệp cuối cùng |
+| **Chuyên đề 1** | Tổng quan WSNs, định vị không đo khoảng cách, phân tích toán học DV-Hop và thách thức trên mạng bất đẳng hướng / có nhiễu | Nền tảng **Chương 1 (1.1 – 1.2)** |
+| **Chuyên đề 2** | Khảo sát & so sánh sâu các thuật toán tối ưu hóa Metaheuristic (2018–2026) cho DV-Hop; phân tích khoảng trống & đề xuất bài toán | Nền tảng **Chương 1 (1.3 – 1.4)** & **Chương 2 (2.1 – 2.2)** |
+| **Chuyên đề 3** | Thiết kế chi tiết mô hình đề xuất (B1/B2/B3), cài đặt mô phỏng, kiểm định thống kê & đánh giá thực nghiệm trên đa kịch bản | Nền tảng **Chương 2 (2.3 – 2.4)** & **Chương 3** |
+| **Luận văn Thạc sĩ** | Tổng hợp, hoàn thiện 50–70 trang theo chuẩn ĐH Phenikaa, kiểm tra trùng lặp ≤ 20% và bảo vệ | Sản phẩm tốt nghiệp cuối cùng |

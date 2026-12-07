@@ -1,5 +1,5 @@
-# Kho tài liệu PDF/ZIP & biểu mẫu gốc dung lượng lớn (không đẩy lên Git)
-dv-hop/
+# Kho lưu trữ trùng/ngoài phạm vi, file nén & biểu mẫu gốc (giữ dv-hop/01..03 được Git theo dõi để truy vết tài liệu mới)
+dv-hop/99_archive_offtopic_duplicate/
 Template/
 decuongts_tranthiuyen.pdf
 *.zip

@@ -1,6 +1,6 @@
 # Quản lý chung Dự án Đồ án / Luận văn Thạc sĩ
 
-> **Cập nhật lần cuối:** 2026-12-07  
+> **Cập nhật lần cuối:** 2026-12-08  
 > **Quy tắc dự án:** Xem [AGENTS.md](../AGENTS.md)
 
 ---
@@ -60,9 +60,7 @@
   - `Template/2992. (300726) QĐ ban hành Quy định về trích dẫn và kiểm tra trùng lặp dữ liệu trong đào tạo ThS, TS (1).pdf` — Quy định trích dẫn & kiểm tra trùng lặp ≤ 20%.
   - `Template/Mẫu Bìa Chuyên đề.docx` — Mẫu bìa cho Chuyên đề 1, 2, 3.
   - `Template/764_QĐban hành Quy định mức lệ phí gia hạn đào tạo bậc sau đại học đối với khóa TS từ năm 2024.pdf` — Văn bản hành chính (áp dụng khóa TS, tham khảo thêm).
-- **Kho bài báo (`dv-hop/`):**
-  - `dv-hop/` gồm 10 file PDF (trong đó 8 bài trực tiếp về DV-Hop/PSO/RRA/CTO/Neural Dynamics/VVSHCO và 2 bài UAV-NOMA ngoài trọng tâm).
-  - `dv-hop/trend/` gồm 7 file PDF (trong đó `kanwar2020.pdf` trùng với `dv-hop/kanwar2020.pdf`) và 1 file nén `ScienceDirect_articles_24Sep2025_09-43-02.099.zip` (chứa 6 PDF, trong đó 1 bài tổng quan định vị Indoor/Outdoor 2022 liên quan trực tiếp).
+- **Kho bài báo (`dv-hop/`):** Đã chuẩn hóa tên & phân loại hoàn chỉnh thành 4 thư mục (`01_surveys/`: 5 PDF + 1 zip; `02_classic_baselines/`: 12 PDF; `03_recent_2023_2026/`: 14 PDF SOTA 2023–2026 — tổng **31 bài lõi** phủ đều B1/B2/B3; `99_archive_offtopic_duplicate/`: 3 PDF trùng/ngoài phạm vi). Các thư mục `01`–`03` đã được mở theo dõi trong Git.
 - **Mã nguồn (`src/`):** Chưa có mã nguồn mô phỏng nào.
 
 ---
@@ -83,3 +81,7 @@
 | :--- | :--- | :--- |
 | 2026-12-07 | Khởi tạo bộ quy tắc dự án (`AGENTS.md`), 5 tài liệu quản lý trong `docs/`, 5 file sản phẩm học thuật trong `reports/`; quét toàn bộ đề cương, biểu mẫu `Template/` và kho bài báo `dv-hop/` để cập nhật tình hình hiện tại. | Antigravity |
 | 2026-12-07 | Khởi tạo kho lưu trữ Git cục bộ, tạo `.gitignore` (loại trừ PDF/ZIP/Template nặng và cache) và tạo commit đầu tiên cho toàn bộ tài liệu dự án. | Antigravity |
+| 2026-12-08 | Rà soát sâu kho PDF `dv-hop/` & 45 TLTK đề cương, khảo sát xu hướng 2024–2026, chuẩn hóa tên 16/17 file PDF trong `dv-hop/`, cập nhật phân tích khả thi & 3 mũi nhọn đề xuất (B1/B2/B3) vào `docs/huong_nghien_cuu.md` và `docs/tai_lieu_tham_khao.md`. | Antigravity |
+| 2026-12-08 | Quét OpenAlex lọc 13 bài baseline 2023–2026 + bài gốc 2003; tải tự động thành công 3 bài Open Access vào `dv-hop/recent/` và cập nhật danh sách DOI cần tải bổ sung trong `docs/tai_lieu_tham_khao.md`. | Antigravity |
+| 2026-12-08 | Ghi nhận thêm 4 bài mới tải (`2023_Wu`, `2024_WangP`, `2025_Rehman`, `2026_Khan`), chuẩn hóa lại cấu trúc `dv-hop/` thành 4 thư mục (`01_surveys`, `02_classic_baselines`, `03_recent_2023_2026`, `99_archive_offtopic_duplicate`) và cập nhật toàn bộ `docs/tai_lieu_tham_khao.md`. | Antigravity |
+| 2026-12-08 | Bổ sung 10 bài báo mới (nâng kho lên 31 bài lõi phủ đủ 3 hướng B1/B2/B3), lưu Abstract gốc của `Yang 2026 (MEGA-DV-Hop)` & `Afizudeen 2025 (DAPA-QCOA)`, mở theo dõi `dv-hop/01..03` trong Git và thêm quy tắc chỉ commit khi yêu cầu + compact Changelog trong `AGENTS.md`. | Antigravity |
