@@ -1,0 +1,127 @@
+% ============================================================================
+% preamble.tex — Cấu hình LaTeX chuẩn Đại học Phenikaa (Khối Kỹ thuật & KHUD)
+% Biên dịch bằng: XeLaTeX + BibTeX (tương thích 100% MiKTeX cục bộ & Overleaf)
+% ============================================================================
+
+% --- Cỡ chữ 13pt chuẩn Đại học Phenikaa ---
+\RequirePackage{fix-cm}
+\usepackage[fontsize=13pt]{scrextend}
+
+% --- Font Times New Roman (Unicode) dùng chung Windows & Overleaf ---
+\usepackage{fontspec}
+\setmainfont{times.ttf}[
+    Path           = fonts/,
+    BoldFont       = timesbd.ttf,
+    ItalicFont     = timesi.ttf,
+    BoldItalicFont = timesbi.ttf
+]
+
+% --- Ngôn ngữ tiếng Việt ---
+\usepackage[vietnamese]{babel}
+\addto\captionsvietnamese{%
+    \renewcommand{\chaptername}{CHƯƠNG}%
+    \renewcommand{\contentsname}{MỤC LỤC}%
+    \renewcommand{\listtablename}{DANH MỤC CÁC BẢNG}%
+    \renewcommand{\listfigurename}{DANH MỤC CÁC HÌNH VẼ, SƠ ĐỒ}%
+    \renewcommand{\tablename}{Bảng}%
+    \renewcommand{\figurename}{Hình}%
+    \renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}%
+}
+
+% --- Lề trang & Dãn dòng chuẩn Phenikaa ---
+% Khổ A4, lề trên 3.5cm, dưới 3.0cm, trái 3.5cm, phải 2.0cm; dãn dòng 1.5 lines
+\usepackage[a4paper, top=3.5cm, bottom=3.0cm, left=3.5cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{1.0cm}
+\usepackage{indentfirst}
+
+% --- Đánh số trang ở giữa phía dưới ---
+\pagestyle{plain}
+
+% --- Định dạng tiêu đề Chương / Mục / Tiểu mục (tối đa 4 cấp: 1.1.1.1) ---
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+    {\centering\fontsize{15pt}{18pt}\selectfont\bfseries}
+    {CHƯƠNG \thechapter.\ }
+    {0pt}
+    {}
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+
+\titleformat{\section}
+    {\fontsize{14pt}{17pt}\selectfont\bfseries}
+    {\thesection}
+    {0.8em}
+    {}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+    {\fontsize{13pt}{16pt}\selectfont\bfseries}
+    {\thesubsection}
+    {0.8em}
+    {}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+    {\fontsize{13pt}{16pt}\selectfont\bfseries\itshape}
+    {\thesubsubsection}
+    {0.8em}
+    {}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+
+% --- Toán học & Định lý (kế thừa từ khung ĐATN) ---
+\usepackage{amsmath, amssymb, amsfonts, amsthm, mathrsfs}
+\newtheorem{theorem}{Định lý}[chapter]
+\newtheorem{lemma}{Bổ đề}[chapter]
+\newtheorem{definition}{Định nghĩa}[chapter]
+\newtheorem{proposition}{Mệnh đề}[chapter]
+
+% --- Hình vẽ, Bảng biểu & Caption chuẩn Phenikaa ---
+% Tên bảng đặt phía trên, tên hình đặt phía dưới, đánh số theo chương
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{subcaption}
+\usepackage[font=small, labelfont=bf, labelsep=period]{caption}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\usepackage{booktabs, longtable, multirow, multicol, array}
+\usepackage{float, placeins}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{listings}
+\usepackage{comment}
+
+% --- Đồ họa vector & Khung bìa ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- Giả mã thuật toán (chỉ dùng algorithm2e để tránh xung đột) ---
+\usepackage[ruled, vlined, linesnumbered]{algorithm2e}
+\SetAlFnt{\small}
+\SetKw{KwDownTo}{downto}
+\SetKw{KwTrue}{true}
+\SetKw{KwFalse}{false}
+\SetKwInOut{Input}{Đầu vào}
+\SetKwInOut{Output}{Đầu ra}
+\renewcommand*{\algorithmcfname}{Thuật toán}
+
+% --- Mục lục, Trích dẫn chuẩn IEEE & Liên kết PDF ---
+\usepackage[nottoc]{tocbibind}
+\usepackage{cite}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[unicode, hidelinks]{hyperref}
+\hypersetup{
+    pdftitle={Chuyên đề nghiên cứu 1 - Luận văn Thạc sĩ},
+    pdfauthor={Trần Thị Uyên},
+    colorlinks=true,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black
+}

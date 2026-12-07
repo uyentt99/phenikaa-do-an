@@ -1,0 +1,64 @@
+% ============================================================================
+% main.tex — Tệp gốc Chuyên đề nghiên cứu 1 (Đại học Phenikaa)
+% Trình biên dịch: XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX
+% ============================================================================
+\documentclass[a4paper,12pt]{report}
+
+\input{preamble}
+
+\begin{document}
+
+% -------------------- TRANG BÌA --------------------
+\input{cover}
+
+% -------------------- PHẦN TIỀN MỤC (số La Mã: i, ii, iii...) --------------------
+\clearpage
+\pagenumbering{roman}
+
+% Danh mục từ viết tắt (2 cột, 12 mục)
+\input{chapters/00_viet_tat}
+
+% Danh mục bảng, hình vẽ (gộp trên cùng một trang)
+\clearpage
+\chapter*{DANH MỤC BẢNG, HÌNH VẼ}
+\addcontentsline{toc}{chapter}{DANH MỤC BẢNG, HÌNH VẼ}
+
+\noindent\textbf{\large Danh mục bảng}
+\vspace{4pt}
+\makeatletter
+\@starttoc{lot}
+\makeatother
+
+\vspace{16pt}
+\noindent\textbf{\large Danh mục hình vẽ}
+\vspace{4pt}
+\makeatletter
+\@starttoc{lof}
+\makeatother
+
+% Mục lục
+\clearpage
+\tableofcontents
+
+% -------------------- PHẦN NỘI DUNG CHÍNH (số Ả Rập: 1, 2, 3...) --------------------
+\clearpage
+\pagenumbering{arabic}
+
+% Giới thiệu chung (không đánh số chương)
+\input{chapters/01_mo_dau}
+
+% Các chương nội dung chính
+\input{chapters/02_tong_quan_wsn}
+\input{chapters/03_bai_toan_dinh_vi}
+\input{chapters/04_thuat_toan_dv_hop}
+\input{chapters/05_huong_cai_tien}
+
+% Kết luận (không đánh số chương)
+\input{chapters/06_ket_luan}
+
+% -------------------- TÀI LIỆU THAM KHẢO (Chuẩn IEEE) --------------------
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

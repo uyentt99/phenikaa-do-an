@@ -1,0 +1,32 @@
+\chapter{TỔNG QUAN VỀ MẠNG CẢM BIẾN KHÔNG DÂY}
+
+\section{Kiến trúc nút cảm biến và mạng cảm biến không dây}
+
+Một \textbf{nút cảm biến} (\textit{sensor node}) được hình thành bằng cách tích hợp bộ phận cảm nhận tín hiệu vật lý (nhiệt độ, độ ẩm, áp suất, rung động, nồng độ khí) với bộ vi điều khiển, bộ thu phát vô tuyến và bộ cấp nguồn \cite{kandris2024advanced, murthy2024applications}. Khi triển khai số lượng lớn các nút cảm biến trên một \textbf{miền quan tâm} cùng với một hoặc nhiều \textbf{trạm thu phát} (\textit{sink}), ta thu được một \textbf{mạng cảm biến không dây} (WSN). Các nút cảm biến thực hiện đo đạc liên tục và chuyển tiếp dữ liệu theo cơ chế đa bước nhảy (\textit{multi-hop}) về trạm thu phát --- nơi có nguồn năng lượng ổn định và năng lực xử lý cao để tổng hợp dữ liệu và kết nối tới hệ thống người dùng cuối \cite{kandris2024advanced, murthy2024applications}.
+
+Về mặt phần cứng, mỗi nút cảm biến gồm bốn khối cơ bản: \textbf{khối cảm biến} (đầu dò và bộ chuyển đổi tương tự -- số), \textbf{khối xử lý} (vi điều khiển và bộ nhớ dung lượng nhỏ), \textbf{khối thu phát vô tuyến} (truyền thông công suất thấp theo các chuẩn như IEEE 802.15.4/ZigBee, BLE, LoRa với các trạng thái phát, thu, chờ và ngủ) và \textbf{khối nguồn} (pin dung lượng hữu hạn, có thể kết hợp mạch thu hoạch năng lượng) \cite{kandris2024advanced, murthy2024applications}. Ngoài ra, một tỷ lệ nhỏ nút có thể gắn thêm bộ thu GPS để làm mốc tọa độ, hoặc bộ phận di chuyển trong mạng cảm biến di động \cite{vishwas2025recent}.
+
+Xét theo tổ chức kết nối, WSN thường vận hành theo kiến trúc hình sao (\textit{star}), cây phân cấp cụm (\textit{tree/cluster}), lưới đa bước nhảy (\textit{mesh}) hoặc lai ghép (\textit{hybrid}), được tổng hợp ở Bảng~\ref{tab:wsn_topology} \cite{kandris2024advanced, murthy2024applications}; đồng thời có thể phân biệt theo tính đồng nhất phần cứng, tính tĩnh hay di động và truyền đơn chặng hay đa chặng \cite{kandris2024advanced, vishwas2025recent}. Trong phạm vi bài toán định vị của chuyên đề này, mạng được mô hình hóa dưới dạng mạng lưới tĩnh đa bước nhảy và các nút cảm biến được chia theo trạng thái biết tọa độ thành hai tập rời nhau: \textbf{nút neo} (\textit{anchor nodes}) đã biết tọa độ thực và \textbf{nút chưa biết} (\textit{unknown nodes}) cần ước lượng vị trí \cite{vishwas2025recent, niculescu2003dv}.
+
+\begin{table}[htbp]
+\centering
+\caption{Kiến trúc topo phổ biến trong WSN.}
+\label{tab:wsn_topology}
+\small
+\begin{tabular}{@{}p{2.6cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+\textbf{Cấu trúc topo} & \textbf{Đặc điểm kết nối} & \textbf{Ưu điểm chính} & \textbf{Hạn chế chính} \\
+\midrule
+\textbf{Hình sao} & Truyền trực tiếp 1 bước nhảy về trạm thu phát. & Đơn giản, độ trễ thấp. & Phạm vi hẹp, dễ quá tải tại trạm thu phát. \\
+\textbf{Cây / Cụm} & Phân cấp theo cụm; nút trưởng cụm gom và chuyển tiếp tin. & Tiết kiệm năng lượng, dễ mở rộng. & Đứt nhánh khi nút trưởng cụm cạn pin. \\
+\textbf{Lưới} & Liên kết ngang hàng đa bước nhảy với nhiều tuyến dự phòng. & Tin cậy cao, tự phục hồi; phù hợp DV-Hop. & Độ phức tạp định tuyến và bản tin điều khiển cao hơn. \\
+\textbf{Lai ghép} & Kết hợp hình sao cục bộ và lưới ở tầng trục. & Cân bằng năng lượng và độ tin cậy. & Quản lý giao thức phức tạp hơn. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Vai trò của thông tin vị trí và các ràng buộc thực tế}
+
+Khả năng triển khai linh hoạt và hoạt động tự trị giúp WSN được ứng dụng rộng rãi trong giám sát môi trường, nông nghiệp thông minh, y tế, công nghiệp và cứu hộ cứu nạn \cite{kandris2024advanced, murthy2024applications}. Chẳng hạn, trong hệ thống cảnh báo sớm cháy rừng hoặc theo dõi sự cố hầm mỏ, các bản tin nhiệt độ và nồng độ khí từ nút cảm biến chỉ giúp lực lượng ứng cứu hành động kịp thời khi hệ thống xác định chính xác tọa độ khu vực phát sinh cảnh báo \cite{vishwas2025recent}. Ngoài giá trị ở tầng ứng dụng, vị trí nút còn hỗ trợ trực tiếp cho định tuyến địa lý, phân vùng bao phủ và quản lý năng lượng toàn mạng \cite{vishwas2025recent}.
+
+Tuy nhiên, việc xây dựng giải pháp định vị cho WSN phải đồng thời đáp ứng ba ràng buộc kỹ thuật khắt khe \cite{kandris2024advanced, murthy2024applications, vishwas2025recent}: (i) \textbf{ràng buộc năng lượng}, do nút chạy pin khó thay thế và truyền thông vô tuyến tiêu tốn năng lượng lớn hơn nhiều so với tính toán cục bộ, buộc giao thức định vị phải tiết giảm số bản tin trao đổi; (ii) \textbf{giới hạn phần cứng và chi phí}, khiến việc trang bị GPS hoặc mạch đo thời gian/góc độ chính xác cao cho toàn bộ mạng trở nên bất khả thi ở quy mô hàng trăm nút; và (iii) \textbf{tác động của môi trường và địa hình}, khi vật cản vật lý, che khuất và suy hao đa đường làm biến dạng vùng phủ sóng và phá vỡ tính đều đặn của đồ thị kết nối. Chính các ràng buộc này tạo động lực trực tiếp cho bài toán định vị không đo khoảng cách sẽ được phân tích trong Chương~2.

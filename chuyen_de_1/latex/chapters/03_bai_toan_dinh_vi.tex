@@ -1,0 +1,250 @@
+\chapter{BÀI TOÁN ĐỊNH VỊ TRONG MẠNG CẢM BIẾN KHÔNG DÂY}
+
+\section{Mô hình hóa bài toán định vị 2D}
+
+Xét một mạng WSN tĩnh gồm $N$ nút cảm biến triển khai trên một miền quan tâm hai chiều. Theo trạng thái biết tọa độ, tập nút trong mạng được phân hoạch thành hai tập rời nhau: tập $N_a$ \textbf{nút neo} đã biết chính xác tọa độ thực $\{(x_i, y_i)\}_{i=1}^{N_a}$ và tập $N_u = N - N_a$ \textbf{nút chưa biết} có tọa độ thực chưa xác định $\{(x_u, y_u)\}_{u=1}^{N_u}$ \cite{ahmadns2024recent, ahmad2024optimization}. Đồ thị kết nối $G = (V, E)$ mô tả khả năng liên lạc vô tuyến trực tiếp (1 bước nhảy) giữa các cặp nút. Bài toán định vị nút đặt mục tiêu xây dựng phương pháp ước lượng tọa độ $(\hat{x}_u, \hat{y}_u)$ cho các nút chưa biết dựa trên tọa độ nút neo và thông tin thu thập từ đồ thị kết nối sao cho sai lệch giữa tọa độ ước lượng và tọa độ thực là nhỏ nhất \cite{ahmadns2024recent, ahmad2024optimization}.
+
+\section{Phân loại các kỹ thuật định vị}
+
+Căn cứ vào việc có thực hiện phép đo khoảng cách hoặc góc vật lý giữa các nút hay không, các kỹ thuật định vị trong WSN được chia thành hai nhóm: \textbf{định vị dựa trên khoảng cách} (\textit{Range-based}) và \textbf{định vị không dựa trên khoảng cách} (\textit{Range-free}), được so sánh trong Bảng~\ref{tab:rb_vs_rf} \cite{vishwas2025recent, ahmadns2024recent, ahmad2024optimization}.
+
+\begin{table}[htbp]
+\centering
+\caption{So sánh kỹ thuật định vị đo khoảng cách và không đo khoảng cách.}
+\label{tab:rb_vs_rf}
+\small
+\begin{tabular}{@{}p{2.9cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.7cm}@{}}
+\toprule
+\textbf{Tiêu chí} & \textbf{Đo khoảng cách (\textit{Range-based})} & \textbf{Không đo khoảng cách (\textit{Range-free})} \\
+\midrule
+\textbf{Phần cứng} & Đòi hỏi mạch đồng bộ thời gian, bộ thu phát siêu âm hoặc mảng ăng-ten định hướng (trừ đo cường độ tín hiệu). & Chỉ dùng bộ thu phát RF tiêu chuẩn có sẵn trên nút cảm biến. \\
+\textbf{Chi phí \& năng lượng} & Cao, khó mở rộng cho mạng quy mô lớn giá rẻ. & Thấp, phù hợp ràng buộc năng lượng của WSN. \\
+\textbf{Độ chính xác} & Cao trong điều kiện tầm nhìn thẳng ít nhiễu. & Thấp hơn trong điều kiện lý tưởng; phụ thuộc mật độ nút và tính đều của mạng. \\
+\textbf{Độ nhạy môi trường} & Nhạy mạnh với nhiễu đa đường và vật cản chắn tia nhìn thẳng. & Ít nhạy biên độ tín hiệu tức thời, nhưng nhạy với biến dạng topo do vật cản. \\
+\textbf{Khả năng mở rộng} & Phù hợp mạng quy mô vừa hoặc có hạ tầng đo hỗ trợ. & Tốt trên mạng đa bước nhảy khi mạng liên thông và đủ nút neo. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trong nhóm \textbf{\textit{Range-based}}, khoảng cách hoặc góc giữa các nút được đo trực tiếp từ đặc tính vật lý của tín hiệu: \textbf{chỉ báo cường độ tín hiệu thu} (RSSI -- \textit{Received Signal Strength Indicator}) suy khoảng cách từ suy hao công suất thu (chi phí thấp nhưng nhạy nhiễu đa đường); \textbf{thời gian tới} (\textit{Time of Arrival}) dựa trên thời gian truyền sóng (chính xác cao nhưng cần đồng bộ đồng hồ nghiêm ngặt); \textbf{chênh lệch thời gian tới} (\textit{Time Difference of Arrival}) dùng chênh lệch giữa hai tín hiệu có vận tốc khác nhau (bỏ yêu cầu đồng bộ toàn mạng nhưng cần thêm phần cứng siêu âm); và \textbf{góc tới} (\textit{Angle of Arrival}) đo hướng tín hiệu bằng mảng ăng-ten định hướng \cite{ahmadns2024recent, ahmad2024optimization}. Từ các đại lượng đo được, tọa độ nút chưa biết được suy luận bằng hình học (Hình~\ref{fig:tril_triang}):
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Định vị theo khoảng cách (\textit{Trilateration} / \textit{Multilateration}):} Xác định tọa độ 2D qua giao điểm của ít nhất ba đường tròn tâm tại các nút neo không đồng thẳng hàng có bán kính bằng khoảng cách tới nút chưa biết; khi có nhiều hơn ba nút neo, hệ phương trình khoảng cách được giải xấp xỉ theo bình phương tối thiểu --- đây cũng là bước tính tọa độ nền tảng được sử dụng trong Giai đoạn 3 của DV-Hop (Chương~3).
+    \item \textbf{Định vị theo góc (\textit{Triangulation}):} Tính tọa độ nút dựa trên các góc tới đo được ($\alpha, \beta, \gamma$) kết hợp tọa độ đã biết của các nút neo theo định lý lượng giác trong tam giác.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80, font=\footnotesize]
+        \draw[line width=0.8pt] (-1.35, 0) circle (1.75cm);
+        \draw[line width=0.8pt] (1.35, -0.75) circle (1.35cm);
+        \draw[line width=0.8pt] (0.85, 1.35) circle (1.25cm);
+
+        \draw[-{Stealth[length=1.8mm]}, thick] (-1.35, 0) -- (-3.1, 0) node[midway, below=1pt] {$d_1$};
+        \draw[-{Stealth[length=1.8mm]}, thick] (1.35, -0.75) -- (2.7, -0.75) node[midway, above=1pt] {$d_2$};
+        \draw[-{Stealth[length=1.8mm]}, thick] (0.85, 1.35) -- ++(32:1.25cm) node[midway, above left=-1pt] {$d_3$};
+
+        \filldraw[fill=orange!75, draw=black, thick] (-1.35, 0) circle (3.8pt) node[above=4pt] {$A_1(x_1,y_1)$};
+        \filldraw[fill=orange!75, draw=black, thick] (1.35, -0.75) circle (3.8pt) node[below=4pt] {$A_2(x_2,y_2)$};
+        \filldraw[fill=orange!75, draw=black, thick] (0.85, 1.35) circle (3.8pt) node[below=4pt, fill=white, inner sep=1pt] {$A_3(x_3,y_3)$};
+        \filldraw[fill=blue!45, draw=black, thick] (0.38, 0.20) circle (4.2pt);
+        \node[fill=white, inner sep=1pt, anchor=west] at (0.58, 0.22) {$U(x,y)$};
+    \end{tikzpicture}
+    \caption{Định vị theo khoảng cách (\textit{Trilateration})}
+    \label{fig:trilateration}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80, font=\footnotesize]
+        \coordinate (A) at (-2.2, -1.4);
+        \coordinate (B) at (2.4, -1.4);
+        \coordinate (C) at (-0.6, 2.2);
+        \coordinate (P) at (-0.1, 0.05);
+
+        \draw[line width=0.8pt] (A) -- (B) -- (C) -- cycle;
+        \draw[line width=0.8pt, blue!75!black] (A) -- (P) (B) -- (P) (C) -- (P);
+
+        \draw[red!75!black, thick] ($(A)+(0.55,0)$) arc (0:34.6:0.55) node[midway, right=2pt] {$\alpha$};
+        \draw[red!75!black, thick] ($(B)+(-0.6,0)$) arc (180:149.9:0.6) node[midway, left=2pt] {$\beta$};
+        \draw[red!75!black, thick] ($(C)+(-0.22,-0.50)$) arc (-114:-77:0.55) node[midway, below=1pt] {$\gamma$};
+
+        \filldraw[fill=orange!75, draw=black, thick] (A) circle (3.8pt) node[below left=2pt] {$A$};
+        \filldraw[fill=orange!75, draw=black, thick] (B) circle (3.8pt) node[below right=2pt] {$B$};
+        \filldraw[fill=orange!75, draw=black, thick] (C) circle (3.8pt) node[above=3pt] {$C$};
+        \filldraw[fill=blue!45, draw=black, thick] (P) circle (4.2pt) node[above right=2pt] {$U$};
+    \end{tikzpicture}
+    \caption{Định vị theo góc (\textit{Triangulation})}
+    \label{fig:triangulation}
+\end{subfigure}
+\caption{Định vị theo khoảng cách và theo góc.}
+\label{fig:tril_triang}
+\end{figure}
+
+Ngược lại, nhóm \textbf{\textit{Range-free}} chỉ khai thác kết nối mạng và số bước nhảy: \textbf{Centroid} lấy trung bình tọa độ các nút neo lân cận 1 bước nhảy (cần mật độ neo rất cao); \textbf{xấp xỉ điểm nằm trong tam giác} (APIT -- \textit{Approximate Point-In-Triangulation}) lấy trọng tâm phần giao các tam giác nút neo chứa nút cần định vị (nhạy hiệu ứng biên); \textbf{Amorphous} ước lượng độ dài mỗi bước nhảy từ công thức giải tích theo mật độ mạng giả định; còn \textbf{DV-Hop} ước lượng trực tiếp độ dài trung bình mỗi bước nhảy từ khoảng cách thực và số bước nhảy giữa các cặp nút neo, nên thích ứng tốt hơn trên mạng đa bước nhảy với tỷ lệ nút neo vừa phải \cite{niculescu2003dv, ahmad2024optimization}.
+
+\section{Mô hình truyền sóng và mạng bất đẳng hướng}
+
+Trong điều kiện triển khai thực tế, giả định mạng phẳng đồng đều với tầm truyền tròn lý tưởng thường bị phá vỡ bởi hai yếu tố độc lập cần phân biệt rõ: \textbf{sự bất đẳng hướng của truyền sóng vô tuyến} (tầm truyền thay đổi theo hướng) và \textbf{sự bất đẳng hướng hình học của miền triển khai} (miền không lồi do vật cản hoặc lỗ hổng) \cite{kanwar2021dv, song2025improved, wang2024multinode, yang2026mega}.
+
+\subsection{Mô hình đĩa đơn vị (UDG) và mô hình bất đẳng hướng vô tuyến (RIM)}
+
+Theo mô hình \textbf{Đồ thị Đĩa Đơn vị} (UDG), hai nút $u$ và $v$ kết nối trực tiếp khi và chỉ khi khoảng cách Euclid giữa chúng không vượt quá bán kính truyền thông danh định $R$:
+\begin{equation}
+    (u, v) \in E \iff d(u, v) = \sqrt{(x_u - x_v)^2 + (y_u - y_v)^2} \le R.
+    \label{eq:udg}
+\end{equation}
+
+Để phản ánh sự suy hao tín hiệu không đều theo phương vị $\theta \in [0, 360^\circ)$, \textbf{Mô hình truyền sóng bất đẳng hướng} (RIM) \cite{kanwar2021dv, sun2023improvement} xác định bán kính truyền thông thực tế theo hướng $\theta$ của nút $i$ là:
+\begin{equation}
+    R_i(\theta) = R \cdot K_i(\theta),
+    \label{eq:rim_radius}
+\end{equation}
+trong đó $K_i(\theta)$ phụ thuộc vào \textbf{Độ bất đẳng hướng của sóng vô tuyến} (DOI) --- mức biến thiên cực đại của bán kính truyền thông trên mỗi độ góc --- theo hệ thức truy hồi:
+\begin{equation}
+    K_i(\theta) =
+    \begin{cases}
+        1, & \theta = 0, \\
+        K_i(\theta - 1) + \text{rand} \cdot \text{DOI}, & 0 < \theta < 360,\; \theta \in \mathbb{Z},
+    \end{cases}
+    \label{eq:rim_k}
+\end{equation}
+với $\text{rand} \in [-1, 1]$ thỏa mãn điều kiện khép vòng $|K_i(0) - K_i(359)| \le \text{DOI}$ \cite{kanwar2021dv, sun2023improvement}. Khi $\text{DOI} = 0$, RIM trở về UDG lý tưởng; khi $\text{DOI} \in [0{,}05;\; 0{,}3]$, vùng phủ sóng bị méo theo phương và có thể phát sinh liên kết bất đối xứng.
+
+\subsection{Các dạng miền triển khai có vật cản}
+
+Khác với hiện tượng méo sóng tại từng nút ở trên, sự xuất hiện của vật cản địa hình (tòa nhà, hồ nước) hoặc vùng nút cạn pin tạo nên miền quan tâm không lồi, thường gọi là mạng bất đẳng hướng về hình học \cite{song2025improved, wang2024multinode, yang2026mega}. Bốn dạng miền 2D điển hình gồm (Hình~\ref{fig:udg_rim_topo}): miền vuông đều (không vật cản), miền chữ C (vật cản ăn sâu vào giữa), miền chữ O (lỗ hổng trung tâm) và miền chữ H (hai vùng khuyết đối xứng; tương tự các biến thể uốn khúc dạng chữ S hoặc chữ X trong một số nghiên cứu \cite{song2025improved, wang2019multi}). Bảng~\ref{tab:iso_vs_aniso} tóm tắt khác biệt cốt lõi giữa kịch bản lý tưởng và kịch bản có vật cản kết hợp RIM.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.30\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.92, font=\footnotesize]
+        \draw[dashed, blue!70, line width=0.9pt] (0,0) circle (1.2cm);
+        \draw[red!75, line width=1.0pt, smooth cycle]
+            plot coordinates {(0:1.20) (30:1.00) (60:1.30) (90:1.05) (120:0.86)
+            (150:1.15) (180:1.25) (210:0.92) (240:0.82) (270:1.10) (300:1.32) (330:1.05)};
+        \fill[black] (0,0) circle (2pt);
+        \draw[-{Stealth[length=1.8mm]}, blue!70] (0,0) -- (45:1.20) node[midway, above left, inner sep=1pt] {$R$};
+        \node[below, align=center] at (0,-1.35) {UDG (nét đứt)\\RIM (nét liền)};
+    \end{tikzpicture}
+    \caption{Vùng truyền sóng}
+    \label{fig:wave_model}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.68\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.95, font=\footnotesize]
+        % Vuông đều
+        \fill[blue!10, draw=black!75] (0,0) rectangle (1.85,1.85);
+        \node[below] at (0.925,-0.15) {Vuông đều};
+
+        % Chữ C
+        \begin{scope}[shift={(2.25,0)}]
+            \fill[blue!10, draw=black!75]
+                (0,0) -- (1.85,0) -- (1.85,0.52) -- (0.62,0.52) -- (0.62,1.33) -- (1.85,1.33) -- (1.85,1.85) -- (0,1.85) -- cycle;
+            \node[below] at (0.925,-0.15) {Chữ C};
+        \end{scope}
+
+        % Chữ O
+        \begin{scope}[shift={(4.50,0)}]
+            \fill[blue!10, draw=black!75] (0,0) rectangle (1.85,1.85);
+            \fill[white, draw=black!75] (0.52,0.52) rectangle (1.33,1.33);
+            \node[below] at (0.925,-0.15) {Chữ O};
+        \end{scope}
+
+        % Chữ H
+        \begin{scope}[shift={(6.75,0)}]
+            \fill[blue!10, draw=black!75]
+                (0,0) -- (0.52,0) -- (0.52,0.62) -- (1.33,0.62) -- (1.33,0) -- (1.85,0)
+                -- (1.85,1.85) -- (1.33,1.85) -- (1.33,1.23) -- (0.52,1.23) -- (0.52,1.85) -- (0,1.85) -- cycle;
+            \node[below] at (0.925,-0.15) {Chữ H};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Miền triển khai}
+    \label{fig:domain_shapes}
+\end{subfigure}
+\caption{Mô hình truyền sóng và dạng miền triển khai.}
+\label{fig:udg_rim_topo}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{So sánh môi trường đẳng hướng cổ điển và bất đẳng hướng thực tế.}
+\label{tab:iso_vs_aniso}
+\small
+\begin{tabular}{@{}p{3.0cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.7cm}@{}}
+\toprule
+\textbf{Khía cạnh} & \textbf{Môi trường cổ điển (2D Isotropic + UDG)} & \textbf{Môi trường thực tế (2D Anisotropic + RIM)} \\
+\midrule
+\textbf{Hình học miền} & Hình vuông lồi, phân bố đều, không vật cản. & Miền không lồi có vật cản hoặc lỗ hổng (chữ C, O, H, S) \cite{song2025improved, wang2024multinode, yang2026mega}. \\
+\textbf{Truyền sóng} & Đĩa đơn vị lý tưởng UDG ($\text{DOI} = 0$). & Mô hình sóng RIM ($\text{DOI} \in [0, 0{,}3]$) \cite{kanwar2021dv, sun2023improvement}. \\
+\textbf{Đường đi -- khoảng cách} & Đường ngắn nhất gần thẳng; $\hat{d}_{ui} \approx d_{ui}$. & Đường ngắn nhất vòng qua vật cản; $\hat{d}_{ui}$ thường lớn hơn nhiều so với $d_{ui}$. \\
+\textbf{Ý nghĩa đánh giá} & Đã được nghiên cứu rộng rãi; ít phản ánh điều kiện có vật cản. & Kịch bản trọng tâm của các nghiên cứu gần đây \cite{song2025improved, wang2024multinode, yang2026mega}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Chỉ số đánh giá định vị}
+
+Ở mức hệ thống, một kỹ thuật định vị trong WSN thường được xem xét tổng hợp trên các tiêu chí: độ chính xác, độ ổn định lặp lại, độ phủ, khả năng chịu lỗi trước nhiễu và vật cản, khả năng mở rộng, hiệu quả năng lượng, tuổi thọ mạng, độ phức tạp tính toán và đáp ứng thời gian thực \cite{vishwas2025recent, ahmad2024optimization}.
+
+Để định lượng hiệu năng trên một cấu hình mạng gồm $N_u$ nút chưa biết, gọi $\mathcal{U}_{\text{loc}} \subseteq \{1, \dots, N_u\}$ là tập các nút chưa biết nhận được tọa độ ước lượng hợp lệ (ví dụ nằm trong thành phần liên thông có ít nhất ba nút neo không đồng thẳng hàng), với số lượng $N_{\text{loc}} = |\mathcal{U}_{\text{loc}}|$. Khi $N_{\text{loc}} < N_u$, các chỉ số sai số dưới đây được tính trên tập $\mathcal{U}_{\text{loc}}$, còn độ phủ được báo cáo đồng thời trên toàn bộ $N_u$ nút chưa biết để tránh đánh giá thiên lệch. Với mỗi nút $u \in \mathcal{U}_{\text{loc}}$, sai số Euclid giữa tọa độ ước lượng $(\hat{x}_u, \hat{y}_u)$ và tọa độ thực $(x_u, y_u)$ là:
+\begin{equation}
+    e_u = \sqrt{(\hat{x}_u - x_u)^2 + (\hat{y}_u - y_u)^2}.
+    \label{eq:euclid_err}
+\end{equation}
+
+Sáu chỉ số định lượng cốt lõi được sử dụng để báo cáo và so sánh thuật toán gồm (Bảng~\ref{tab:eval_metrics}):
+\begin{enumerate}[leftmargin=1.2cm]
+    \item \textbf{Sai số định vị chuẩn hóa theo bán kính truyền thông (NLE):}
+    \begin{equation}
+        \text{NLE} = \frac{1}{N_{\text{loc}} \cdot R} \sum_{u \in \mathcal{U}_{\text{loc}}} e_u \times 100\%.
+        \label{eq:nle}
+    \end{equation}
+
+    \item \textbf{Sai số toàn phương trung bình căn bậc hai (RMSE, đơn vị mét):}
+    \begin{equation}
+        \text{RMSE} = \sqrt{\frac{1}{N_{\text{loc}}} \sum_{u \in \mathcal{U}_{\text{loc}}} e_u^2}.
+        \label{eq:rmse}
+    \end{equation}
+
+    \item \textbf{Độ lệch chuẩn theo nút (Std):} Đo độ phân tán sai số giữa các nút trong cùng một cấu hình mạng (cần phân biệt với độ lệch chuẩn của NLE/RMSE giữa các lần chạy độc lập trong thực nghiệm lặp):
+    \begin{equation}
+        \text{Std} = \sqrt{\frac{1}{N_{\text{loc}} - 1} \sum_{u \in \mathcal{U}_{\text{loc}}} (e_u - \bar{e})^2}, \quad \bar{e} = \frac{1}{N_{\text{loc}}} \sum_{u \in \mathcal{U}_{\text{loc}}} e_u.
+        \label{eq:std}
+    \end{equation}
+
+    \item \textbf{Hàm phân bố tích lũy sai số (CDF):} Cho biết tỷ lệ nút trong $\mathcal{U}_{\text{loc}}$ có sai số không vượt quá ngưỡng $\tau$, với $\mathbb{I}(\cdot)$ là hàm chỉ thị \cite{yang2026mega}:
+    \begin{equation}
+        F(\tau) = \frac{1}{N_{\text{loc}}} \sum_{u \in \mathcal{U}_{\text{loc}}} \mathbb{I}(e_u \le \tau).
+        \label{eq:cdf}
+    \end{equation}
+
+    \item \textbf{Độ phủ định vị (\textit{Coverage}):} Tỷ lệ nút chưa biết được định vị thành công trên toàn bộ $N_u$ nút chưa biết:
+    \begin{equation}
+        \text{Coverage} = \frac{N_{\text{loc}}}{N_u} \times 100\%.
+        \label{eq:coverage}
+    \end{equation}
+
+    \item \textbf{Thời gian chạy (\textit{Runtime}) và độ phức tạp $O(\cdot)$:} Đánh giá chi phí tính toán thực tế cùng sự đánh đổi giữa độ chính xác và thời gian xử lý \cite{song2025improved}.
+\end{enumerate}
+
+Các quy trình thiết kế thực nghiệm lặp theo nhiều hạt giống ngẫu nhiên, phân tích cắt bỏ thành phần và kiểm định thống kê phi tham số sẽ được trình bày cụ thể trong phần phương pháp thực nghiệm ở Chuyên đề 3.
+
+\begin{table}[htbp]
+\centering
+\caption{Chỉ số đánh giá định vị.}
+\label{tab:eval_metrics}
+\small
+\begin{tabular}{@{}p{3.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+\textbf{Nhóm} & \textbf{Chỉ số} & \textbf{Ý nghĩa đánh giá} \\
+\midrule
+\textbf{Độ chính xác} & NLE (\%), RMSE (m), CDF & Sai số chuẩn hóa theo $R$, sai số tuyệt đối nhạy ngoại lai và phân bố tích lũy sai số trên tập $\mathcal{U}_{\text{loc}}$. \\
+\textbf{Ổn định \& độ phủ} & Std (theo nút / theo lần chạy), độ phủ (\%) & Độ phân tán sai số và tỷ lệ nút định vị được trên toàn bộ $N_u$ nút chưa biết. \\
+\textbf{Chi phí tính toán} & Thời gian chạy (s), $O(\cdot)$ & Thời gian thực thi và chi phí thuật toán. \\
+\bottomrule
+\end{tabular}
+\end{table}

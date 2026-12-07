@@ -1,0 +1,172 @@
+\chapter{THUẬT TOÁN DV-HOP VÀ PHÂN TÍCH SAI SỐ}
+
+\section{Thuật toán DV-Hop truyền thống}
+
+Thuật toán \textbf{DV-Hop} (\textit{Distance Vector-Hop}) do Niculescu và Nath đề xuất năm 2003 \cite{niculescu2003dv} là phương pháp định vị không đo khoảng cách kinh điển, hoạt động dựa trên cơ chế định tuyến vectơ khoảng cách. Ý tưởng cốt lõi của DV-Hop là thay thế phép đo khoảng cách vật lý trực tiếp bằng tích giữa số bước nhảy tối thiểu và khoảng cách trung bình mỗi bước nhảy trong mạng. Quy trình thực thi gồm ba giai đoạn tuần tự như sau.
+
+\subsection{Giai đoạn 1: Xác định số bước nhảy tối thiểu}
+
+Mỗi nút neo $A_i$ ($i = 1, 2, \dots, N_a$) khởi tạo và phát quảng bá (\textit{flooding}) một gói tin định vị có cấu trúc $\{ID_i,\; (x_i, y_i),\; h_i\}$, trong đó $(x_i, y_i)$ là tọa độ thực của nút neo $A_i$ và bộ đếm bước nhảy ban đầu được gán $h_i = 0$ \cite{niculescu2003dv}.
+
+Khi một nút $v$ bất kỳ nhận được gói tin từ nút neo $A_i$ kèm giá trị bước nhảy $h$, nút $v$ kiểm tra bảng định tuyến cục bộ. Nếu $v$ chưa từng ghi nhận $ID_i$, hoặc giá trị $h + 1$ nhỏ hơn số bước nhảy hiện lưu $h_{vi}$, nút $v$ cập nhật $h_{vi} \leftarrow h + 1$ và tiếp tục phát quảng bá gói tin tới các nút lân cận với bộ đếm tăng thêm 1. Ngược lại, nếu $h + 1 \ge h_{vi}$, gói tin bị loại bỏ để tránh truyền lặp vô hạn. Kết thúc Giai đoạn 1, mọi nút thuộc cùng thành phần liên thông đều xác định được số bước nhảy ngắn nhất $h_{vi}$ tới các nút neo \cite{niculescu2003dv}.
+
+\subsection{Giai đoạn 2: Ước lượng khoảng cách trung bình mỗi bước nhảy và khoảng cách tới nút neo}
+
+Sau khi nhận được tọa độ và số bước nhảy tối thiểu tới các nút neo khác, mỗi nút neo $A_i$ tính khoảng cách trung bình trên mỗi bước nhảy ($\text{HopSize}_i$) dựa trên tỷ số giữa tổng khoảng cách Euclid thực và tổng số bước nhảy tới các nút neo còn lại \cite{niculescu2003dv}:
+\begin{equation}
+    \text{HopSize}_i = \frac{\sum_{j=1,\, j \neq i}^{N_a} \sqrt{(x_i - x_j)^2 + (y_i - y_j)^2}}{\sum_{j=1,\, j \neq i}^{N_a} h_{ij}}.
+    \label{eq:hopsize}
+\end{equation}
+
+Tiếp theo, các nút neo phát tán giá trị $\text{HopSize}_i$ của mình vào mạng. Mỗi nút chưa biết $u$ chỉ giữ lại giá trị $\text{HopSize}_{i^*}$ đầu tiên mà nó nhận được --- tương ứng với nút neo $A_{i^*}$ gần nó nhất về số bước nhảy --- và dùng giá trị này để ước lượng khoảng cách tới mọi nút neo $A_i$ ($i = 1, \dots, N_a$) \cite{niculescu2003dv}:
+\begin{equation}
+    \hat{d}_{ui} = h_{ui} \cdot \text{HopSize}_{i^*}.
+    \label{eq:dhat}
+\end{equation}
+
+\subsection{Giai đoạn 3: Ước lượng tọa độ nút chưa biết}
+
+Khi đã có tập khoảng cách ước lượng $\{\hat{d}_{u1}, \dots, \hat{d}_{u,N_a}\}$ tới $N_a \ge 3$ nút neo không đồng thẳng hàng, tọa độ ước lượng $(\hat{x}_u, \hat{y}_u)$ của nút chưa biết $u$ được xác định từ hệ phương trình khoảng cách ước lượng:
+\begin{equation}
+    \begin{cases}
+        (\hat{x}_u - x_1)^2 + (\hat{y}_u - y_1)^2 \approx \hat{d}_{u1}^2, \\
+        (\hat{x}_u - x_2)^2 + (\hat{y}_u - y_2)^2 \approx \hat{d}_{u2}^2, \\
+        \qquad\qquad \vdots \\
+        (\hat{x}_u - x_{N_a})^2 + (\hat{y}_u - y_{N_a})^2 \approx \hat{d}_{u,N_a}^2.
+    \end{cases}
+    \label{eq:dvhop_sys}
+\end{equation}
+
+Trong bài báo gốc, Niculescu và Nath \cite{niculescu2003dv} mô tả bước giải hệ~\eqref{eq:dvhop_sys} bằng kỹ thuật định vị đa cạnh với tuyến tính hóa Taylor lặp quanh một ước lượng khởi tạo. Trong thực hành nghiên cứu và mô phỏng đối chứng hiện nay \cite{liu2022neural, ahmad2024optimization}, cách triển khai chuẩn hóa phổ biến (và được dùng làm bộ giải đối chứng trong chuyên đề này) là tuyến tính hóa trực tiếp bằng cách lấy lần lượt $N_a - 1$ phương trình đầu trừ đi phương trình thứ $N_a$, thu được hệ tuyến tính $\mathbf{A}\mathbf{X} = \mathbf{b}$:
+\begin{equation}
+\begin{aligned}
+    \mathbf{A} &= \begin{bmatrix}
+        2(x_1 - x_{N_a}) & 2(y_1 - y_{N_a}) \\
+        2(x_2 - x_{N_a}) & 2(y_2 - y_{N_a}) \\
+        \vdots & \vdots \\
+        2(x_{N_a - 1} - x_{N_a}) & 2(y_{N_a - 1} - y_{N_a})
+    \end{bmatrix}, \quad
+    \mathbf{X} = \begin{bmatrix} \hat{x}_u \\ \hat{y}_u \end{bmatrix}, \\[6pt]
+    \mathbf{b} &= \begin{bmatrix}
+        x_1^2 - x_{N_a}^2 + y_1^2 - y_{N_a}^2 + \hat{d}_{u,N_a}^2 - \hat{d}_{u1}^2 \\
+        x_2^2 - x_{N_a}^2 + y_2^2 - y_{N_a}^2 + \hat{d}_{u,N_a}^2 - \hat{d}_{u2}^2 \\
+        \vdots \\
+        x_{N_a - 1}^2 - x_{N_a}^2 + y_{N_a - 1}^2 - y_{N_a}^2 + \hat{d}_{u,N_a}^2 - \hat{d}_{u,N_a-1}^2
+    \end{bmatrix}.
+\end{aligned}
+    \label{eq:dvhop_linear}
+\end{equation}
+
+Nghiệm ước lượng tọa độ $\hat{\mathbf{X}} = (\hat{x}_u, \hat{y}_u)^T$ được tính theo phương pháp bình phương tối thiểu thông thường (OLS) \cite{liu2022neural}:
+\begin{equation}
+    \hat{\mathbf{X}} = (\mathbf{A}^T \mathbf{A})^{-1} \mathbf{A}^T \mathbf{b},
+    \label{eq:dvhop_ols}
+\end{equation}
+với điều kiện ma trận $\mathbf{A}^T \mathbf{A}$ khả nghịch (tức các nút neo không đồng thẳng hàng).
+
+\subsection{Ví dụ minh họa trên mạng 5 nút}
+
+Để minh họa trực quan quy trình tính toán của DV-Hop với bộ giải tuyến tính OLS ở~\eqref{eq:dvhop_linear}--\eqref{eq:dvhop_ols}, xét một mạng nhỏ gồm 5 nút trên miền 2D với bán kính truyền thông đồng nhất $R = \SI{30}{m}$ (mô hình UDG): ba nút neo đặt tại $A_1(0, 0)$, $A_2(50, 0)$, $A_3(25, 45)$; một nút trung chuyển $N_1(25, 10)$; và một nút cần định vị $U(20, 25)$ (Hình~\ref{fig:dvhop_5nodes}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.11, font=\footnotesize]
+    \draw[->, gray!60] (-6,0) -- (60,0) node[right, black] {$x\text{ (m)}$};
+    \draw[->, gray!60] (0,-5) -- (0,52) node[above, black] {$y\text{ (m)}$};
+
+    \draw[line width=0.9pt, blue!70] (0,0) -- (25,10) node[midway, above left, black] {$26{,}93\text{ m}$};
+    \draw[line width=0.9pt, blue!70] (50,0) -- (25,10) node[midway, above right, black] {$26{,}93\text{ m}$};
+    \draw[line width=0.9pt, blue!70] (25,10) -- (20,25) node[midway, right, black] {$15{,}81\text{ m}$};
+    \draw[line width=0.9pt, blue!70] (20,25) -- (25,45) node[midway, left, black] {$20{,}62\text{ m}$};
+
+    \node[circle, draw=red!80!black, fill=red!25, inner sep=2.2pt] (A1) at (0,0) {};
+    \node[below left] at (A1) {$A_1(0, 0)$};
+    \node[circle, draw=red!80!black, fill=red!25, inner sep=2.2pt] (A2) at (50,0) {};
+    \node[below right] at (A2) {$A_2(50, 0)$};
+    \node[circle, draw=red!80!black, fill=red!25, inner sep=2.2pt] (A3) at (25,45) {};
+    \node[above right] at (A3) {$A_3(25, 45)$};
+
+    \node[circle, draw=black, fill=gray!25, inner sep=2.2pt] (N1) at (25,10) {};
+    \node[below] at (25,7.5) {$N_1(25, 10)$};
+    \node[circle, draw=blue!80!black, fill=blue!25, inner sep=2.4pt] (U) at (20,25) {};
+    \node[left=3pt] at (U) {$U(20, 25)$};
+
+    \node[circle, draw=red!80!black, fill=red!25, inner sep=2pt] at (55,44) {};
+    \node[right] at (56.5,44) {Nút neo ($A_1, A_2, A_3$)};
+    \node[circle, draw=blue!80!black, fill=blue!25, inner sep=2pt] at (55,38) {};
+    \node[right] at (56.5,38) {Nút cần định vị ($U$)};
+    \node[circle, draw=black, fill=gray!25, inner sep=2pt] at (55,32) {};
+    \node[right] at (56.5,32) {Nút trung chuyển ($N_1$)};
+\end{tikzpicture}
+\caption{Sơ đồ mạng ví dụ 5 nút.}
+\label{fig:dvhop_5nodes}
+\end{figure}
+
+Với ngưỡng $R = \SI{30}{m}$, mạng có bốn liên kết trực tiếp là $(A_1, N_1)$, $(A_2, N_1)$, $(N_1, U)$ và $(U, A_3)$. Khoảng cách thực và số bước nhảy ngắn nhất thu được sau Giai đoạn 1 được trình bày ở Bảng~\ref{tab:dvhop_5nodes}.
+
+\begin{table}[htbp]
+\centering
+\caption{Khoảng cách thực và số bước nhảy tối thiểu trong mạng ví dụ 5 nút.}
+\label{tab:dvhop_5nodes}
+\small
+\begin{tabular}{@{}lclc@{}}
+\toprule
+\textbf{Cặp nút} & \textbf{Khoảng cách Euclid thực (m)} & \textbf{Đường đi ngắn nhất} & \textbf{Số bước nhảy $h$} \\
+\midrule
+$(A_1, A_2)$ & $50{,}0000$ & $A_1 \to N_1 \to A_2$ & $2$ \\
+$(A_1, A_3)$ & $51{,}4782$ & $A_1 \to N_1 \to U \to A_3$ & $3$ \\
+$(A_2, A_3)$ & $51{,}4782$ & $A_2 \to N_1 \to U \to A_3$ & $3$ \\
+$(U, A_1)$   & $32{,}0156$ & $U \to N_1 \to A_1$ & $2$ \\
+$(U, A_2)$   & $39{,}0512$ & $U \to N_1 \to A_2$ & $2$ \\
+$(U, A_3)$   & $20{,}6155$ & $U \to A_3$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ở Giai đoạn 2, áp dụng công thức~\eqref{eq:hopsize} cho ba nút neo ta được:
+\begin{align*}
+    \text{HopSize}_{A_1} = \text{HopSize}_{A_2} &= \frac{50{,}0000 + 51{,}4782}{2 + 3} = \frac{101{,}4782}{5} = \SI{20,2956}{m}, \\
+    \text{HopSize}_{A_3} &= \frac{51{,}4782 + 51{,}4782}{3 + 3} = \frac{102{,}9563}{6} = \SI{17,1594}{m}.
+\end{align*}
+
+Do $A_3$ là nút neo gần $U$ nhất về số bước nhảy ($h_{U,A_3} = 1$), nút $U$ chọn $\text{HopSize}_{A_3} = \SI{17,1594}{m}$ để tính khoảng cách ước lượng theo~\eqref{eq:dhat}: $\hat{d}_{U,A_1} = \SI{34,3188}{m}$ (thực tế $\SI{32,0156}{m}$), $\hat{d}_{U,A_2} = \SI{34,3188}{m}$ (thực tế $\SI{39,0512}{m}$) và $\hat{d}_{U,A_3} = \SI{17,1594}{m}$ (thực tế $\SI{20,6155}{m}$).
+
+Sang Giai đoạn 3, chọn $A_3(25, 45)$ làm phương trình trừ cuối trong~\eqref{eq:dvhop_linear}, ta thiết lập và giải hệ tuyến tính:
+\[
+    \mathbf{A} = \begin{bmatrix} -50 & -90 \\ 50 & -90 \end{bmatrix}, \quad
+    \mathbf{b} = \begin{bmatrix} -3533{,}3333 \\ -1033{,}3333 \end{bmatrix}
+    \implies \hat{\mathbf{X}} = \begin{bmatrix} 25{,}0000 \\ 25{,}3704 \end{bmatrix}.
+\]
+
+So với tọa độ thực $U(20{,}0;\; 25{,}0)$, sai số định vị tại nút $U$ đạt $e_U = \SI{5,0137}{m}$, tương ứng \textbf{sai số chuẩn hóa của nút $U$} là $e_U / R = 16{,}71\%$. Ví dụ này cho thấy ngay cả trên mạng nhỏ không vật cản hay nhiễu sóng, việc lượng tử hóa bước nhảy thành số nguyên khiến hai nút neo $A_1$ và $A_2$ có cùng số bước nhảy ($h_{U,A_1} = h_{U,A_2} = 2$) nhận cùng khoảng cách ước lượng $\hat{d}_{U,A_1} = \hat{d}_{U,A_2}$ dù khoảng cách thực chênh lệch hơn $\SI{7}{m}$, kéo $\hat{x}_U$ về đúng trục đối xứng $x = \SI{25}{m}$.
+
+\section{Các nguồn sai số của DV-Hop}
+
+Khi triển khai trên môi trường thực tế \textbf{2D bất đẳng hướng kết hợp RIM}, sai số định vị của DV-Hop tăng mạnh do tác động cộng hưởng của năm nguồn sai số chính xuyên suốt ba giai đoạn \cite{song2025improved, wang2024multinode, yang2026mega, liu2022neural} (Bảng~\ref{tab:dvhop_errors}):
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Lượng tử hóa bước nhảy (Giai đoạn 1):} Mọi nút trong phạm vi liên lạc trực tiếp $(0, R]$ đều được gán cùng giá trị $h = 1$, không phân biệt khoảng cách thực gần hay xa. Sự rời rạc hóa này gây sai lệch ngay từ bước nhảy đầu tiên, nhất là khi mật độ nút thưa hoặc bán kính $R$ lớn \cite{song2025improved, liu2022neural}.
+    \item \textbf{Đường đi gấp khúc (\textit{Detour Path}) trên miền có vật cản (Giai đoạn 1--2):} Trên các miền không lồi như chữ C, chữ O hay chữ S/H, đường đi ngắn nhất giữa nút chưa biết và nút neo buộc phải vòng quanh vật cản \cite{song2025improved, yang2026mega}. Chiều dài đường đi thực lớn hơn nhiều khoảng cách đường chim bay làm $h_{ui}$ tăng vọt, phóng đại $\hat{d}_{ui}$ và kéo lệch $\text{HopSize}_i$ giữa các cặp nút neo \cite{song2025improved}.
+    \item \textbf{Tích lũy sai số đa bước nhảy và méo sóng RIM (Giai đoạn 2):} Sai số từng bước nhảy cộng dồn theo $h_{ui}$, trong khi việc chỉ dùng duy nhất $\text{HopSize}_{i^*}$ của nút neo gần nhất không phản ánh được sự thay đổi mật độ cục bộ \cite{wang2024multinode, liu2022neural}. Dưới mô hình RIM ($\text{DOI} > 0$), bán kính truyền thông thay đổi theo góc phương vị làm thay đổi ngẫu nhiên liên kết 1 bước nhảy và phá vỡ tính đối xứng của đồ thị kết nối \cite{kanwar2021dv, sun2023improvement}.
+    \item \textbf{Nghiệm đối xứng (\textit{Flip Ambiguity}) và cấu hình neo suy biến (Giai đoạn 3):} Khi các nút neo gần thẳng hàng hoặc tập trung về cùng một phía của nút chưa biết (vùng biên mạng hoặc trên một nhánh của miền chữ C/H), tồn tại nghiệm giả đối xứng qua trục nối các nút neo vẫn cho sai lệch khoảng cách nhỏ \cite{wang2024multinode, yang2026mega}. Khi ma trận $\mathbf{A}$ có chỉ số suy giảm hình học (GDOP) lớn, nhiễu nhỏ trong $\mathbf{b}$ cũng bị khuếch đại mạnh vào tọa độ ước lượng \cite{yang2026mega}.
+    \item \textbf{Tính nhạy ngoại lai của phép bình phương tối thiểu OLS (Giai đoạn 3):} Chọn cố định nút neo thứ $N_a$ làm phương trình trừ chung khiến sai số tại $\hat{d}_{u,N_a}$ lan truyền vào toàn bộ $N_a - 1$ hàng của $\mathbf{b}$ \cite{liu2022neural}. Đồng thời, OLS gán trọng số ngang nhau cho mọi nút neo nên các nút neo ở xa bị đi vòng qua vật cản có thể kéo lệch đáng kể vị trí ước lượng \cite{wang2024multinode, liu2022neural}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp các nguồn sai số chính của thuật toán DV-Hop.}
+\label{tab:dvhop_errors}
+\small
+\begin{tabular}{@{}p{2.9cm}c>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+\textbf{Nguồn sai số} & \textbf{Giai đoạn} & \textbf{Nguyên nhân chính} & \textbf{Tác động trên 2D Anisotropic + RIM} \\
+\midrule
+\textbf{Lượng tử hóa bước nhảy} & GĐ 1 & Rời rạc hóa khoảng cách liên tục thành số bước nhảy nguyên. & Trung bình -- Cao (nhất là mật độ thấp, $R$ lớn). \\
+\textbf{Đường đi gấp khúc (\textit{Detour})} & GĐ 1--2 & Vật cản/lỗ hổng làm đường đi dài hơn nhiều đường thẳng. & \textbf{Rất cao} (chi phối trên miền không lồi). \\
+\textbf{Tích lũy sai số \& HopSize cục bộ} & GĐ 2 & Chỉ dùng 1 HopSize gần nhất; sai số tăng theo $h_{ui}$. & Cao (tăng mạnh khi mở rộng miền quan tâm). \\
+\textbf{Méo sóng vô tuyến (RIM/DOI)} & GĐ 1--2 & Vùng phủ không tròn đều gây biến động liên kết 1 bước nhảy. & Trung bình -- Cao (tăng theo mức DOI). \\
+\textbf{Suy biến OLS \& \textit{Flip Ambiguity}} & GĐ 3 & Trọng số ngang nhau, lan truyền sai số nút neo cuối, hình học xấu. & \textbf{Rất cao} (tạo ngoại lai sai số lớn ở vùng biên). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Những phân tích trên cho thấy muốn nâng cao đáng kể độ chính xác định vị trong điều kiện thực tế, cần kết hợp xử lý trực tiếp từng nguồn sai số ở cả ba giai đoạn của DV-Hop. Chương~4 tiếp theo sẽ tổng quan các hướng cải tiến tiêu biểu giai đoạn 2003--2026 theo đúng cấu trúc này.

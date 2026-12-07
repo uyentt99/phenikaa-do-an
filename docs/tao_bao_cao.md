@@ -2,6 +2,7 @@
 
 > **Cập nhật lần cuối:** 2026-12-08  
 > **Nguồn quy định gốc:**
+>
 > - `Template/Cau truc, hinh thuc luan van ThS KT-KHUD (1).pdf` (Đại học Phenikaa — khối Kỹ thuật & KHUD)
 > - `Template/2992. (300726) QĐ ban hành Quy định về trích dẫn và kiểm tra trùng lặp dữ liệu trong đào tạo ThS, TS (1).pdf` (QĐ số 2992/QĐ-ĐHP-ĐT ngày 30/07/2026)
 > - `Template/Mẫu Bìa Chuyên đề.docx`
@@ -11,6 +12,7 @@
 ## 1. Cấu trúc chuẩn Luận văn Thạc sĩ (khối Kỹ thuật – KHUD)
 
 ### A. Phần tiền mục (đánh số trang chữ La Mã thường: `i, ii, iii...`)
+
 1. **Trang bìa chính:** Bìa cứng, in chữ nhũ vàng (theo Phụ lục 1).
 2. **Trang phụ bìa:** (theo Phụ lục 2).
 3. **Lời cảm ơn.**
@@ -20,6 +22,7 @@
 7. **Mục lục:** (theo Phụ lục 3).
 
 ### B. Phần nội dung chính (đánh số trang số Ả Rập: `1, 2, 3...` ở giữa phía dưới; độ dài **50–70 trang**, không tính TLTK và Phụ lục)
+
 - **Mở đầu (~2 trang):** Lý do chọn đề tài, mục tiêu chung & mục tiêu cụ thể, đối tượng & phạm vi nghiên cứu, phương pháp nghiên cứu, ý nghĩa khoa học & thực tiễn, cấu trúc luận văn.
 - **Chương 1. Tổng quan (~30%):** Tổng quan lĩnh vực WSNs, bài toán định vị, thuật toán DV-Hop và các công trình liên quan; chỉ ra khoảng trống nghiên cứu.
 - **Chương 2. Phương pháp, kỹ thuật nghiên cứu (~20%):** Trình bày chi tiết thuật toán DV-Hop, cơ sở lý thuyết metaheuristic và phương pháp/mô hình cải tiến đề xuất, kịch bản và chỉ số đánh giá.
@@ -27,6 +30,7 @@
 - **Kết luận và khuyến nghị (~2 trang):** Tóm tắt kết quả đạt được, đóng góp chính, hạn chế và hướng phát triển tiếp theo.
 
 ### C. Phần hậu mục
+
 - **Tài liệu tham khảo:** Trình bày nhất quán theo chuẩn **IEEE**.
 - **Phụ lục (nếu có):** Bảng số liệu chi tiết, mã nguồn trích đoạn, minh họa bổ sung.
 
@@ -34,17 +38,17 @@
 
 ## 2. Quy chuẩn định dạng văn bản
 
-| Hạng mục | Quy định bắt buộc (Đại học Phenikaa) |
-| :--- | :--- |
-| **Khổ giấy & in ấn** | A4 (210 × 297 mm), in 1 mặt |
-| **Phông chữ & cỡ chữ** | Times New Roman, cỡ **13**, bảng mã Unicode |
-| **Dãn dòng** | **1,5 lines** |
-| **Lề trang** | Trên: **3,5 cm** · Dưới: **3,0 cm** · Trái: **3,5 cm** · Phải: **2,0 cm** |
-| **Tiêu đề chương** | CHỮ IN HOA CÓ DẤU, bắt đầu trên trang mới |
-| **Đánh số tiểu mục** | Số Ả Rập, tối đa **4 cấp** (ví dụ: `2.1.3.1`), không dùng quá sâu |
-| **Bảng (Table)** | Tên bảng đặt **phía trên**, đánh số theo chương (vd: `Bảng 3.1. ...`) |
-| **Hình / Sơ đồ / Biểu đồ** | Tên hình đặt **phía dưới**, đánh số theo chương (vd: `Hình 3.4. ...`) |
-| **Ngôn ngữ trong hình** | Dùng **tiếng Việt** thống nhất (trừ thuật ngữ chuyên ngành không dịch được như `DV-Hop`, `PSO`, `RMSE`, `WSN`) |
+| Hạng mục                   | Quy định bắt buộc (Đại học Phenikaa)                                                                           |
+| :------------------------- | :------------------------------------------------------------------------------------------------------------- |
+| **Khổ giấy & in ấn**       | A4 (210 × 297 mm), in 1 mặt                                                                                    |
+| **Phông chữ & cỡ chữ**     | Times New Roman, cỡ **13**, bảng mã Unicode                                                                    |
+| **Dãn dòng**               | **1,5 lines**                                                                                                  |
+| **Lề trang**               | Trên: **3,5 cm** · Dưới: **3,0 cm** · Trái: **3,5 cm** · Phải: **2,0 cm**                                      |
+| **Tiêu đề chương**         | CHỮ IN HOA CÓ DẤU, bắt đầu trên trang mới                                                                      |
+| **Đánh số tiểu mục**       | Số Ả Rập, tối đa **4 cấp** (ví dụ: `2.1.3.1`), không dùng quá sâu                                              |
+| **Bảng (Table)**           | Tên bảng đặt **phía trên**, đánh số theo chương (vd: `Bảng 3.1. ...`)                                          |
+| **Hình / Sơ đồ / Biểu đồ** | Tên hình đặt **phía dưới**, đánh số theo chương (vd: `Hình 3.4. ...`)                                          |
+| **Ngôn ngữ trong hình**    | Dùng **tiếng Việt** thống nhất (trừ thuật ngữ chuyên ngành không dịch được như `DV-Hop`, `PSO`, `RMSE`, `WSN`) |
 
 ---
 
@@ -53,7 +57,7 @@
 - Sử dụng bìa chuẩn theo `Template/Mẫu Bìa Chuyên đề.docx`:
   - Tiêu ngữ: `BỘ GIÁO DỤC VÀ ĐÀO TẠO` / `ĐẠI HỌC PHENIKAA` / `KHOA/VIỆN...`
   - Tiêu đề: `CHUYÊN ĐỀ NGHIÊN CỨU` + Tên chuyên đề.
-  - Thông tin: Ngành/chuyên ngành (`Khoa học máy tính`), Mã số ngành (`8480101`), Họ tên học viên (`Trần Thị Uyên`), Mã số học viên *(cần điền)*, Giảng viên hướng dẫn (`TS. Nguyễn Thị Hạnh`), `Hà Nội - 202...`.
+  - Thông tin: Ngành/chuyên ngành (`Khoa học máy tính`), Mã số ngành (`8480101`), Họ tên học viên (`Trần Thị Uyên`), Mã số học viên (`25800121`), Giảng viên hướng dẫn (`TS. Nguyễn Thị Hạnh`), `Hà Nội - 2026`.
 - Tuân thủ cùng quy chuẩn trình bày (Times New Roman 13, A4, lề chuẩn, trích dẫn IEEE) và quy định chống đạo văn QĐ 2992/QĐ-ĐHP-ĐT để có thể **tái sử dụng có chọn lọc** và tổng hợp mượt sang Luận văn cuối cùng.
 
 ---
@@ -76,24 +80,28 @@
 
 ---
 
-## 5. Quy trình soạn thảo từ Markdown → Word/PDF
+## 5. Quy trình soạn thảo từ Markdown → LaTeX (XeLaTeX) / Overleaf
 
-1. Soạn nội dung nháp và cấu trúc ý tưởng trực tiếp trong các file `reports/*.md` để dễ rà soát, kiểm soát trích dẫn và đồng bộ với `docs/`.
-2. Chèn hình vẽ từ `results/figures/` (độ phân giải ≥ 300 DPI, nhãn tiếng Việt).
-3. Khi hoàn thiện từng Chuyên đề / Luận văn, chuyển đổi sang `.docx` (bằng Pandoc hoặc nhập vào file mẫu Word của trường) hoặc biên dịch trực tiếp bằng **LaTeX** (kèm tệp `references.bib`) và kiểm tra lại toàn bộ font, lề, đánh số hình/bảng, mục lục tự động trước khi quét trùng lặp.
+1. Với Chuyên đề 1 trở đi, soạn và sửa **trực tiếp trong LaTeX** (`chuyen_de_X/latex/chapters/*.tex`) — đây là nguồn duy nhất của nội dung; các file `reports/*.md` chỉ giữ vai trò hồ sơ theo dõi cấu trúc và trạng thái.
+2. Chèn hình vẽ từ `results/figures/` hoặc `chuyen_de_1/latex/figures/` (độ phân giải ≥ 300 DPI, nhãn tiếng Việt).
+3. **Bộ khung LaTeX chuẩn Phenikaa:** Đã khởi tạo tại `chuyen_de_1/latex/` (kế thừa bộ gói từ `DATN-BK-20202-TranThiUyen.zip`, nâng cấp sang **XeLaTeX + BibTeX**):
+   - Font **Times New Roman 13pt** (nhúng sẵn 4 tệp `times*.ttf` trong `fonts/` để chạy giống nhau 100% giữa MiKTeX cục bộ trên Windows và Overleaf trên Linux).
+   - Lề chuẩn (`top=3.5cm`, `bottom=3.0cm`, `left=3.5cm`, `right=2.0cm`), dãn dòng `1,5 lines`, tiêu đề chương IN HOA CÓ DẤU, tên bảng phía trên / tên hình phía dưới, đánh số trang La Mã phần tiền mục và Ả Rập phần nội dung chính.
+   - Trích dẫn tự động chuẩn **IEEE** (`\bibliographystyle{IEEEtran}` + `references.bib`) đúng Phụ lục 1 của QĐ 2992/QĐ-ĐHP-ĐT.
+   - Biên dịch cục bộ: `xelatex main.tex` → `bibtex main` → `xelatex main.tex` → `xelatex main.tex` (đã cài MiKTeX 25.12). Trên Overleaf: chuyển _Menu → Compiler → XeLaTeX_.
 
 ---
 
 ## 6. Phong cách hành văn & Quy tắc đặt tiêu đề (Chuẩn cá nhân của học viên)
 
-*(Tổng hợp từ ĐATN Đại học Bách khoa `DATN-BK-20202-TranThiUyen.zip` và Đề cương dự tuyển `decuongts_tranthiuyen.pdf` — áp dụng thống nhất cho Chuyên đề 1, 2, 3 và Luận văn Thạc sĩ)*
+_(Tổng hợp từ ĐATN Đại học Bách khoa `DATN-BK-20202-TranThiUyen.zip` và Đề cương dự tuyển `decuongts_tranthiuyen.pdf` — áp dụng thống nhất cho Chuyên đề 1, 2, 3 và Luận văn Thạc sĩ)_
 
 1. **Cách đặt tiêu đề:**
-   - **Ngắn gọn, trực diện, thuần Việt học thuật**, tránh ghép nhiều vế dài hoặc chêm ngoặc đơn giải thích dài ở tiêu đề (ví dụ: dùng *Giới thiệu chung*, *Tổng quan về mạng cảm biến không dây*, *Bài toán định vị trong mạng cảm biến không dây*, *Các kỹ thuật định vị*, *Phương pháp đánh giá*, *Các nghiên cứu liên quan*, *Kết luận*).
-   - Các phần *Giới thiệu chung* (hoặc *Mở đầu*), *Kết luận*, *Tài liệu tham khảo* **không đánh số mục**; chỉ đánh số các chương/phần nội dung chính (`1`, `2`, `3`, `4`...).
+   - **Ngắn gọn, trực diện, thuần Việt học thuật**, tránh ghép nhiều vế dài hoặc chêm ngoặc đơn giải thích dài ở tiêu đề (ví dụ: dùng _Giới thiệu chung_, _Tổng quan về mạng cảm biến không dây_, _Bài toán định vị trong mạng cảm biến không dây_, _Các kỹ thuật định vị_, _Phương pháp đánh giá_, _Các nghiên cứu liên quan_, _Kết luận_).
+   - Các phần _Giới thiệu chung_ (hoặc _Mở đầu_), _Kết luận_, _Tài liệu tham khảo_ **không đánh số mục**; chỉ đánh số các chương/phần nội dung chính (`1`, `2`, `3`, `4`...).
 2. **Cách triển khai đoạn văn:**
-   - **Diễn giải từ gốc đến chi tiết:** Giới thiệu rõ khái niệm nền tảng trước khi đi sâu vào công thức hoặc biến thể (ví dụ: *cảm biến* → *nút cảm biến* → *mạng cảm biến* → *trạm thu phát* → *phân loại mạng*).
-   - **Ưu tiên văn xuôi mạch lạc có câu dẫn chuyển ý** giữa các mục (ví dụ: *"Có thể thấy..."*, *"Chính sự kết hợp giữa... đã thúc đẩy..."*); chỉ dùng gạch đầu dòng khi liệt kê các thành phần, tiêu chí hoặc phân loại rõ ràng, tránh lạm dụng gạch đầu dòng vụn.
+   - **Diễn giải từ gốc đến chi tiết:** Giới thiệu rõ khái niệm nền tảng trước khi đi sâu vào công thức hoặc biến thể (ví dụ: _cảm biến_ → _nút cảm biến_ → _mạng cảm biến_ → _trạm thu phát_ → _phân loại mạng_).
+   - **Ưu tiên văn xuôi mạch lạc có câu dẫn chuyển ý** giữa các mục (ví dụ: _"Có thể thấy..."_, _"Chính sự kết hợp giữa... đã thúc đẩy..."_); chỉ dùng gạch đầu dòng khi liệt kê các thành phần, tiêu chí hoặc phân loại rõ ràng, tránh lạm dụng gạch đầu dòng vụn.
 3. **Thuật ngữ tiếng Việt thống nhất:**
-   - Dùng thống nhất: *nút cảm biến*, *nút neo (anchor nodes)*, *nút chưa biết (unknown nodes)*, *trạm thu phát (sink)*, *miền quan tâm*, *bước nhảy (hop)*, *tỷ lệ nút neo*, *bán kính truyền thông*, *mạng bất đẳng hướng*.
+   - Dùng thống nhất: _nút cảm biến_, _nút neo (anchor nodes)_, _nút chưa biết (unknown nodes)_, _trạm thu phát (sink)_, _miền quan tâm_, _bước nhảy (hop)_, _tỷ lệ nút neo_, _bán kính truyền thông_, _mạng bất đẳng hướng_.
    - Giữ nguyên thuật ngữ chuyên ngành tiếng Anh phổ biến ở dạng chuẩn (`WSNs`, `DV-Hop`, `Range-based`, `Range-free`, `UDG`, `RIM`, `DOI`, `Metaheuristic`, `RMSE`, `NLE`, `CDF`) và giải thích ngắn gọn ở lần xuất hiện đầu tiên.

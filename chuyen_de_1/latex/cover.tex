@@ -1,0 +1,53 @@
+% ============================================================================
+% cover.tex — Trang bìa chuẩn Đại học Phenikaa (theo Mẫu Bìa Chuyên đề.docx)
+% ============================================================================
+\newgeometry{top=2.8cm, bottom=2.8cm, left=3.2cm, right=2.2cm}
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Khung viền đôi thanh mảnh, căn đối xứng tuyệt đối với vùng nội dung
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1.2pt]
+        ($(current page.north west) + (2.5cm,-2.0cm)$)
+        rectangle
+        ($(current page.south east) + (-1.5cm,2.0cm)$);
+    \draw[line width=0.45pt]
+        ($(current page.north west) + (2.65cm,-2.15cm)$)
+        rectangle
+        ($(current page.south east) + (-1.65cm,2.15cm)$);
+\end{tikzpicture}
+
+\begin{center}
+    {\fontsize{13pt}{16pt}\selectfont BỘ GIÁO DỤC VÀ ĐÀO TẠO}\\[4pt]
+    {\fontsize{14pt}{18pt}\selectfont \textbf{ĐẠI HỌC PHENIKAA}}\\[6pt]
+    % Bỏ dấu % ở dòng dưới nếu cần hiển thị tên Khoa/Trường thành viên:
+    % {\fontsize{13pt}{16pt}\selectfont \textbf{TRƯỜNG CÔNG NGHỆ THÔNG TIN}}\\[6pt]
+    \rule{5.5cm}{0.5pt}
+
+    \vspace{1.2cm}
+    \includegraphics[width=4.8cm]{phenikaa_logo.png}
+
+    \vspace{1.4cm}
+    {\fontsize{20pt}{24pt}\selectfont \textbf{CHUYÊN ĐỀ NGHIÊN CỨU 1}}
+
+    \vspace{0.8cm}
+    \begin{spacing}{1.35}
+    {\fontsize{15pt}{20pt}\selectfont \textbf{%
+        ĐỊNH VỊ NÚT BẰNG DV-HOP\\
+        TRONG MẠNG CẢM BIẾN KHÔNG DÂY%
+    }}
+    \end{spacing}
+
+    \vspace{2.2cm}
+    \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+        \multicolumn{2}{@{}l@{}}{\textbf{Chuyên ngành:} Khoa học máy tính} \\[8pt]
+        \multicolumn{2}{@{}l@{}}{\textbf{Mã số chuyên ngành:} 8480101} \\[22pt]
+        \textbf{Học viên thực hiện:} Trần Thị Uyên & \textbf{Mã số:} 25800121 \\[8pt]
+        \multicolumn{2}{@{}l@{}}{\textbf{Giảng viên hướng dẫn:} TS. Nguyễn Thị Hạnh} \\
+    \end{tabular}
+
+    \vfill
+    {\fontsize{13pt}{16pt}\selectfont \textbf{Hà Nội -- 2026}}
+\end{center}
+\end{titlepage}
+\restoregeometry

@@ -36,3 +36,10 @@ __pycache__/
 *.out
 *.toc
 *.synctex.gz
+
+# Tệp sinh ra khi biên dịch LaTeX (XeLaTeX/BibTeX)
+*.lof
+*.lot
+*.xdv
+*.fls
+*.fdb_latexmk

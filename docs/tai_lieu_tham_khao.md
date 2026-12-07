@@ -20,6 +20,8 @@ dv-hop/
 - **Lỗi trích dẫn phát hiện trong Đề cương gốc (`decuongts_tranthiuyen.pdf`) cần sửa khi biên soạn Chuyên đề/Luận văn:**
   - `[3]` và `[28]` bị trùng lặp cùng bài Vishwas & Ramesh (2025).
   - Mục 2.1.3b (trang 6) còn sót trích dẫn thô `[Recent Trends, 2025]`.
+- **Đối chiếu với bản PDF Chuyên đề 1 ngày 2026-12-08.** Vishwas & Ramesh xuất hiện một lần ở `[3]` và bản chuyên đề dùng trích dẫn số. Nếu giữ Hình 1.2 và hai ảnh trong Hình 2.2, ghi lại nguồn gốc của các ảnh đã xuất hiện ở Hình 1–3 của đề cương, xác minh nguồn ban đầu hoặc ghi rõ hình do học viên vẽ nếu có căn cứ.
+- **Chuyên đề 1 cần hiệu đính nguồn đối chứng.** Bản gốc `[4]` mô tả bước giải tọa độ bằng tuyến tính hóa Taylor lặp. Cần ghi rõ vai trò của phiên bản dùng bình phương tối thiểu tuyến tính trong Chương 3. Bảng 4.1 cần cập nhật topo trong `[10]` (vuông, C, S) và `[23]` (ngẫu nhiên, C, O, X), đồng thời kiểm chứng nhãn RIM/DOI của `[9]` trước khi dùng làm nguồn. Mục `[11]` cần dùng tiêu đề của [bản tạp chí IEEE](https://doi.org/10.1109/JIOT.2024.3404492) nếu tiếp tục trích dẫn theo DOI này.
 
 ---
 
