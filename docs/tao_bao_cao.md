@@ -90,7 +90,7 @@
    - Trích dẫn tự động chuẩn **IEEE** (`\bibliographystyle{IEEEtran}` + `references.bib`) đúng Phụ lục 1 của QĐ 2992/QĐ-ĐHP-ĐT.
    - Biên dịch cục bộ: `xelatex main.tex` → `bibtex main` → `xelatex main.tex` → `xelatex main.tex` (đã cài MiKTeX 25.12). Trên Overleaf: chuyển _Menu → Compiler → XeLaTeX_.
    - Bản Chuyên đề 1 hiện mô tả biến thể RIM theo bán kính, quy tắc liên kết hai chiều và các chỉ số dùng chung với hướng nghiên cứu. Quy tắc tính đồ thị và kịch bản đối chứng được theo dõi trong `docs/huong_nghien_cuu.md`.
-   - Phần Giới thiệu chung đi thẳng từ bài toán định vị đến phạm vi chuyên đề. Chương 1 dùng Hình 1.1 để tóm tắt cấu trúc nút. Hình 4.1 phân nhóm cơ chế theo giai đoạn và Bảng 4.1 ghi thiết lập gốc của từng công trình.
+   - Phần Giới thiệu chung dẫn từ ví dụ cảnh báo cháy rừng đến vai trò của nút neo, cơ chế và nguồn sai số của DV-Hop, rồi xác định phạm vi chuyên đề. Chương 1 theo đường đi của dữ liệu từ đầu dò đến trạm thu phát. Mục 1.2 dùng ví dụ nút đo độ ẩm để nối nhu cầu biết vị trí với bản tin nút neo, sai số và độ phủ định vị. Hình 1.2 minh họa các cấu hình mạng. Hình 4.1 phân nhóm cơ chế theo giai đoạn và Bảng 4.1 ghi thiết lập gốc của từng công trình.
 
 ---
 

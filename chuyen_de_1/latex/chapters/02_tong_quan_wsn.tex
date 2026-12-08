@@ -1,10 +1,10 @@
 \chapter{TỔNG QUAN VỀ MẠNG CẢM BIẾN KHÔNG DÂY}
 
-\section{Kiến trúc nút cảm biến và mạng cảm biến không dây}
+\section{Cấu trúc và hoạt động của mạng cảm biến không dây}
 
-Cảm biến chuyển đại lượng vật lý như nhiệt độ hoặc độ ẩm thành tín hiệu có thể xử lý. Khi tích hợp cảm biến với các khối xử lý, truyền thông và cấp nguồn, ta thu được một \textbf{nút cảm biến} (\textit{sensor node}). Nhiều nút cảm biến được bố trí trong một \textbf{miền quan tâm} và kết nối với một hoặc nhiều \textbf{trạm thu phát} (\textit{sink}) tạo thành mạng cảm biến không dây (WSN). Trạm thu phát tập hợp dữ liệu để chuyển tới hệ thống sử dụng \cite{kandris2024advanced, murthy2024applications}.
+Mạng cảm biến không dây thu thập dữ liệu từ nhiều điểm trong một miền quan tâm. Tại mỗi điểm, một nút cảm biến ghi nhận các đại lượng như nhiệt độ hoặc độ ẩm. Dữ liệu từ các nút được tập hợp tại trạm thu phát (\textit{sink}) để chuyển đến hệ thống giám sát \cite{kandris2024advanced, murthy2024applications}.
 
-Hình~\ref{fig:sensor_node} minh họa một nút điển hình. Khối cảm biến và bộ chuyển đổi tương tự -- số (ADC) đưa dữ liệu vào khối xử lý. Bộ thu phát vô tuyến trao đổi dữ liệu với các nút lân cận. Khối nguồn cấp điện cho các bộ phận này. Nút neo có thể dùng bộ thu GPS để xác định tọa độ \cite{kandris2024advanced, murthy2024applications, vishwas2025recent}.
+Quá trình đưa một kết quả đo vào mạng bắt đầu từ đầu dò của nút cảm biến. Như minh họa ở Hình~\ref{fig:sensor_node}, bộ chuyển đổi tương tự -- số (ADC) số hóa tín hiệu từ đầu dò rồi chuyển dữ liệu đến khối xử lý. Khối xử lý chuẩn bị dữ liệu để khối thu phát vô tuyến gửi đi. Từ đây, dữ liệu rời nút đo để đến trạm thu phát hoặc một nút lân cận \cite{kandris2024advanced, murthy2024applications}.
 
 \begin{figure}[htbp]
 \centering
@@ -47,9 +47,9 @@ Hình~\ref{fig:sensor_node} minh họa một nút điển hình. Khối cảm bi
 \label{fig:sensor_node}
 \end{figure}
 
-Bảng~\ref{tab:wsn_topology} trình bày một số kiến trúc theo cách tổ chức kết nối. WSN cũng có thể được phân loại theo tính đồng nhất của phần cứng, sự di chuyển của nút và việc truyền trực tiếp hay qua các nút trung gian \cite{kandris2024advanced, murthy2024applications, vishwas2025recent}.
+Khi trạm thu phát nằm ngoài tầm truyền của nút gửi, dữ liệu phải đi qua các nút trung gian. Các nút có thể chuyển tiếp dữ liệu theo một nhánh cây hoặc qua các liên kết ngang hàng trong mạng lưới. Cách tổ chức những liên kết này quyết định dữ liệu đi theo tuyến nào để về trạm thu phát. Bảng~\ref{tab:wsn_topology} tóm tắt đặc điểm kết nối, ưu điểm và hạn chế của từng cấu trúc mạng \cite{kandris2024advanced, murthy2024applications, vishwas2025recent}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Kiến trúc topo phổ biến trong WSN.}
 \label{tab:wsn_topology}
@@ -66,10 +66,21 @@ Bảng~\ref{tab:wsn_topology} trình bày một số kiến trúc theo cách t�
 \end{tabular}
 \end{table}
 
-Chuyên đề xét \textbf{mạng tĩnh đa bước nhảy}. Vị trí các nút cố định sau khi triển khai. Bản tin có thể đi qua các nút trung gian, nhờ đó các \textbf{nút chưa biết} (\textit{unknown nodes}) nhận được thông tin từ \textbf{nút neo} (\textit{anchor nodes}) đã biết tọa độ \cite{vishwas2025recent, niculescu2003dv}.
+Ngoài cách tổ chức tuyến truyền ở Bảng~\ref{tab:wsn_topology}, các mạng còn khác nhau về cấu hình nút và khả năng di chuyển. Hình~\ref{fig:wsn_architectures} minh họa các cấu hình một bước nhảy và đa bước nhảy, với các nút có cấu hình tương tự hoặc khác nhau, và có thể có trạm thu phát di động \cite{kandris2024advanced, murthy2024applications, vishwas2025recent}.
 
-\section{Vai trò của thông tin vị trí và các ràng buộc thực tế}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{wsn_architectures.png}
+\caption{Một số cấu hình mạng cảm biến không dây.}
+\label{fig:wsn_architectures}
+\end{figure}
 
-Thông tin vị trí giúp gắn một cảnh báo, chẳng hạn cảnh báo cháy rừng, với khu vực cần kiểm tra. Tọa độ nút còn hỗ trợ định tuyến địa lý và đánh giá vùng bao phủ \cite{vishwas2025recent}.
+Trong mạng tĩnh, các nút và trạm thu phát giữ nguyên vị trí sau khi triển khai, chẳng hạn các nút đo độ ẩm đất tại những điểm cố định. Ở mạng di động, một số nút hoặc trạm thu phát có thể thay đổi vị trí, như các nút gắn trên thiết bị đeo theo dõi sức khỏe. Chuyên đề xét mạng tĩnh đa bước nhảy để tập trung phân tích ảnh hưởng của hình dạng miền và điều kiện truyền sóng đến số bước nhảy mà DV-Hop dùng để ước lượng khoảng cách \cite{niculescu2003dv, song2025improved, wang2024multinode}.
 
-Dung lượng pin, năng lực xử lý và chi phí phần cứng giới hạn các phép đo có thể triển khai trên toàn mạng \cite{kandris2024advanced, murthy2024applications}. Vật cản và tầm truyền thay đổi theo hướng còn ảnh hưởng đến các liên kết được dùng để suy ra vị trí. Các ràng buộc này dẫn đến bài toán định vị dựa trên thông tin kết nối, được mô hình hóa ở Chương~2.
+\section{Nhu cầu và thách thức định vị}
+
+Khi trạm thu phát nhận được số đo cho thấy độ ẩm đất thấp, người vận hành cần biết số đo đó đến từ phần ruộng nào để kiểm tra hoặc tưới \cite{kandris2024advanced, murthy2024applications}. Nếu vị trí của nút đo chưa được xác định khi triển khai, nút có thể ước lượng tọa độ dựa vào thông tin nhận được từ các nút neo \cite{vishwas2025recent, niculescu2003dv}. Trong mạng đa bước nhảy, bản tin từ nút neo có thể phải qua nhiều nút trung gian mới đến được nút đo. Mỗi lần nhận và chuyển tiếp bản tin đều tiêu tốn năng lượng của các nút tham gia \cite{kandris2024advanced, murthy2024applications, vishwas2025recent}.
+
+Số lần chuyển tiếp phụ thuộc vào đường đi giữa nút neo và nút đo. Vật cản, tầm truyền thay đổi theo hướng hoặc sự cố ở một nút trung gian có thể làm thay đổi đường đi này \cite{song2025improved, wang2024multinode, yang2026mega}. Chẳng hạn, nếu một nút trung gian ngừng hoạt động, nút đo độ ẩm vẫn có thể gửi số đo về trạm thu phát qua tuyến khác, nhưng bản tin từ một nút neo phải đi vòng qua nhiều nút hơn. Khi đó, số bước nhảy tăng dù khoảng cách theo đường thẳng giữa hai nút vẫn giữ nguyên, khiến khoảng cách ước lượng bằng DV-Hop có thể sai lệch. Nếu nút đo mất đường đến quá nhiều nút neo, thông tin còn lại có thể không đủ để tính tọa độ.
+
+Vì một số nút có thể thiếu thông tin để tính tọa độ, sai số định vị chỉ được tính trên các nút định vị thành công. Để biết kết quả đó bao quát được bao nhiêu nút cần định vị, cần xem thêm độ phủ định vị, tức tỷ lệ định vị thành công trong số các nút chưa biết tọa độ. Chương~2 mô hình hóa các điều kiện kết nối và trình bày cách tính hai chỉ số này.
